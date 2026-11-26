@@ -8,7 +8,7 @@
   </p>
 </div>
 
-Launcher em português pra quem joga Fortnite de verdade: Battle Royale, Salve o Mundo (STW) e a biblioteca da Epic na mesma janela. Resolve a chatice do dia a dia — trocar de conta, conferir a loja, resgatar lhama, ver alerta de missão — sem abrir cinco sites e o jogo.
+Launcher em português pra Fortnite: Battle Royale, Salve o Mundo (STW) e a biblioteca da Epic na mesma janela. Serve pra trocar de conta, conferir a loja, resgatar lhama e ver alerta de missão sem abrir cinco sites e o jogo.
 
 Feito por **Heyash**.
 
