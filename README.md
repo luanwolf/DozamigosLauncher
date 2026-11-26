@@ -1,16 +1,14 @@
-<p align="center">
-  <img src="assets/banner.png" alt="Dozamigos Launcher" width="520">
-</p>
+<div align="center">
+  <img src="assets/banner.png" alt="Dozamigos Launcher" width="520" />
 
-<p align="center">
-  <a href="https://github.com/luanwolf/DozamigosLauncher/releases/latest"><img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-0.2.6-a855f7"></a>
-  <img alt="Plataforma" src="https://img.shields.io/badge/plataforma-Windows-2b3140">
-  <a href="LICENSE"><img alt="Licença" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-2b3140"></a>
-</p>
+  <p>
+    <a href="https://github.com/luanwolf/DozamigosLauncher/releases/latest"><img alt="Versão" src="https://img.shields.io/badge/versão-0.2.6-a855f7?style=flat-square" /></a>
+    <img alt="Plataforma" src="https://img.shields.io/badge/Windows-Tauri-2b3140?style=flat-square&logo=windows&logoColor=white" />
+    <a href="LICENSE"><img alt="Licença" src="https://img.shields.io/badge/licença-GPL--3.0-2b3140?style=flat-square" /></a>
+  </p>
+</div>
 
-Um launcher em português para quem joga Fortnite de verdade: Battle Royale, Salve o Mundo (STW) e a
-biblioteca da Epic Games na mesma janela. Ele nasceu para resolver a chatice do dia a dia: trocar de conta,
-conferir a loja, resgatar lhama, ver alerta de missão, sem precisar abrir cinco sites e o jogo.
+Launcher em português pra quem joga Fortnite de verdade: Battle Royale, Salve o Mundo (STW) e a biblioteca da Epic na mesma janela. Resolve a chatice do dia a dia — trocar de conta, conferir a loja, resgatar lhama, ver alerta de missão — sem abrir cinco sites e o jogo.
 
 Feito por **Heyash**.
 
