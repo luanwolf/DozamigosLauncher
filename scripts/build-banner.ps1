@@ -1,4 +1,4 @@
-﻿# Regenerates the README banner (transparent PNG: cube icon + wordmark).
+# Regenerates the README banner (transparent PNG: app icon + wordmark).
 #   powershell -ExecutionPolicy Bypass -File scripts/build-banner.ps1
 
 Add-Type -AssemblyName System.Drawing
@@ -47,9 +47,10 @@ $g.InterpolationMode = 'HighQualityBicubic'
 # Grid-fit hinting bakes the background colour into the glyph edges, so keep it off on transparency.
 $g.TextRenderingHint = 'AntiAlias'
 
-# ponytail: purple wordmark instead of white so it stays readable on GitHub's light and dark themes.
-$purple = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(168, 85, 247))
-$lilac = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(198, 122, 255))
+# Saturated violet -> pink wordmark (the Infinito accent, darkened) so it stays readable on GitHub's light and dark themes.
+$textBox = New-Object System.Drawing.Rectangle 0, 0, $width, $height
+$purple = New-Object System.Drawing.Drawing2D.LinearGradientBrush $textBox, ([System.Drawing.Color]::FromArgb(124, 77, 255)), ([System.Drawing.Color]::FromArgb(236, 72, 153)), 0.0
+$lilac = New-Object System.Drawing.Drawing2D.LinearGradientBrush $textBox, ([System.Drawing.Color]::FromArgb(150, 110, 255)), ([System.Drawing.Color]::FromArgb(244, 114, 182)), 0.0
 
 $textLeft = $pad + $iconSize + $gap
 $textTop = [Math]::Round(($height - $textHeight) / 2)

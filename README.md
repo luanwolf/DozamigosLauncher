@@ -108,7 +108,7 @@ bun run tauri:build
 ```
 
 O instalador NSIS sai em `src-tauri/target/release/bundle/nsis/`. As artes do instalador e o banner deste
-README são gerados por `src-tauri/installer/build-images.ps1` e `scripts/build-banner.ps1`. Rode os scripts
+README são gerados a partir de `src-tauri/icons/icon.png` por `src-tauri/installer/build-images.ps1` e `scripts/build-banner.ps1`. Rode os scripts
 de novo sempre que o ícone ou a marca mudar.
 
 ### Atualização automática

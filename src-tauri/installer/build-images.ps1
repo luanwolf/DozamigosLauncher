@@ -30,8 +30,9 @@ function New-Canvas([int]$width, [int]$height) {
   $g.TextRenderingHint = 'AntiAliasGridFit'
 
   $rect = New-Object System.Drawing.Rectangle 0, 0, $width, $height
-  $from = [System.Drawing.Color]::FromArgb(11, 14, 20)
-  $to = [System.Drawing.Color]::FromArgb(23, 28, 40)
+  # Infinito palette: night navy into violet, same as the launcher background.
+  $from = [System.Drawing.Color]::FromArgb(15, 12, 38)
+  $to = [System.Drawing.Color]::FromArgb(38, 24, 72)
   $bg = New-Object System.Drawing.Drawing2D.LinearGradientBrush $rect, $from, $to, 45.0
   $g.FillRectangle($bg, $rect)
   $bg.Dispose()
@@ -39,15 +40,27 @@ function New-Canvas([int]$width, [int]$height) {
   return @{ Bitmap = $bmp; Graphics = $g }
 }
 
-function Add-Glow($g, [int]$cx, [int]$cy, [int]$radius) {
+function Add-Glow($g, [int]$cx, [int]$cy, [int]$radius, [int]$r = 190, [int]$gr = 140, [int]$b = 255) {
   $path = New-Object System.Drawing.Drawing2D.GraphicsPath
   $path.AddEllipse(($cx - $radius), ($cy - $radius), ($radius * 2), ($radius * 2))
   $glow = New-Object System.Drawing.Drawing2D.PathGradientBrush $path
-  $glow.CenterColor = [System.Drawing.Color]::FromArgb(120, 168, 44, 232)
-  $glow.SurroundColors = @([System.Drawing.Color]::FromArgb(0, 168, 44, 232))
+  $glow.CenterColor = [System.Drawing.Color]::FromArgb(110, $r, $gr, $b)
+  $glow.SurroundColors = @([System.Drawing.Color]::FromArgb(0, $r, $gr, $b))
   $g.FillPath($glow, $path)
   $glow.Dispose()
   $path.Dispose()
+}
+
+# Holo stripe (cyan -> lilac -> pink), the launcher's accent line.
+function Add-HoloLine($g, [int]$x, [int]$y, [int]$width, [int]$height) {
+  $rect = New-Object System.Drawing.Rectangle $x, $y, $width, $height
+  $brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush $rect, ([System.Drawing.Color]::White), ([System.Drawing.Color]::White), 0.0
+  $blend = New-Object System.Drawing.Drawing2D.ColorBlend 3
+  $blend.Colors = @([System.Drawing.Color]::FromArgb(110, 226, 245), [System.Drawing.Color]::FromArgb(214, 178, 255), [System.Drawing.Color]::FromArgb(246, 137, 194))
+  $blend.Positions = @(0.0, 0.5, 1.0)
+  $brush.InterpolationColors = $blend
+  $g.FillRectangle($brush, $rect)
+  $brush.Dispose()
 }
 
 function Save-Canvas($canvas, [string]$name) {
@@ -60,12 +73,13 @@ function Save-Canvas($canvas, [string]$name) {
 }
 
 $white = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::White)
-$purple = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(198, 122, 255))
-$grey = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(140, 150, 170))
+$purple = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(214, 178, 255))
+$grey = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(170, 160, 200))
 
 # Header: shown on every page except welcome/finish (150x57).
 $header = New-Canvas 150 57
 Add-Glow $header.Graphics 26 28 34
+Add-HoloLine $header.Graphics 0 55 150 2
 $header.Graphics.DrawImage($icon, 6, 8, 40, 40)
 $header.Graphics.DrawString('DOZAMIGOS', (New-Object System.Drawing.Font $family, 15, ([System.Drawing.FontStyle]::Bold)), $white, 48, 6)
 $header.Graphics.DrawString('LAUNCHER', (New-Object System.Drawing.Font $family, 12, ([System.Drawing.FontStyle]::Bold)), $purple, 49, 27)
@@ -74,6 +88,8 @@ Save-Canvas $header 'header.bmp'
 # Sidebar: welcome and finish pages (164x314).
 $sidebar = New-Canvas 164 314
 Add-Glow $sidebar.Graphics 82 100 110
+Add-Glow $sidebar.Graphics 140 300 90 246 137 194
+Add-HoloLine $sidebar.Graphics 52 250 60 3
 $sidebar.Graphics.DrawImage($icon, 34, 52, 96, 96)
 
 $centered = New-Object System.Drawing.StringFormat
