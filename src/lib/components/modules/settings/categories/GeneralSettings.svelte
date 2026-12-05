@@ -32,7 +32,9 @@
   import { get } from 'svelte/store';
   import { goto } from '$app/navigation';
   import ScanSearchIcon from '@lucide/svelte/icons/scan-search';
+  import { invoke } from '@tauri-apps/api/core';
   import { disable as autostartDisable, enable as autostartEnable } from '@tauri-apps/plugin-autostart';
+  import { writeText } from '@tauri-apps/plugin-clipboard-manager';
   import { type } from '@tauri-apps/plugin-os';
   import { logger } from '$lib/logger';
   import { detectFortnitePath } from '$lib/modules/fortnite-install';
@@ -51,16 +53,35 @@
     try {
       const detectedPath = await detectFortnitePath();
       if (!detectedPath) {
-        toast.error($t('settings.general.gamePath.notFound'));
+        notFound();
         return;
       }
       handleSettingChange(detectedPath, 'gamePath');
       toast.success($t('settings.general.gamePath.detected'));
     } catch (error) {
       logger.error('Failed to auto-detect Fortnite', { error });
-      toast.error($t('settings.general.gamePath.notFound'));
+      notFound();
     } finally {
       isDetecting = false;
+    }
+  }
+
+  function notFound() {
+    toast.error($t('settings.general.gamePath.notFound'), {
+      action:
+        type() === 'windows'
+          ? { label: $t('settings.general.gamePath.copyDiagnostics'), onClick: copyDiagnostics }
+          : undefined
+    });
+  }
+
+  async function copyDiagnostics() {
+    try {
+      const report = await invoke('get_fortnite_detection_report');
+      await writeText(JSON.stringify(report, null, 2));
+      toast.success($t('settings.general.gamePath.diagnosticsCopied'));
+    } catch (error) {
+      logger.error('Failed to copy Fortnite detection report', { error });
     }
   }
 

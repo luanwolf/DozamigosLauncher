@@ -126,6 +126,35 @@ pub fn get_fortnite_manifest() -> Result<Option<serde_json::Value>, String> {
     }))
 }
 
+/// What auto-detect looked at, for the "copy diagnostics" button when it finds nothing.
+#[cfg(windows)]
+#[command]
+pub fn get_fortnite_detection_report() -> serde_json::Value {
+    let describe = |found: &[serde_json::Value]| -> Vec<serde_json::Value> {
+        found.iter().map(|m| {
+            let location = m.get("InstallLocation").and_then(|v| v.as_str()).unwrap_or("");
+            serde_json::json!({
+                "location": location,
+                "clientExists": std::path::Path::new(location).join(FORTNITE_CLIENT_EXE).is_file(),
+                "incomplete": m.get("bIsIncompleteInstall").and_then(|v| v.as_bool()).unwrap_or(false)
+            })
+        }).collect()
+    };
+    let mut sources: Vec<serde_json::Value> = epic_manifest_dirs().iter().map(|dir| {
+        serde_json::json!({ "path": dir.display().to_string(), "exists": dir.is_dir(), "fortnite": describe(&read_fortnite_manifests(dir)) })
+    }).collect();
+    let installed_dat = std::env::var_os("PROGRAMDATA")
+        .map(|p| std::path::PathBuf::from(p).join("Epic\\UnrealEngineLauncher\\LauncherInstalled.dat"));
+    sources.push(serde_json::json!({
+        "path": installed_dat.as_ref().map(|p| p.display().to_string()),
+        "exists": installed_dat.as_ref().is_some_and(|p| p.is_file()),
+        "fortnite": describe(&read_launcher_installed())
+    }));
+    let picked = get_fortnite_manifest().ok().flatten()
+        .and_then(|m| m.get("InstallLocation").cloned());
+    serde_json::json!({ "sources": sources, "picked": picked })
+}
+
 fn is_fortnite_manifest(manifest: &serde_json::Value) -> bool {
     ["AppName", "DisplayName"].iter().any(|key| {
         manifest.get(key).and_then(|value| value.as_str())

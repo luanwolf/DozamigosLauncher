@@ -1381,7 +1381,9 @@
         "autoDetect": "Detectar automaticamente",
         "detecting": "Procurando...",
         "detected": "Fortnite encontrado e caminho atualizado!",
-        "notFound": "Instalação do Fortnite não encontrada"
+        "notFound": "Instalação do Fortnite não encontrada",
+        "copyDiagnostics": "Copiar diagnóstico",
+        "diagnosticsCopied": "Diagnóstico copiado. Cole ao pedir ajuda."
       },
       "userAgent": {
         "title": "User-Agent Personalizado"
