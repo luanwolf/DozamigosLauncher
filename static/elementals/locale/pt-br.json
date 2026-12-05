@@ -1,58 +1,5 @@
 {
   "_readme": "Edite name e ability por slug, salve e recarregue o launcher. Campos vazios mantêm o nome ou a habilidade do catálogo.",
   "locale": "pt-br",
-  "sprites": {
-    "halfpeeld": {
-      "name": "Descascadinho",
-      "ability": "Marca eliminações no mapa."
-    },
-    "re-pete": {
-      "name": "Repetácio",
-      "ability": "Aumenta a velocidade de recarga, com uma chance de que a recarga reembolse munição."
-    },
-    "barry-o-fish": {
-      "name": "Barrilson",
-      "ability": "Reduz o consumo de vigor da disparada tática ao estar na água. Ganhe AdrenaEfeito no nível máximo."
-    },
-    "wayfinder": {
-      "name": "Localizador",
-      "ability": "Revela Elementais próximos e concede mais itens aos abrir baús enterrados."
-    },
-    "chester": {
-      "name": "Baunardo",
-      "ability": "Concede chance de gerar saque extra de baús de tesouro e anula o dano de queda."
-    },
-    "kelper": {
-      "name": "Apatilda",
-      "ability": "Regenera Vida ao longo do tempo ao ficar na água."
-    },
-    "exmarks": {
-      "name": "Xisconde",
-      "ability": "Revela mapas do tesouro e cartazes de procurado."
-    },
-    "lil-squibbly": {
-      "name": "Polvitozinho",
-      "ability": "Mergulhar em um buraco de pesca inicia a pescaria e concede um saque bônus."
-    },
-    "lil-flacko": {
-      "name": "Flacko Jr.",
-      "ability": "Cria uma pequena onda de choque ao pousar, repelindo inimigos."
-    },
-    "lil-uzi": {
-      "name": "Lil' Uzi Vert Jr.",
-      "ability": "Gera um efeito de Chug Splash ao restaurar escudo. A recarga cai a cada nível."
-    },
-    "transponder-snail": {
-      "name": "Caracol Telepático",
-      "ability": "Concede recursos extras ao coletar, e colegas de equipe que também tenham este Elemental equipado recebem alguns recursos extras também!"
-    },
-    "plundarrgh": {
-      "name": "Moedonho",
-      "ability": "Abrir baús concede aumento na velocidade da picareta e na velocidade de movimento."
-    },
-    "sweet-dreams": {
-      "name": "Soninho",
-      "ability": "Concede um item aleatório a cada nível. No nível máximo, concede itens míticos."
-    }
-  }
+  "sprites": {}
 }

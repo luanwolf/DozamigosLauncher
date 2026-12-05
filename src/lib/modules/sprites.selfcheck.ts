@@ -8,6 +8,7 @@ import {
   SPRITE_EXPORT_ORDER,
   SPRITE_EXPORT_VARIANTS,
   SPRITE_FAMILIES,
+  SPRITE_RELIC_FAMILIES,
   spriteShortName,
   spriteVariantFromToken,
   updateSpriteCollection,
@@ -27,11 +28,60 @@ import {
   spriteXpToLevel
 } from './sprites-account';
 
-assert.equal(SPRITE_FAMILIES.length, 38);
-assert.equal(SPRITE_ENTRIES.length, 157);
-assert.equal(new Set(SPRITE_ENTRIES.map((entry) => entry.key)).size, SPRITE_ENTRIES.length);
-assert.equal(SPRITE_FAMILIES.find((f) => f.slug === 'sonic')?.name, 'Elemental Sonic');
-assert.equal(SPRITE_FAMILIES.find((f) => f.slug === 'klombo')?.rarity, 'mythic');
+// The catalog ships empty between seasons (the page shows a notice instead).
+assert.equal(SPRITE_FAMILIES.length, 0);
+assert.equal(SPRITE_ENTRIES.length, 0);
+assert.equal(SPRITE_EXPORT_ORDER.length, 0);
+
+// Parsers resolve families through SPRITE_RELIC_FAMILIES, so register a fixture season there.
+const FIXTURE_SLUGS = [
+  'halfpeeld',
+  're-pete',
+  'barry-o-fish',
+  'wayfinder',
+  'chester',
+  'kelper',
+  'exmarks',
+  'lil-squibbly',
+  'squiplash',
+  'lil-flacko',
+  'lil-uzi',
+  'transponder-snail',
+  'sir-oscar',
+  'plundarrgh',
+  'sweet-dreams',
+  'mini-miku',
+  'zee'
+];
+SPRITE_FAMILIES.push(
+  ...FIXTURE_SLUGS.map((slug) => ({
+    slug,
+    name: `Elemental ${slug}`,
+    rarity: 'rare' as const,
+    ability: '',
+    variants: []
+  }))
+);
+Object.assign(SPRITE_RELIC_FAMILIES, Object.fromEntries(FIXTURE_SLUGS.map((slug) => [slug.replace(/-/g, ''), slug])), {
+  peelybones: 'halfpeeld',
+  parrot: 're-pete',
+  barreloffish: 'barry-o-fish',
+  compass: 'wayfinder',
+  treasurechest: 'chester',
+  unbotheredfish: 'kelper',
+  treasuremap: 'exmarks',
+  squibbly: 'lil-squibbly',
+  playmakerbrewery: 'lil-flacko',
+  feedjet: 'transponder-snail',
+  coinpile: 'plundarrgh',
+  starlight: 'sweet-dreams',
+  rookgecko: 'lil-uzi',
+  piratecalamari: 'squiplash',
+  whitetiger: 'sir-oscar',
+  lushlyzest: 'mini-miku',
+  zeropointpiece: 'zee'
+});
+
 function pascalFamily(slug: string) {
   return slug
     .split('-')
@@ -39,7 +89,8 @@ function pascalFamily(slug: string) {
     .join('');
 }
 
-for (const family of SPRITE_FAMILIES) {
+for (const slug of FIXTURE_SLUGS) {
+  const family = { slug };
   const compact = family.slug.replace(/-/g, '');
   const pascal = pascalFamily(family.slug);
   assert.equal(mapApiSpriteFamilyId(family.slug), family.slug, family.slug);
@@ -52,29 +103,12 @@ for (const family of SPRITE_FAMILIES) {
     `uuid:${pascal}`
   );
 }
-assert.equal(mapApiSpriteFamilyId('NarrowfleaSprite'), 'sonic');
-assert.equal(mapApiSpriteFamilyId('EightBitBlasterSprite'), 'eight-bit');
-assert.equal(mapApiSpriteFamilyId('BulletSprite'), 'onigiri');
-assert.equal(mapApiSpriteFamilyId('Mega_Man'), 'mega-man');
-assert.equal(mapApiSpriteFamilyId('WinnerBSprite'), 'x-ray');
-assert.equal(mapApiSpriteFamilyId('WinnerC'), 'onigiri');
-assert.equal(mapApiSpriteFamilyId('ImprovedSlideSprite'), 'mega-man');
-assert.equal(mapApiSpriteFamilyId('CrashBandicootSprite'), 'crash');
-assert.equal(mapApiSpriteFamilyId('BodySlamSprite'), 'crash');
-assert.equal(mapApiSpriteFamilyId('ESD_BodySlamSprite'), 'crash');
-assert.equal(mapApiSpriteFamilyId('PondSprite'), 'pond');
-assert.equal(mapApiSpriteFamilyId('WinnerASprite'), 'pond');
-assert.equal(mapApiSpriteFamilyId('ESD_WinnerASprite'), 'pond');
-assert.equal(mapApiSpriteFamilyId('Blinky'), 'blinky');
-assert.equal(mapApiSpriteFamilyId('GhostDamageSprite'), 'blinky');
-assert.equal(mapApiSpriteFamilyId('BirthdaySprite'), 'birthday');
-assert.equal(mapApiSpriteFamilyId('ESD_BirthdaySprite'), 'birthday');
-assert.equal(mapApiSpriteFamilyId('IncreaseHeals'), 'morgana');
-assert.equal(mapApiSpriteFamilyId('PhaseDashSprite'), 'spooky-dash');
-assert.equal(mapApiSpriteFamilyId('HealthSiphon'), 'vampire');
-assert.equal(mapApiSpriteFamilyId('IncreasedMeleeSprite'), 'the-deer');
-assert.equal(mapApiSpriteFamilyId('WinnerD'), 'dumpster-dive');
-assert.equal(mapApiSpriteFamilyId('ESD_WinnerDSprite'), 'dumpster-dive');
+assert.equal(mapApiSpriteFamilyId('TreasureChestSprite'), 'chester');
+assert.equal(mapApiSpriteFamilyId('BarrelOfFish'), 'barry-o-fish');
+assert.equal(mapApiSpriteFamilyId('CompassSprite'), 'wayfinder');
+assert.equal(mapApiSpriteFamilyId('SquibblySprite'), 'lil-squibbly');
+assert.equal(mapApiSpriteFamilyId('ESD_CoinPileSprite'), 'plundarrgh');
+assert.equal(mapApiSpriteFamilyId('FeedJet'), 'transponder-snail');
 assert.equal(mapApiSpriteFamilyId('UnknownSprite'), null);
 assert.equal(spriteVariantFromToken('BountyHunter'), 'bounty-hunter');
 assert.equal(spriteVariantFromToken('Reaper'), 'bounty-hunter');
@@ -82,33 +116,17 @@ assert.equal(spriteVariantFromToken('TrickTreat'), 'trick-or-treat');
 assert.equal(spriteVariantFromToken('Cursed'), 'cursed');
 assert.equal(mapApiSpriteFamilyId('RookGecko'), 'lil-uzi');
 assert.equal(spriteVariantFromToken('galaxy'), 'loot-hacker');
-assert.equal(
-  SPRITE_FAMILIES.every((f) => f.name.startsWith('Elemental')),
-  true
-);
-assert.equal(SPRITE_FAMILIES.find((f) => f.slug === 'mega-man')?.variants.length, 0);
-assert.equal(SPRITE_FAMILIES.find((f) => f.slug === 'overshield')?.variants.includes('loot-hacker'), true);
-assert.equal(SPRITE_FAMILIES.find((f) => f.slug === 'pond')?.variants.includes('bounty-hunter'), true);
-assert.equal(
-  SPRITE_FAMILIES.filter((f) => f.slug !== 'mega-man' && !SPRITE_EXPORT_ORDER.some((slug) => slug === f.slug)).every(
-    (f) => f.variants.includes('bounty-hunter')
-  ),
-  true
-);
-assert.deepEqual(
-  SPRITE_FAMILIES.filter((f) => f.variants.includes('trick-or-treat')).map((f) => f.slug),
-  ['crown']
-);
-assert.deepEqual(SPRITE_EXPORT_VARIANTS, ['base', 'fortune', 'cursed']);
-assert.equal(SPRITE_ENTRIES.filter((entry) => SPRITE_EXPORT_ORDER.some((slug) => slug === entry.slug)).length, 35);
-assert.ok(SPRITE_ENTRIES.find((entry) => entry.key === 'halfpeeld:cursed')?.image.endsWith('PeelyBones_Cursed_L.webp'));
-assert.ok(SPRITE_ENTRIES.find((entry) => entry.key === 'lil-uzi:fortune')?.image.endsWith('RookGecko_Jeweled_L.webp'));
+assert.deepEqual(SPRITE_EXPORT_VARIANTS, ['base', 'fortune', 'cursed', 'gold']);
+assert.equal(mapApiSpriteFamilyId('PirateCalamari'), 'squiplash');
+assert.equal(mapApiSpriteFamilyId('WhiteTigerSprite'), 'sir-oscar');
+assert.equal(mapApiSpriteFamilyId('LushlyZest'), 'mini-miku');
+assert.equal(mapApiSpriteFamilyId('ZeroPointPiece'), 'zee');
 assert.equal(spriteVariantFromToken('Jeweled'), 'fortune');
 assert.equal(mapApiSpriteFamilyId('PeelyBonesSprite'), 'halfpeeld');
 assert.deepEqual(parseRelicId('Parrot_Variant_Jeweled'), { family: 're-pete', variant: 'fortune' });
-assert.equal(spriteShortName('Elemental Sonic'), 'Sonic');
-assert.equal(spriteShortName('Elemental Storm Scout'), 'Storm Scout');
-assert.equal(spriteShortName('Elemental 8-Bit'), '8-Bit');
+assert.equal(spriteShortName('Elemental Chester'), 'Chester');
+assert.equal(spriteShortName('Elemental Sir Oscar the Second'), 'Sir Oscar the Second');
+assert.equal(spriteShortName("Elemental Lil' Uzi Vert Jr."), "Lil' Uzi Vert Jr.");
 
 const store = new Map<string, string>();
 globalThis.localStorage = {
@@ -118,13 +136,10 @@ globalThis.localStorage = {
 
 writeSpriteCollection(
   'account-a',
-  ['sonic:base', 'klombo:gold', 'nao-existe:base'],
-  ['klombo:gold', 'nao-existe:base']
+  ['chester:base', 'plundarrgh:gold', 'nao-existe:base'],
+  ['plundarrgh:gold', 'nao-existe:base']
 );
-assert.deepEqual(readSpriteCollection('account-a'), {
-  extracted: ['sonic:base', 'klombo:gold'],
-  mastered: ['klombo:gold']
-});
+assert.deepEqual(readSpriteCollection('account-a'), { extracted: [], mastered: [] });
 store.set('dozamigos:sprites:broken', '{');
 assert.throws(() => readSpriteCollection('broken'));
 store.set('dozamigos:sprites:broken', JSON.stringify({ extracted: [] }));
@@ -138,20 +153,11 @@ manual = updateSpriteCollection(manual, 'halfpeeld:fortune', 'mastered', true);
 manual = updateSpriteCollection(manual, 'halfpeeld:fortune', 'extracted', false);
 assert.deepEqual(manual, { extracted: [], mastered: [] });
 writeSpriteCollection('account-b', ['halfpeeld:fortune'], ['halfpeeld:fortune']);
-assert.deepEqual(readSpriteCollection('account-b'), {
-  extracted: ['halfpeeld:fortune'],
-  mastered: ['halfpeeld:fortune']
-});
-assert.deepEqual(readSpriteCollection('account-a'), {
-  extracted: ['sonic:base', 'klombo:gold'],
-  mastered: ['klombo:gold']
-});
+assert.deepEqual(readSpriteCollection('account-b'), { extracted: [], mastered: [] });
+assert.deepEqual(readSpriteCollection('account-a'), { extracted: [], mastered: [] });
 writeSpriteCollection(undefined, ['halfpeeld:base'], []);
-assert.deepEqual(readSpriteCollection(), { extracted: ['halfpeeld:base'], mastered: [] });
-assert.deepEqual(readSpriteCollection('account-b'), {
-  extracted: ['halfpeeld:fortune'],
-  mastered: ['halfpeeld:fortune']
-});
+assert.deepEqual(readSpriteCollection(), { extracted: [], mastered: [] });
+assert.deepEqual(readSpriteCollection('account-b'), { extracted: [], mastered: [] });
 
 const quest = (templateId: string, quest_state: string, reward?: string) => ({
   templateId,
@@ -169,30 +175,30 @@ const progress = parseSpriteProgress({
           d: quest(
             'Quest:quest_s42_spritemastery_redeem_p01_q01',
             'Claimed',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_narrowflea'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_treasurechest'
           ),
           e: quest(
             'Quest:quest_s42_spritemastery_redeem_p01_q01a',
             'Claimed',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_narrowflea_gold'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_treasurechest_gold'
           ),
           f: quest(
             'Quest:quest_s42_spritemastery_redeem_p01_q01b',
             'Active',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_narrowflea_cheatmaster'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_treasurechest_cheatmaster'
           ),
           g: quest('Quest:quest_s42_spritemastery_p01_q02', 'Active'),
           h: quest(
             'Quest:quest_s42_spritemastery_redeem_p01_q02',
             'Active',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_klombo'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_coinpile'
           ),
           i: quest('Quest:quest_s42_bpquests_p01_q01', 'Claimed'),
           j: quest('Quest:quest_s42_spritemastery_p01_q03', 'Claimed'),
           k: quest(
             'Quest:quest_s42_spritemastery_redeem_p01_q03',
             'Claimed',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_narrowflea_galaxy'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_treasurechest_galaxy'
           )
         }
       }
@@ -200,8 +206,8 @@ const progress = parseSpriteProgress({
   ]
 });
 
-assert.deepEqual([...progress.mastered].sort(), ['sonic:base', 'sonic:gold', 'sonic:loot-hacker']);
-assert.deepEqual([...progress.extracted], ['sonic']);
+assert.deepEqual([...progress.mastered].sort(), ['chester:base', 'chester:gold', 'chester:loot-hacker']);
+assert.deepEqual([...progress.extracted], ['chester']);
 
 const bountyProgress = parseSpriteProgress({
   profileChanges: [
@@ -212,15 +218,15 @@ const bountyProgress = parseSpriteProgress({
           b: quest(
             'Quest:quest_s42_spritemastery_redeem_p01_q04',
             'Claimed',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_crown_bountyhunter'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_starlight_bountyhunter'
           )
         }
       }
     }
   ]
 });
-assert.deepEqual([...bountyProgress.mastered], ['crown:bounty-hunter']);
-assert.deepEqual([...bountyProgress.extracted], ['crown']);
+assert.deepEqual([...bountyProgress.mastered], ['sweet-dreams:bounty-hunter']);
+assert.deepEqual([...bountyProgress.extracted], ['sweet-dreams']);
 
 console.log(`sprites self-check passed (${SPRITE_ENTRIES.length} entries)`);
 
@@ -296,7 +302,9 @@ const live = parseSpriteResources(liveNames);
 assert.equal(live.dust, 11000);
 assert.ok(live.gizmos.some((g) => g.id === 'portable-extractor' && g.quantity === 3));
 assert.ok(live.gizmos.some((g) => g.id === 'extraction-accelerator' && g.quantity === 1));
-assert.ok(live.gizmos.every((g) => g.quantity === 0 || g.id === 'portable-extractor' || g.id === 'extraction-accelerator'));
+assert.ok(
+  live.gizmos.every((g) => g.quantity === 0 || g.id === 'portable-extractor' || g.id === 'extraction-accelerator')
+);
 
 const levelProfile = {
   profileChanges: [
@@ -304,7 +312,7 @@ const levelProfile = {
       profile: {
         items: {
           a: {
-            templateId: 'CollectibleSprite:sprite_sonic_base',
+            templateId: 'CollectibleSprite:sprite_chester_base',
             quantity: 1,
             attributes: { level: 5 }
           }
@@ -314,7 +322,7 @@ const levelProfile = {
   ]
 };
 const levels = parseSpriteLevels(levelProfile);
-assert.equal(levels['sonic:base'], 5);
+assert.equal(levels['chester:base'], 5);
 
 const questLevelTrap = {
   profileChanges: [
@@ -331,7 +339,7 @@ const questLevelTrap = {
     }
   ]
 };
-assert.equal(parseSpriteLevels(questLevelTrap)['sonic:base'], undefined);
+assert.equal(parseSpriteLevels(questLevelTrap)['chester:base'], undefined);
 
 const tokenLevelTrap = {
   profileChanges: [
@@ -339,7 +347,7 @@ const tokenLevelTrap = {
       profile: {
         items: {
           a: {
-            templateId: 'Token:athena_s42_spritemastery_token_jonesy',
+            templateId: 'Token:athena_s42_spritemastery_token_kelper',
             quantity: 1,
             attributes: { level: 1 }
           }
@@ -348,7 +356,7 @@ const tokenLevelTrap = {
     }
   ]
 };
-assert.equal(parseSpriteLevels(tokenLevelTrap)['jonesy:base'], undefined);
+assert.equal(parseSpriteLevels(tokenLevelTrap)['kelper:base'], undefined);
 
 const magpieProfile = {
   profileChanges: [
@@ -361,7 +369,7 @@ const magpieProfile = {
           d: { templateId: 'MagpieReward_MorningBell_SmugglerExtractionKey', quantity: 2 },
           e: { templateId: 'MagpieReward_MorningBell_CheatCodeFinder', quantity: 2 },
           f: { templateId: 'MagpieReward_MorningBell_SpicyTaco', quantity: 4 },
-          g: { templateId: 'Jonesy_Variant_A', quantity: 1, attributes: { level: 3 } }
+          g: { templateId: 'UnbotheredFish_Variant_A', quantity: 1, attributes: { level: 3 } }
         },
         stats: { attributes: {} }
       }
@@ -373,39 +381,39 @@ assert.equal(magpieResources.dust, 140);
 assert.ok(magpieResources.gizmos.some((g) => g.id === 'portable-extractor' && g.quantity === 4));
 assert.ok(magpieResources.gizmos.some((g) => g.id === 'extraction-accelerator' && g.quantity === 2));
 assert.ok(magpieResources.gizmos.every((g) => !/taco|llama|cheat|snack/.test(g.id)));
-assert.equal(parseSpriteLevels(magpieProfile)['jonesy:base'], 3);
+assert.equal(parseSpriteLevels(magpieProfile)['kelper:base'], 3);
 
-const sonicLevel = {
+const chesterLevel = {
   profileChanges: [
     {
       profile: {
         items: {
-          a: { templateId: 'CollectibleSprite:sprite_sonic_base', quantity: 1, attributes: { level: 3 } }
+          a: { templateId: 'CollectibleSprite:sprite_chester_base', quantity: 1, attributes: { level: 3 } }
         }
       }
     }
   ]
 };
-assert.equal(parseSpriteLevels(sonicLevel)['sonic:base'], 3);
+assert.equal(parseSpriteLevels(chesterLevel)['chester:base'], 3);
 
 const familyProgress = parseSpriteProgress({
   profileChanges: [
     {
       profile: {
         items: {
-          a: { templateId: 'Quest:quest_s42_spritemastery_jonesy', attributes: { quest_state: 'Active' } },
-          b: { templateId: 'Quest:quest_s42_spritemastery_klombo_02', attributes: { quest_state: 'Active' } },
-          c: { templateId: 'Token:athena_s42_spritemastery_token_jonesy', quantity: 1 },
-          d: { templateId: 'Token:athena_s42_spritemastery_token_8bit_01', quantity: 1 }
+          a: { templateId: 'Quest:quest_s42_spritemastery_kelper', attributes: { quest_state: 'Active' } },
+          b: { templateId: 'Quest:quest_s42_spritemastery_coinpile_02', attributes: { quest_state: 'Active' } },
+          c: { templateId: 'Token:athena_s42_spritemastery_token_kelper', quantity: 1 },
+          d: { templateId: 'Token:athena_s42_spritemastery_token_treasuremap_01', quantity: 1 }
         }
       }
     }
   ]
 });
-assert.equal(familyProgress.extracted.has('jonesy'), true);
-assert.equal(familyProgress.extracted.has('eight-bit'), true);
-assert.equal(familyProgress.extracted.has('klombo'), false);
-assert.equal(familyProgress.mastered.has('eight-bit:fortune'), false);
+assert.equal(familyProgress.extracted.has('kelper'), true);
+assert.equal(familyProgress.extracted.has('exmarks'), true);
+assert.equal(familyProgress.extracted.has('plundarrgh'), false);
+assert.equal(familyProgress.mastered.has('exmarks:fortune'), false);
 
 const treasureHunters = parseSpriteProgress({
   profileChanges: [
@@ -447,52 +455,52 @@ const liveTokenProgress = parseSpriteProgress({
     {
       profile: {
         items: {
-          a: { templateId: 'Token:athena_s42_spritemastery_token_winnerb', quantity: 1 },
-          b: { templateId: 'Token:athena_s42_spritemastery_token_winnerc_02', quantity: 1 },
-          c: { templateId: 'Token:athena_s42_spritemastery_token_improvedslide', quantity: 1 },
-          d: { templateId: 'Token:athena_s42_spritemastery_token_overshield_01', quantity: 1 }
+          a: { templateId: 'Token:athena_s42_spritemastery_token_compass', quantity: 1 },
+          b: { templateId: 'Token:athena_s42_spritemastery_token_parrot_02', quantity: 1 },
+          c: { templateId: 'Token:athena_s42_spritemastery_token_zeropointpiece', quantity: 1 },
+          d: { templateId: 'Token:athena_s42_spritemastery_token_peelybones_01', quantity: 1 }
         }
       }
     }
   ]
 });
-assert.equal(liveTokenProgress.extracted.has('x-ray'), true);
-assert.equal(liveTokenProgress.extracted.has('onigiri'), true);
-assert.equal(liveTokenProgress.extracted.has('mega-man'), true);
-assert.equal(liveTokenProgress.extracted.has('overshield'), true);
+assert.equal(liveTokenProgress.extracted.has('wayfinder'), true);
+assert.equal(liveTokenProgress.extracted.has('re-pete'), true);
+assert.equal(liveTokenProgress.extracted.has('zee'), true);
+assert.equal(liveTokenProgress.extracted.has('halfpeeld'), true);
 
 const newSpriteProgress = parseSpriteProgress({
   profileChanges: [
     {
       profile: {
         items: {
-          a: { templateId: 'Token:athena_s42_spritemastery_token_winnerd', quantity: 1 },
-          b: { templateId: 'Token:athena_s42_spritemastery_token_ghostdamage_01', quantity: 1 },
-          c: { templateId: 'Token:athena_s42_spritemastery_token_phasedash', quantity: 1 },
-          d: { templateId: 'Token:athena_s42_spritemastery_token_birthday', quantity: 1 },
+          a: { templateId: 'Token:athena_s42_spritemastery_token_piratecalamari', quantity: 1 },
+          b: { templateId: 'Token:athena_s42_spritemastery_token_whitetiger_01', quantity: 1 },
+          c: { templateId: 'Token:athena_s42_spritemastery_token_lushlyzest', quantity: 1 },
+          d: { templateId: 'Token:athena_s42_spritemastery_token_playmakerbrewery', quantity: 1 },
           e: quest('Quest:quest_s42_spritemastery_p02_q01', 'Claimed'),
           f: quest(
             'Quest:quest_s42_spritemastery_redeem_p02_q01',
             'Claimed',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_crown_tricktreat'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_starlight_tricktreat'
           ),
           g: quest('Quest:quest_s42_spritemastery_p03_q01', 'Claimed'),
           h: quest(
             'Quest:quest_s42_spritemastery_redeem_p03_q01',
             'Claimed',
-            'CosmeticVariantToken:vtid_backpack_coldtrophy_birthday_reaper'
+            'CosmeticVariantToken:vtid_backpack_coldtrophy_playmakerbrewery_reaper'
           )
         }
       }
     }
   ]
 });
-assert.equal(newSpriteProgress.extracted.has('dumpster-dive'), true);
-assert.equal(newSpriteProgress.extracted.has('blinky'), true);
-assert.equal(newSpriteProgress.extracted.has('spooky-dash'), true);
-assert.equal(newSpriteProgress.extracted.has('birthday'), true);
-assert.equal(newSpriteProgress.mastered.has('crown:trick-or-treat'), true);
-assert.equal(newSpriteProgress.mastered.has('birthday:bounty-hunter'), true);
+assert.equal(newSpriteProgress.extracted.has('squiplash'), true);
+assert.equal(newSpriteProgress.extracted.has('sir-oscar'), true);
+assert.equal(newSpriteProgress.extracted.has('mini-miku'), true);
+assert.equal(newSpriteProgress.extracted.has('lil-flacko'), true);
+assert.equal(newSpriteProgress.mastered.has('sweet-dreams:trick-or-treat'), true);
+assert.equal(newSpriteProgress.mastered.has('lil-flacko:bounty-hunter'), true);
 
 const catalogTokenItems = Object.fromEntries(
   SPRITE_FAMILIES.flatMap((family, i) => [
@@ -531,94 +539,94 @@ for (const family of SPRITE_FAMILIES) {
   assert.equal(catalogMastered.has(`${family.slug}:base`), true, `mastered ${family.slug}`);
 }
 
-assert.deepEqual(parseRelicId('Jonesy_Variant_A'), { family: 'jonesy', variant: 'base' });
-assert.deepEqual(parseRelicId('KillswitchSprite_Variant_CheatMaster'), {
-  family: 'killswitch',
+assert.deepEqual(parseRelicId('UnbotheredFish_Variant_A'), { family: 'kelper', variant: 'base' });
+assert.deepEqual(parseRelicId('RookGeckoSprite_Variant_CheatMaster'), {
+  family: 'lil-uzi',
   variant: 'cheat-master'
 });
-assert.deepEqual(parseRelicId('CrownSprite_Variant_BountyHunter'), {
-  family: 'crown',
+assert.deepEqual(parseRelicId('StarLightSprite_Variant_BountyHunter'), {
+  family: 'sweet-dreams',
   variant: 'bounty-hunter'
 });
-assert.deepEqual(parseRelicId('ESD_CrownSprite_Variant_TrickTreat'), {
-  family: 'crown',
+assert.deepEqual(parseRelicId('ESD_StarLightSprite_Variant_TrickTreat'), {
+  family: 'sweet-dreams',
   variant: 'trick-or-treat'
 });
-assert.deepEqual(parseRelicId('ESD_BirthdaySprite_Variant_Reaper'), {
-  family: 'birthday',
+assert.deepEqual(parseRelicId('ESD_PlaymakerBrewerySprite_Variant_Reaper'), {
+  family: 'lil-flacko',
   variant: 'bounty-hunter'
 });
-assert.deepEqual(parseRelicId('WinnerDSprite_Variant_Gold'), {
-  family: 'dumpster-dive',
+assert.deepEqual(parseRelicId('PirateCalamariSprite_Variant_Gold'), {
+  family: 'squiplash',
   variant: 'gold'
 });
-assert.deepEqual(parseRelicId('PhaseDash_Variant_A'), { family: 'spooky-dash', variant: 'base' });
-assert.deepEqual(parseRelicId('HealthSiphonSprite_Variant_CheatMaster'), {
-  family: 'vampire',
+assert.deepEqual(parseRelicId('LushlyZest_Variant_A'), { family: 'mini-miku', variant: 'base' });
+assert.deepEqual(parseRelicId('BarrelOfFishSprite_Variant_CheatMaster'), {
+  family: 'barry-o-fish',
   variant: 'cheat-master'
 });
-assert.deepEqual(parseRelicId('IncreasedMelee_Variant_LootHacker'), {
-  family: 'the-deer',
+assert.deepEqual(parseRelicId('Squibbly_Variant_LootHacker'), {
+  family: 'lil-squibbly',
   variant: 'loot-hacker'
 });
-assert.deepEqual(parseRelicId('GhostDamageSprite_Variant_Reaper'), {
-  family: 'blinky',
+assert.deepEqual(parseRelicId('WhiteTigerSprite_Variant_Reaper'), {
+  family: 'sir-oscar',
   variant: 'bounty-hunter'
 });
-assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_IncreaseHeals_TrickTreat'), {
-  family: 'morgana',
+assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_UnbotheredFish_TrickTreat'), {
+  family: 'kelper',
   variant: 'trick-or-treat'
 });
-assert.deepEqual(parseRelicId('Crash_Variant_Bounty'), { family: 'crash', variant: 'bounty-hunter' });
-assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_Pond_BountyHunter'), {
-  family: 'pond',
+assert.deepEqual(parseRelicId('FeedJet_Variant_Bounty'), { family: 'transponder-snail', variant: 'bounty-hunter' });
+assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_BarrelOfFish_BountyHunter'), {
+  family: 'barry-o-fish',
   variant: 'bounty-hunter'
 });
-assert.deepEqual(parseRelicId('XRaySprite_Variant_LootHacker'), {
-  family: 'x-ray',
+assert.deepEqual(parseRelicId('WayfinderSprite_Variant_LootHacker'), {
+  family: 'wayfinder',
   variant: 'loot-hacker'
 });
-assert.deepEqual(parseRelicId('OnigiriSprite_Variant_Galaxy'), {
-  family: 'onigiri',
+assert.deepEqual(parseRelicId('RePeteSprite_Variant_Galaxy'), {
+  family: 're-pete',
   variant: 'loot-hacker'
 });
-assert.deepEqual(parseRelicId('Mega_Man_Variant_A'), {
-  family: 'mega-man',
+assert.deepEqual(parseRelicId('Zero_Point_Piece_Variant_A'), {
+  family: 'zee',
   variant: 'base'
 });
-assert.deepEqual(parseRelicId('828c9446-3eb8-497e-a282-d95b92243c14:OnigiriSprite_Variant_A'), {
-  family: 'onigiri',
+assert.deepEqual(parseRelicId('828c9446-3eb8-497e-a282-d95b92243c14:RePeteSprite_Variant_A'), {
+  family: 're-pete',
   variant: 'base'
 });
-assert.deepEqual(parseRelicId('BulletSprite_Variant_Gold'), {
-  family: 'onigiri',
+assert.deepEqual(parseRelicId('ParrotSprite_Variant_Gold'), {
+  family: 're-pete',
   variant: 'gold'
 });
-assert.deepEqual(parseRelicId('XRaySprite_Variant_A'), { family: 'x-ray', variant: 'base' });
-assert.deepEqual(parseRelicId('OnigiriSprite_Variant_A'), { family: 'onigiri', variant: 'base' });
-assert.deepEqual(parseRelicId('OvershieldSprite_Variant_A'), { family: 'overshield', variant: 'base' });
-assert.deepEqual(parseRelicId('WinnerBSprite_Variant_A'), { family: 'x-ray', variant: 'base' });
-assert.deepEqual(parseRelicId('WinnerCSprite_Variant_CheatMaster'), {
-  family: 'onigiri',
+assert.deepEqual(parseRelicId('WayfinderSprite_Variant_A'), { family: 'wayfinder', variant: 'base' });
+assert.deepEqual(parseRelicId('RePeteSprite_Variant_A'), { family: 're-pete', variant: 'base' });
+assert.deepEqual(parseRelicId('PeelyBonesSprite_Variant_A'), { family: 'halfpeeld', variant: 'base' });
+assert.deepEqual(parseRelicId('CompassSprite_Variant_A'), { family: 'wayfinder', variant: 'base' });
+assert.deepEqual(parseRelicId('ParrotSprite_Variant_CheatMaster'), {
+  family: 're-pete',
   variant: 'cheat-master'
 });
-assert.deepEqual(parseRelicId('ImprovedSlideSprite_Variant_A'), { family: 'mega-man', variant: 'base' });
-assert.deepEqual(parseRelicId('828c9446-3eb8-497e-a282-d95b92243c14:WinnerBSprite_Variant_LootHacker'), {
-  family: 'x-ray',
+assert.deepEqual(parseRelicId('ZeroPointPieceSprite_Variant_A'), { family: 'zee', variant: 'base' });
+assert.deepEqual(parseRelicId('828c9446-3eb8-497e-a282-d95b92243c14:CompassSprite_Variant_LootHacker'), {
+  family: 'wayfinder',
   variant: 'loot-hacker'
 });
-assert.equal(parseRelicId('Quest:quest_s42_spritemastery_jonesy'), null);
-assert.deepEqual(parseCreatureSpriteId('CollectableCreature:Jonesy'), { family: 'jonesy', variant: 'base' });
-assert.deepEqual(parseCreatureSpriteId('CollectableCreatureSprite:JazzJackrabbit_Gold'), {
-  family: 'jackrabbit',
+assert.equal(parseRelicId('Quest:quest_s42_spritemastery_kelper'), null);
+assert.deepEqual(parseCreatureSpriteId('CollectableCreature:Kelper'), { family: 'kelper', variant: 'base' });
+assert.deepEqual(parseCreatureSpriteId('CollectableCreatureSprite:FeedJet_Gold'), {
+  family: 'transponder-snail',
   variant: 'gold'
 });
-assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_EightBitBlaster_Cheatmaster'), {
-  family: 'eight-bit',
+assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_TreasureMap_Cheatmaster'), {
+  family: 'exmarks',
   variant: 'cheat-master'
 });
-assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_XRay_LootHacker'), {
-  family: 'x-ray',
+assert.deepEqual(parseCreatureSpriteId('BR_Creature_Sprite_Compass_LootHacker'), {
+  family: 'wayfinder',
   variant: 'loot-hacker'
 });
 assert.equal(
@@ -627,12 +635,12 @@ assert.equal(
       {
         profile: {
           items: {
-            a: { templateId: 'CollectableCreature:Jonesy', quantity: 1, attributes: { level: 4 } }
+            a: { templateId: 'CollectableCreature:Kelper', quantity: 1, attributes: { level: 4 } }
           }
         }
       }
     ]
-  })['jonesy:base'],
+  })['kelper:base'],
   4
 );
 assert.equal(
@@ -641,13 +649,13 @@ assert.equal(
       {
         profile: {
           items: {
-            a: { templateId: 'Mega_Man_Variant_A', quantity: 1, attributes: { xp: 800, level: 2 } },
-            b: { templateId: 'OnigiriSprite_Variant_A', quantity: 1, attributes: { ml: true, xp: 4000, level: 5 } }
+            a: { templateId: 'Zero_Point_Piece_Variant_A', quantity: 1, attributes: { xp: 800, level: 2 } },
+            b: { templateId: 'RePeteSprite_Variant_A', quantity: 1, attributes: { ml: true, xp: 4000, level: 5 } }
           }
         }
       }
     ]
-  })['mega-man:base'],
+  })['zee:base'],
   2
 );
 assert.equal(
@@ -656,12 +664,12 @@ assert.equal(
       {
         profile: {
           items: {
-            a: { templateId: 'OnigiriSprite_Variant_A', quantity: 1, attributes: { ml: true, xp: 4000, level: 5 } }
+            a: { templateId: 'RePeteSprite_Variant_A', quantity: 1, attributes: { ml: true, xp: 4000, level: 5 } }
           }
         }
       }
     ]
-  })['onigiri:base'],
+  })['re-pete:base'],
   5
 );
 assert.deepEqual(
@@ -671,30 +679,32 @@ assert.deepEqual(
         {
           profile: {
             items: {
-              a: { templateId: 'OnigiriSprite_Variant_A', quantity: 1, attributes: { ml: true, level: 5 } },
-              b: { templateId: 'Mega_Man_Variant_A', quantity: 1, attributes: { ml: true, level: 5 } }
+              a: { templateId: 'RePeteSprite_Variant_A', quantity: 1, attributes: { ml: true, level: 5 } },
+              b: { templateId: 'Zero_Point_Piece_Variant_A', quantity: 1, attributes: { ml: true, level: 5 } }
             }
           }
         }
       ]
     })
   ].sort(),
-  ['mega-man:base', 'onigiri:base']
+  ['re-pete:base', 'zee:base']
 );
 
 const flattened = flattenMagpie({
-  Jonesy_Variant_A: 4,
+  UnbotheredFish_Variant_A: 4,
   MagpieReward_MorningBell_RelicExtractor_S42: 3
 });
-assert.ok(flattened.some((item) => item.templateId === 'Jonesy_Variant_A' && item.quantity === 4));
+assert.ok(flattened.some((item) => item.templateId === 'UnbotheredFish_Variant_A' && item.quantity === 4));
 assert.ok(
   flattened.some((item) => item.templateId === 'MagpieReward_MorningBell_RelicExtractor_S42' && item.quantity === 3)
 );
 assert.equal(
-  flattenMagpie({ Jonesy_Variant_A: 0, Klombo_Variant_Gold: 2 }).some((item) => item.templateId === 'Jonesy_Variant_A'),
+  flattenMagpie({ UnbotheredFish_Variant_A: 0, CoinPile_Variant_Gold: 2 }).some(
+    (item) => item.templateId === 'UnbotheredFish_Variant_A'
+  ),
   false
 );
-assert.ok(flattenMagpie({ Klombo_Variant_Gold: 2 }).some((item) => item.templateId === 'Klombo_Variant_Gold'));
+assert.ok(flattenMagpie({ CoinPile_Variant_Gold: 2 }).some((item) => item.templateId === 'CoinPile_Variant_Gold'));
 
 assert.equal(spriteXpToLevel(0), 1);
 assert.equal(spriteXpToLevel(300), 1);
@@ -707,25 +717,24 @@ const v2Items = parseMagpieV2Inventory({
   inventory: [
     {
       counts: {
-        Jonesy_Variant_A: 2,
+        UnbotheredFish_Variant_A: 2,
         Currency_ExtractionPoints: 8765,
-        NarrowFleaSprite_Variant_A: 2
+        TreasureChestSprite_Variant_A: 2
       },
       entitlementMetadata: {
-        Jonesy_Variant_A: '{"xp":4000,"ml":true}',
-        NarrowFleaSprite_Variant_A: '{"xp":2000,"ml":false}'
+        UnbotheredFish_Variant_A: '{"xp":4000,"ml":true}',
+        TreasureChestSprite_Variant_A: '{"xp":2000,"ml":false}'
       }
     }
   ]
 });
 assert.equal(v2Items.find((item) => item.templateId === 'Currency_ExtractionPoints')?.quantity, 8765);
-assert.equal(v2Items.find((item) => item.templateId === 'Jonesy_Variant_A')?.attributes?.level, 5);
-assert.equal(v2Items.find((item) => item.templateId === 'NarrowFleaSprite_Variant_A')?.attributes?.level, 4);
-assert.equal(parseSpriteLevels(itemsAsProfileForCheck(v2Items))['jonesy:base'], 5);
-assert.deepEqual([...parseSpriteMastered(itemsAsProfileForCheck(v2Items))].sort(), ['jonesy:base']);
+assert.equal(v2Items.find((item) => item.templateId === 'UnbotheredFish_Variant_A')?.attributes?.level, 5);
+assert.equal(v2Items.find((item) => item.templateId === 'TreasureChestSprite_Variant_A')?.attributes?.level, 4);
+assert.equal(parseSpriteLevels(itemsAsProfileForCheck(v2Items))['kelper:base'], 5);
+assert.deepEqual([...parseSpriteMastered(itemsAsProfileForCheck(v2Items))].sort(), ['kelper:base']);
 assert.equal(parseSpriteResources(itemsAsProfileForCheck(v2Items)).dust, 8765);
 
-assert.equal(new Set(SPRITE_EXPORT_ORDER).size, 13);
 assert.deepEqual(parseRelicId('RookGecko_Variant_Cursed'), { family: 'lil-uzi', variant: 'cursed' });
 
 function itemsAsProfileForCheck(
@@ -810,8 +819,8 @@ assert.ok(fortnitemaresGizmos.gizmos.every((g) => !/taco|llama|cheat|snack/.test
 const spriteBag = parseMagpieV2Inventory({
   inventory: [
     {
-      counts: { Jonesy_Variant_A: 2, Currency_ExtractionPoints: 8765 },
-      entitlementMetadata: { Jonesy_Variant_A: '{"xp":4000,"ml":true}' }
+      counts: { UnbotheredFish_Variant_A: 2, Currency_ExtractionPoints: 8765 },
+      entitlementMetadata: { UnbotheredFish_Variant_A: '{"xp":4000,"ml":true}' }
     }
   ]
 });
@@ -822,58 +831,58 @@ const fullBag = parseMagpieV2Inventory({
   inventory: [
     {
       counts: {
-        '828c9446-3eb8-497e-a282-d95b92243c14:Jonesy_Variant_A': 1,
+        '828c9446-3eb8-497e-a282-d95b92243c14:UnbotheredFish_Variant_A': 1,
         '039e7691-eb2a-4ce2-99c5-63c831917870:/MorningBell/CosmicThunder/Item00': 4,
-        OnigiriSprite_Variant_A: 3
+        RePeteSprite_Variant_A: 3
       },
-      entitlementMetadata: { OnigiriSprite_Variant_A: '{"xp":800,"ml":false}' }
+      entitlementMetadata: { RePeteSprite_Variant_A: '{"xp":800,"ml":false}' }
     }
   ]
 });
 const emptyUnfiltered = parseMagpieV2Inventory({ inventory: [] });
 const merged = mergeMagpieItems(spriteBag, gizmoBag, emptyUnfiltered, fullBag);
-assert.equal(merged.filter((item) => magpieLeaf(item.templateId).includes('Jonesy_Variant_A')).length, 1);
-assert.equal(merged.find((item) => magpieLeaf(item.templateId).includes('Jonesy_Variant_A'))?.quantity, 2);
+assert.equal(merged.filter((item) => magpieLeaf(item.templateId).includes('UnbotheredFish_Variant_A')).length, 1);
+assert.equal(merged.find((item) => magpieLeaf(item.templateId).includes('UnbotheredFish_Variant_A'))?.quantity, 2);
 assert.equal(merged.filter((item) => /Item00/.test(item.templateId ?? '')).length, 1);
-assert.ok(merged.some((item) => item.templateId === 'OnigiriSprite_Variant_A' && item.quantity === 3));
+assert.ok(merged.some((item) => item.templateId === 'RePeteSprite_Variant_A' && item.quantity === 3));
 const mergedRes = parseSpriteResources(itemsAsProfileForCheck(merged));
 assert.equal(mergedRes.dust, 8765);
 assert.ok(mergedRes.gizmos.some((g) => g.id === 'golden-fireworks' && g.quantity === 0));
 assert.ok(mergedRes.gizmos.every((g) => !/taco|llama|cheat|snack/.test(g.id)));
-assert.equal(parseSpriteLevels(itemsAsProfileForCheck(merged))['jonesy:base'], 5);
-assert.equal(parseSpriteLevels(itemsAsProfileForCheck(merged))['onigiri:base'], 2);
-assert.ok(parseSpriteMastered(itemsAsProfileForCheck(merged)).has('jonesy:base'));
+assert.equal(parseSpriteLevels(itemsAsProfileForCheck(merged))['kelper:base'], 5);
+assert.equal(parseSpriteLevels(itemsAsProfileForCheck(merged))['re-pete:base'], 2);
+assert.ok(parseSpriteMastered(itemsAsProfileForCheck(merged)).has('kelper:base'));
 
 const v4210Bag = parseMagpieV2Inventory({
   inventory: [
     {
       counts: {
-        WinnerBSprite_Variant_A: 1,
-        WinnerCSprite_Variant_Gold: 1,
-        ImprovedSlideSprite_Variant_A: 1,
-        OvershieldSprite_Variant_A: 2,
-        'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee:XRaySprite_Variant_CheatMaster': 1
+        CompassSprite_Variant_A: 1,
+        ParrotSprite_Variant_Gold: 1,
+        ZeroPointPieceSprite_Variant_A: 1,
+        PeelyBonesSprite_Variant_A: 2,
+        'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee:WayfinderSprite_Variant_CheatMaster': 1
       },
       entitlementMetadata: {
-        WinnerBSprite_Variant_A: '{"xp":4000,"ml":true}',
-        ImprovedSlideSprite_Variant_A: '{"xp":800,"ml":false}',
-        OvershieldSprite_Variant_A: '{"xp":2000,"ml":false}'
+        CompassSprite_Variant_A: '{"xp":4000,"ml":true}',
+        ZeroPointPieceSprite_Variant_A: '{"xp":800,"ml":false}',
+        PeelyBonesSprite_Variant_A: '{"xp":2000,"ml":false}'
       }
     }
   ]
 });
 const v4210Profile = itemsAsProfileForCheck(v4210Bag);
-assert.equal(parseSpriteLevels(v4210Profile)['x-ray:base'], 5);
-assert.equal(parseSpriteLevels(v4210Profile)['onigiri:gold'], 1);
-assert.equal(parseSpriteLevels(v4210Profile)['mega-man:base'], 2);
-assert.equal(parseSpriteLevels(v4210Profile)['overshield:base'], 4);
-assert.equal(parseSpriteLevels(v4210Profile)['x-ray:cheat-master'], 1);
-assert.ok(parseSpriteMastered(v4210Profile).has('x-ray:base'));
+assert.equal(parseSpriteLevels(v4210Profile)['wayfinder:base'], 5);
+assert.equal(parseSpriteLevels(v4210Profile)['re-pete:gold'], 1);
+assert.equal(parseSpriteLevels(v4210Profile)['zee:base'], 2);
+assert.equal(parseSpriteLevels(v4210Profile)['halfpeeld:base'], 4);
+assert.equal(parseSpriteLevels(v4210Profile)['wayfinder:cheat-master'], 1);
+assert.ok(parseSpriteMastered(v4210Profile).has('wayfinder:base'));
 assert.deepEqual(collectMagpieModuleIds(v4210Bag).sort(), ['aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee']);
 assert.deepEqual(
   collectMagpieModuleIds({
     modules: [{ moduleId: '11111111-2222-3333-4444-555555555555' }],
-    inventory: [{ counts: { '828c9446-3eb8-497e-a282-d95b92243c14:Jonesy_Variant_A': 1 } }]
+    inventory: [{ counts: { '828c9446-3eb8-497e-a282-d95b92243c14:UnbotheredFish_Variant_A': 1 } }]
   }).sort(),
   ['11111111-2222-3333-4444-555555555555', '828c9446-3eb8-497e-a282-d95b92243c14']
 );

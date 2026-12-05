@@ -186,7 +186,7 @@ function paintChip(
 }
 
 /**
- * Fortniters-style album: username, X/36, dust + gizmos, BASE + GOLD + CHEAT MASTER rows.
+ * Fortniters-style album: username, X/36, dust + gizmos, one row per SPRITE_EXPORT_VARIANTS entry.
  * Rendered at 3× so 512px sprite art stays sharp on the card.
  */
 export async function exportSpriteAlbumWebp(options: SpriteExportOptions): Promise<SpriteExportResult> {

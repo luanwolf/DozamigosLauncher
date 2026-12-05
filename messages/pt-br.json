@@ -620,6 +620,10 @@
       "title": "Elementais",
       "description": "Elementais e variantes desta temporada, com exportação."
     },
+    "empty": {
+      "title": "Elementais em atualização",
+      "description": "Os Elementais da nova temporada serão adicionados após a atualização oficial do Fortnite. Volte em breve!"
+    },
     "summary": "{count} Elementais e variantes no catálogo",
     "extractedSummary": "{count} extraído(s)",
     "masteredSummary": "{count} dominado(s)",
@@ -650,7 +654,7 @@
       "title": "Sua coleção",
       "perAccount": "As marcações são salvas neste dispositivo, separadas por conta.",
       "noAccount": "Sem conta conectada, as marcações ficam em uma coleção local separada.",
-      "explanation": "O álbum exportado tem três linhas: Base, Valioso e Assombrados. Sem a variante no jogo, o espaço fica vazio.",
+      "explanation": "O álbum exportado tem quatro linhas: Base, Valioso, Assombrados e Dourado. Sem a variante no jogo, o espaço fica vazio.",
       "manualHint": "Marque na mão o que você extraiu e o que já dominou.",
       "syncing": "Consultando elementais e bugigangas da conta…",
       "owned": "Tenho",

@@ -1,58 +1,55 @@
 import { strict as assert } from 'node:assert';
 import { mapApiSpriteFamilyId, SPRITE_FAMILIES, spriteShortName } from './sprites';
 import { applySpriteLocaleFile, fallbackCatalog, resolveSpriteLabel } from './sprites-catalog';
-for (const family of SPRITE_FAMILIES) {
-  const compact = family.slug.replace(/-/g, '');
-  assert.equal(mapApiSpriteFamilyId(family.slug), family.slug, family.slug);
-  assert.equal(mapApiSpriteFamilyId(`${compact}Sprite`), family.slug, `${compact}Sprite`);
-}
-assert.equal(mapApiSpriteFamilyId('NarrowfleaSprite'), 'sonic');
-assert.equal(mapApiSpriteFamilyId('EightBitBlasterSprite'), 'eight-bit');
-assert.equal(mapApiSpriteFamilyId('BulletSprite'), 'onigiri');
-assert.equal(mapApiSpriteFamilyId('Mega_Man'), 'mega-man');
-assert.equal(mapApiSpriteFamilyId('WinnerBSprite'), 'x-ray');
-assert.equal(mapApiSpriteFamilyId('WinnerC'), 'onigiri');
-assert.equal(mapApiSpriteFamilyId('ImprovedSlideSprite'), 'mega-man');
-assert.equal(mapApiSpriteFamilyId('ESD_WinnerDSprite'), 'dumpster-dive');
-assert.equal(mapApiSpriteFamilyId('GhostDamage'), 'blinky');
-assert.equal(mapApiSpriteFamilyId('UnknownSprite'), null);
+
+// Empty between seasons: no fallback labels and no ids resolve until the new Sprites ship.
+assert.equal(SPRITE_FAMILIES.length, 0);
+assert.deepEqual(fallbackCatalog(), { names: {}, abilities: {}, sources: {} });
+assert.equal(mapApiSpriteFamilyId('TreasureChestSprite'), null);
 
 const base = fallbackCatalog();
 const merged = applySpriteLocaleFile(base, {
   sprites: {
-    klombo: { name: 'Elemental Klombo traduzido', ability: 'Habilidade custom' },
-    sonic: { name: 'Elemental Sonic' }
+    plundarrgh: { name: 'Elemental Plundarrgh traduzido', ability: 'Habilidade custom' },
+    chester: { name: 'Elemental Chester' }
   }
 });
-assert.equal(merged.names.klombo, 'Elemental Klombo traduzido');
-assert.equal(merged.abilities.klombo, 'Habilidade custom');
-assert.equal(merged.sources.klombo, 'locale-file');
-assert.equal(merged.names.sonic, 'Elemental Sonic');
-assert.equal(merged.sources.jonesy, 'fallback');
+assert.equal(merged.names.plundarrgh, 'Elemental Plundarrgh traduzido');
+assert.equal(merged.abilities.plundarrgh, 'Habilidade custom');
+assert.equal(merged.sources.plundarrgh, 'locale-file');
+assert.equal(merged.names.chester, 'Elemental Chester');
+assert.equal(merged.sources.kelper, undefined);
 
 const labeled = resolveSpriteLabel(
-  'klombo',
-  { name: 'Elemental Klimbo', ability: 'fallback' },
-  { names: { klombo: 'Elemental Klombo' }, abilities: { klombo: 'api ability' }, sources: { klombo: 'locale-file' } }
+  'plundarrgh',
+  { name: 'Elemental Plundargh', ability: 'fallback' },
+  {
+    names: { plundarrgh: 'Elemental Plundarrgh' },
+    abilities: { plundarrgh: 'api ability' },
+    sources: { plundarrgh: 'locale-file' }
+  }
 );
-assert.equal(labeled.name, 'Elemental Klombo');
+assert.equal(labeled.name, 'Elemental Plundarrgh');
 assert.equal(labeled.ability, 'api ability');
 
 const pt = applySpriteLocaleFile(fallbackCatalog(), {
   sprites: {
-    killswitch: { name: 'Elemental Disruptor' },
-    'storm-scout': { name: 'Elemental Meteorológico' },
-    'x-ray': { name: 'Elemental Raio X' }
+    'lil-uzi': { name: 'Elemental Uzizinho' },
+    'sir-oscar': { name: 'Elemental Sir Óscar' },
+    wayfinder: { name: 'Elemental Localizador' }
   }
 });
 assert.equal(
-  spriteShortName(resolveSpriteLabel('killswitch', { name: 'Elemental Killswitch', ability: '' }, pt).name),
-  'Disruptor'
+  spriteShortName(resolveSpriteLabel('lil-uzi', { name: "Elemental Lil' Uzi Vert Jr.", ability: '' }, pt).name),
+  'Uzizinho'
 );
 assert.equal(
-  spriteShortName(resolveSpriteLabel('storm-scout', { name: 'Elemental Storm Scout', ability: '' }, pt).name),
-  'Meteorológico'
+  spriteShortName(resolveSpriteLabel('sir-oscar', { name: 'Elemental Sir Oscar the Second', ability: '' }, pt).name),
+  'Sir Óscar'
 );
-assert.equal(spriteShortName(resolveSpriteLabel('x-ray', { name: 'Elemental X-Ray', ability: '' }, pt).name), 'Raio X');
+assert.equal(
+  spriteShortName(resolveSpriteLabel('wayfinder', { name: 'Elemental Wayfinder', ability: '' }, pt).name),
+  'Localizador'
+);
 
 console.log('sprites-catalog self-check passed');

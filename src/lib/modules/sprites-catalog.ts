@@ -1,5 +1,3 @@
-import { getApiFortniteKey } from '$lib/env';
-import { apiFortniteService } from '$lib/http';
 import { mapApiSpriteFamilyId, SPRITE_FAMILIES } from '$lib/modules/sprites';
 
 export type SpriteLabelSource = 'locale-file' | 'cosmetic' | 'sprites-api' | 'fallback';
@@ -100,6 +98,7 @@ export async function loadSpriteLocaleFile(locale?: string): Promise<SpriteLocal
 }
 
 async function localizedCosmeticName(id: string, lang: string): Promise<string | null> {
+  const { apiFortniteService } = await import('$lib/http');
   const cosmetic = await apiFortniteService
     .get<ApiCosmetic>(`v2/cosmetics/${encodeURIComponent(id)}`, { searchParams: { lang } })
     .json()
@@ -108,6 +107,9 @@ async function localizedCosmeticName(id: string, lang: string): Promise<string |
 }
 
 async function applyApiSpriteCatalog(catalog: SpriteCatalogLabels, locale?: string): Promise<void> {
+  // Lazy: $lib/http pulls in Tauri, which would stop the pure helpers from loading in selfchecks.
+  const { getApiFortniteKey } = await import('$lib/env');
+  const { apiFortniteService } = await import('$lib/http');
   if (!getApiFortniteKey()) return;
 
   const lang = apiLang(locale);

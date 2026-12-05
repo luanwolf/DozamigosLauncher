@@ -77,8 +77,6 @@ const SPRITE_MAGPIE_MODULE = '828c9446-3eb8-497e-a282-d95b92243c14';
 const GIZMO_MAGPIE_MODULE = '039e7691-eb2a-4ce2-99c5-63c831917870';
 const KNOWN_MAGPIE_MODULES = [SPRITE_MAGPIE_MODULE, GIZMO_MAGPIE_MODULE];
 const MAGPIE_MODULE_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const EOS_MAGPIE_UA =
-  'EOS-SDK/1.19.4200.0-56705564@Fortnite (Windows/10.0.26100.8972.64bit) Fortnite/++Fortnite+Release-42.00-CL-56878558';
 const RELIC_ID_RE =
   /^([A-Za-z0-9]+(?:_[A-Za-z0-9]+)*)(?:Sprite)?_Variant_(A|Gold|CheatMaster|LootHacker|Galaxy|BountyHunter|Bounty|Reaper|TrickTreat|TrickOrTreat|Fortune|Jeweled|Cursed)$/i;
 
@@ -86,9 +84,9 @@ const GIZMO_ICON_ROOT = '/elementals/gizmos';
 
 /**
  * Treasure Hunters gizmos. Override leftovers (taco, llama, cheat locator, snack lantern) are gone.
- * ponytail: Epic still stores the three surviving gizmos on the old CosmicThunder slots.
- * Golden Fireworks and Sprite Locator have no named key in the live bag, so they stay at 0.
- * Ceiling: set magpieKey when a dump shows FlameCeleb or RelicFinder on a slot.
+ * ponytail: Epic still stores three gizmos on the old CosmicThunder slots. Golden Fireworks
+ * (WID_FlameCeleb_Consumable_S43) and Sprite Locator (WID_RelicFinder) are matched by item id.
+ * Ceiling: set magpieKey if a dump shows either one on a CosmicThunder slot instead.
  */
 export const SPRITE_GIZMO_CATALOG: {
   id: string;
@@ -425,8 +423,7 @@ async function fetchMagpieBag(
         ...(moduleId ? { moduleFilters: `${moduleId}:*` } : {})
       },
       headers: {
-        Authorization: `Bearer ${session.accessToken}`,
-        'X-User-Agent': EOS_MAGPIE_UA
+        Authorization: `Bearer ${session.accessToken}`
       }
     })
     .json()
@@ -492,8 +489,7 @@ async function fetchMagpieModules(
   accountId: string
 ) {
   const headers = {
-    Authorization: `Bearer ${session.accessToken}`,
-    'X-User-Agent': EOS_MAGPIE_UA
+    Authorization: `Bearer ${session.accessToken}`
   };
   const paths = [
     `deployment/${EOS_DEPLOYMENT_ID}/domain/FN1/account/${accountId}/workspace/default/linkMode/live/modules`,
@@ -639,14 +635,12 @@ export async function fetchSpriteAccountState(account: AccountData): Promise<Spr
   const { clientQuestLogin, queryProfile } = await import('$lib/modules/mcp');
   // Soft refresh so seasonal Device / Dust stacks land before we read them.
   await clientQuestLogin(account, 'athena').catch(() => null);
-  const athena = await queryProfile(account, 'athena');
-  const collections = await queryProfile(account, 'collections')
-    .then((p) => p)
-    .catch(() => null);
-  const commonCore = await queryProfile(account, 'common_core')
-    .then((p) => p)
-    .catch(() => null);
-  const magpie = await fetchMagpieProfile(account).catch(() => null);
+  const [athena, collections, commonCore, magpie] = await Promise.all([
+    queryProfile(account, 'athena'),
+    queryProfile(account, 'collections').catch(() => null),
+    queryProfile(account, 'common_core').catch(() => null),
+    fetchMagpieProfile(account).catch(() => null)
+  ]);
 
   const progress = parseSpriteProgress(athena);
   for (const key of parseSpriteMastered(athena, collections, commonCore, magpie)) {
