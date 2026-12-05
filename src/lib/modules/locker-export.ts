@@ -326,8 +326,6 @@ export async function drawFortniteApiCredit(
       ctx.drawImage(appIcon, rightX, footerY - appIconSize / 2, appIconSize, appIconSize);
       rightX += appIconSize + 6;
       appIcon.close();
-    } else {
-      appIcon?.close();
     }
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
     ctx.fillText(APP_NAME, rightX, footerY);

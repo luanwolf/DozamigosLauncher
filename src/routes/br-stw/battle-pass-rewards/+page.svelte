@@ -75,7 +75,7 @@
         error,
         message: $t('battlePassRewards.claimFailed'),
         account,
-        toastId: true
+        toastId: 'battle-pass-claim-failed'
       });
     }
     busy = false;
@@ -97,7 +97,7 @@
         error,
         message: $t('battlePassRewards.claimFailed'),
         account,
-        toastId: true
+        toastId: 'battle-pass-claim-failed'
       });
     }
     busy = false;

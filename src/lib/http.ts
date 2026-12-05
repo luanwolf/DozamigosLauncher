@@ -36,9 +36,8 @@ export const tauriKy = ky.create({
 });
 
 const manifest = await getFortniteManifest().catch(() => null);
-const defaultUserAgent = manifest?.appVersionString
-  ? `Fortnite/${manifest.appVersionString.replace('-Windows', '')} Windows/10.0.26100.1.256.64bit`
-  : 'Fortnite/++Fortnite+Release-42.00-CL-56878558 Windows/10.0.26100.1.256.64bit';
+const fortniteBuild = manifest?.appVersionString?.replace('-Windows', '') || '++Fortnite+Release-42.00-CL-56878558';
+const defaultUserAgent = `Fortnite/${fortniteBuild} Windows/10.0.26100.1.256.64bit`;
 
 let userAgent = defaultUserAgent;
 
@@ -86,7 +85,11 @@ export const magpieService = epicService.extend({
 
 /** Magpie v2 — Sprite Dust / relics / gizmos. Host from Fortnite.exe (not magpie/v1). */
 export const magpieV2Service = epicService.extend({
-  prefix: 'https://gc.svc.live.fngw.ol.epicgames.com/api/magpie/v2'
+  prefix: 'https://gc.svc.live.fngw.ol.epicgames.com/api/magpie/v2',
+  // Magpie expects the game's EOS SDK agent; the build follows the installed Fortnite.
+  headers: {
+    'X-User-Agent': `EOS-SDK/1.19.4200.0-56705564@Fortnite (Windows/10.0.26100.8972.64bit) Fortnite/${fortniteBuild}`
+  }
 });
 
 export const friendService = epicService.extend({

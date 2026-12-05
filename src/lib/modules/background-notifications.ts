@@ -7,7 +7,12 @@ import { isLeavingSoon } from '$lib/modules/shop-history';
 import { fetchAvailableCardPacks } from '$lib/modules/free-llamas';
 import { fetchFreeGames } from '$lib/modules/free-games';
 import { refreshLiveBrData } from '$lib/modules/account-data';
-import { getStatusPage, statusFromFortniteApi, statusFromStatusPage } from '$lib/modules/server-status';
+import {
+  getStatusPage,
+  statusFromFortniteApi,
+  statusFromStatusPage,
+  type FortniteServiceStatus
+} from '$lib/modules/server-status';
 import { fetchSteamFreeGames } from '$lib/modules/steam-free-games';
 import { findNewSteamFreeAppIds } from '$lib/modules/steam-free-games-notify';
 import { setWorldInfoCache } from '$lib/modules/world-info';
@@ -24,7 +29,7 @@ const STORAGE_KEY = 'backgroundNotificationState';
 const CHECK_INTERVAL_MS = 5 * 60 * 1000;
 const QUEST_DAY_CHECK_MS = 60 * 1000;
 
-type ServerStatusKey = 'UP' | 'PARTIAL_OUTAGE' | 'UNDER_MAINTENANCE' | 'MAJOR_OUTAGE';
+type ServerStatusKey = FortniteServiceStatus;
 
 type MissionAlertsSnapshot = {
   totalVbucks: number;

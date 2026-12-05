@@ -19,7 +19,7 @@ function evalCurve(keys: CurvePoint[], key: number): number {
 }
 
 const HOMEBASE_RATING = homebaseRatingKeys as CurvePoint[];
-const SURVIVOR_RATING = survivorRatingTables as Record<string, CurvePoint[]>;
+const SURVIVOR_RATING = survivorRatingTables as unknown as Record<string, CurvePoint[]>;
 
 export type FortStats = {
   fortitude: number;

@@ -148,7 +148,7 @@
   {:else if leaksData}
 
     {#if dayGroups.length}
-      <Accordion.Root class="w-full space-y-2" type="single" collapsible bind:value={openDay}>
+      <Accordion.Root class="w-full space-y-2" type="single" bind:value={openDay}>
         {#each dayGroups as group (group.dateKey)}
           <Accordion.Item class="group overflow-hidden rounded-md border border-border/50 bg-card/40" value={group.dateKey}>
             <div class="flex w-full items-center gap-2 pl-3 pr-2">

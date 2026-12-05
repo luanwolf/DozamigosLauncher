@@ -87,7 +87,8 @@
       {alt}
       src={imageUrl}
       onload={(event) => {
-        applyRatio(event.currentTarget.naturalWidth, event.currentTarget.naturalHeight);
+        const img = event.currentTarget as HTMLImageElement;
+        applyRatio(img.naturalWidth, img.naturalHeight);
       }}
     />
   {:else}

@@ -444,10 +444,14 @@ type FnApiMapResponse = {
 export async function fetchMap(locale?: string): Promise<FortniteMapData> {
   const language = (locale && LOCALE_TO_FN_LANG[locale]) || 'pt-BR';
   const response = await fortniteApiService.get<FnApiMapResponse>('v1/map', { searchParams: { language } }).json();
+  // The image URL never changes but is served with a 1-year max-age, so the webview kept last season's map.
+  // shortcut: refetches at most once a day (UTC), a mid-day map update shows the next day; switch to a hash if the API ever exposes one.
+  const day = new Date().toISOString().slice(0, 10);
+  const fresh = (url: string) => `${url}${url.includes('?') ? '&' : '?'}d=${day}`;
 
   return {
-    imageBlank: response.data.images.blank,
-    imagePois: response.data.images.pois,
+    imageBlank: fresh(response.data.images.blank),
+    imagePois: fresh(response.data.images.pois),
     pois: response.data.pois
   };
 }

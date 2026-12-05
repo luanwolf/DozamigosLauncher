@@ -54,9 +54,16 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Test release changes
+        shell: bash
         run: |
-          bun src/lib/modules/fortnite-season.selfcheck.ts
-          bun src/lib/modules/sprites.selfcheck.ts
+          # Paraglide output is generated, not committed; selfchecks import it.
+          bunx paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide
+          bun run check
+          for f in $(find src -name '*.selfcheck.ts'); do
+            echo "::group::$f"
+            bun "$f"
+            echo "::endgroup::"
+          done
           cargo test --manifest-path src-tauri/Cargo.toml manifest_tests --lib
 
       - uses: tauri-apps/tauri-action@v0
