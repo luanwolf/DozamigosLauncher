@@ -13,6 +13,7 @@
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write . && eslint --fix .",
     "tauri:dev": "tauri dev --config src-tauri/tauri.conf.dev.json",
+    "tauri:dev:npm": "tauri dev --config src-tauri/tauri.conf.dev.json --config src-tauri/tauri.conf.npm.json",
     "tauri:build": "tauri build"
   },
   "devDependencies": {

@@ -96,6 +96,8 @@ bun install
 bun run tauri:dev
 ```
 
+Sem o Bun, com Node instalado: `npm install` e `npm run tauri:dev:npm`.
+
 O perfil de dev usa o identificador `com.dozamigos-launcher.dev` e uma pasta própria no AppData, então ele
 roda ao lado da versão instalada sem misturar contas nem configurações.
 
