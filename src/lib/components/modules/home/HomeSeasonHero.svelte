@@ -152,6 +152,20 @@
   <div class="storm-hero-veil" aria-hidden="true"></div>
 
   <div class="storm-hero-copy">
+    {#if current.kind === 'season' && !loading && battlePass}
+      <div class="storm-hero-level mb-auto self-start">
+        <p class="text-sm font-semibold tracking-wide text-foreground">
+          {$t('home.season.battlePass.levelCurrent', { level: battlePass.level })}
+        </p>
+        <Progress class="mt-2 h-1.5 bg-background/50" value={battlePassLevelProgress ?? 0} />
+        <p class="mt-1.5 text-xs text-muted-foreground">
+          {$t('home.season.battlePass.xpInLevel', {
+            current: xpInLevel.toLocaleString(),
+            total: BOOK_XP_PER_LEVEL.toLocaleString()
+          })}
+        </p>
+      </div>
+    {/if}
     {#key activeIndex}
       <div class="storm-hero-slide w-full">
         {#if current.kind === 'season'}
@@ -161,7 +175,7 @@
               <p class="text-sm text-foreground/80">{$t('loading')}</p>
             </div>
           {:else}
-            <div class="flex w-full flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <div class="flex w-full flex-col gap-5">
               <div class="max-w-xl min-w-0 space-y-2">
                 <p class="label-kicker text-primary">{$t('home.season.kicker')}</p>
                 <h1 class="text-holo font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
@@ -180,21 +194,6 @@
                   </Button>
                 </div>
               </div>
-
-              {#if battlePass}
-                <div class="storm-hero-level shrink-0 sm:mb-1">
-                  <p class="text-sm font-semibold tracking-wide text-foreground">
-                    {$t('home.season.battlePass.levelCurrent', { level: battlePass.level })}
-                  </p>
-                  <Progress class="mt-2 h-1.5 bg-background/50" value={battlePassLevelProgress ?? 0} />
-                  <p class="mt-1.5 text-xs text-muted-foreground">
-                    {$t('home.season.battlePass.xpInLevel', {
-                      current: xpInLevel.toLocaleString(),
-                      total: BOOK_XP_PER_LEVEL.toLocaleString()
-                    })}
-                  </p>
-                </div>
-              {/if}
             </div>
           {/if}
         {:else if current.kind === 'steam'}
