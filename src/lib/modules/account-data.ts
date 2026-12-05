@@ -16,7 +16,6 @@ import { clientQuestLogin, queryProfile } from '$lib/modules/mcp';
 import { runProbes } from '$lib/modules/process-validator';
 import { fetchSpriteAccountState, type SpriteAccountState } from '$lib/modules/sprites-account';
 import { fetchSpriteCatalogLabels, type SpriteCatalogLabels } from '$lib/modules/sprites-catalog';
-import { fetchStwStore } from '$lib/modules/stw-catalog';
 import { accountStore } from '$lib/storage';
 import type { AccountData } from '$types/account';
 import type { EpicAccountById } from '$types/game/lookup';
@@ -50,6 +49,8 @@ export const stwStoreCache = createCache<AccountData, StwStoreData>(byAccount, a
     queryProfile(account, 'common_core')
   ]);
 
+  // Lazy: stw-catalog pulls ~400 KB of item locales that the first screen never needs.
+  const { fetchStwStore } = await import('$lib/modules/stw-catalog');
   return fetchStwStore(account, profile.profileChanges[0].profile, commonCore.profileChanges[0].profile, get(language));
 });
 
