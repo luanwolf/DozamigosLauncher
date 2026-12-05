@@ -1,0 +1,48 @@
+name: 'ci'
+
+# Same checks as the release job, on main and on every pull request, so a break shows up before publishing.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type-check and selfchecks
+        shell: bash
+        run: |
+          # Paraglide output is generated, not committed; selfchecks import it.
+          bunx paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide
+          bun run check
+          for f in $(find src -name '*.selfcheck.ts'); do
+            echo "::group::$f"
+            bun "$f"
+            echo "::endgroup::"
+          done
+
+      - name: Rust tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml manifest_tests --lib
