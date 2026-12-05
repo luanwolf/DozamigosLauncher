@@ -142,14 +142,10 @@
   });
 </script>
 
-<PageContent
-  center
-  centerClass={HUD_PAGE_WIDTH}
-  description={$t('stwStore.page.description')}
->
+<PageContent center centerClass={HUD_PAGE_WIDTH} description={$t('stwStore.page.description')}>
   {#snippet title()}
     <div class="flex flex-wrap items-end gap-x-3 gap-y-2">
-      <h2 class="font-display text-2xl leading-none text-foreground sm:text-3xl md:text-4xl">
+      <h2 class="text-holo font-display text-2xl leading-none text-foreground sm:text-3xl md:text-4xl">
         {$t('stwStore.page.title')}
       </h2>
       {#if store}
@@ -214,7 +210,7 @@
               {sectionTitle(section.id)}
             </h2>
             {#if section.id === 'CardPackStorePreroll'}
-              <span class="border border-border/70 bg-card px-2.5 py-1.5 text-xs text-muted-foreground">
+              <span class="rounded-md border border-border/70 bg-card px-2.5 py-1.5 text-xs text-muted-foreground">
                 {$t('stwStore.llamas.rotation', { time: llamaRotationRemaining })}
               </span>
             {/if}

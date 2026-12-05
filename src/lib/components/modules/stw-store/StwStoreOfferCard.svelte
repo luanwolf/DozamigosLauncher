@@ -31,7 +31,7 @@
 
 <article
   class={cn(
-    'flex h-full min-h-[260px] flex-col overflow-hidden border border-border/70 bg-card',
+    'flex h-full min-h-[260px] flex-col overflow-hidden rounded-lg border border-border/70 bg-card transition-colors [content-visibility:auto] hover:border-primary/50',
     owned && 'opacity-80'
   )}
   aria-label={offer.title}

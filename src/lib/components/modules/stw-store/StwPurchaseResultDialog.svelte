@@ -40,7 +40,7 @@
     <div class="grid max-h-[50vh] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-4">
       {#each merged as item (item.templateId)}
         {@const rarityColor = RarityColors[item.display.rarity] ?? RarityColors.c}
-        <div class="flex flex-col border border-border/70 bg-card" title={item.display.name}>
+        <div class="flex flex-col overflow-hidden rounded-md border border-border/70 bg-card" title={item.display.name}>
           <div style="background-color: {rarityColor}12" class="relative flex h-16 items-center justify-center p-1.5">
             <img class="max-h-full max-w-full object-contain" alt="" loading="lazy" src={item.display.imageUrl} />
             {#if item.quantity > 1}
