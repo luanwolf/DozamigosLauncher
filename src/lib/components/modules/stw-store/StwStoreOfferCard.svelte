@@ -69,10 +69,7 @@
     </div>
 
     <div class="mt-auto flex items-center gap-1.5 border-t border-border/60 pt-2">
-      {#if owned}
-        <CheckIcon class="size-4 shrink-0 text-emerald-500" />
-        <span class="text-sm font-bold text-emerald-500">{$t('stwStore.owned')}</span>
-      {:else if offer.price.finalPrice === 0}
+      {#if offer.price.finalPrice === 0}
         <span class="text-base font-bold text-primary">{$t('stwStore.free')}</span>
       {:else}
         <img class="size-4 shrink-0" alt={currency.name} src={currency.imageUrl} />
@@ -81,7 +78,7 @@
     </div>
 
     <Button
-      class="mt-2 h-8 w-full shrink-0 text-xs"
+      class={cn('mt-2 h-8 w-full shrink-0 text-xs', owned && 'text-emerald-400 disabled:opacity-100')}
       disabled={isPurchasing || !canAfford || atLimit || owned}
       loading={isPurchasing}
       onclick={onPurchase}
