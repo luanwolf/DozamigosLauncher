@@ -92,7 +92,7 @@
       pointer-events: none;
       z-index: 9999;
       opacity: 0.95;
-      box-shadow: 0 8px 32px -4px rgb(0 0 0 / 0.2), 0 0 0 1px hsl(var(--primary) / 0.3);
+      box-shadow: 0 8px 32px -4px rgb(0 0 0 / 0.2), 0 0 0 1px color-mix(in oklch, var(--primary) 30%, transparent);
       border-radius: inherit;
       transform: scale(1.02);
       transition: transform 0ms;
