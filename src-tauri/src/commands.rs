@@ -17,48 +17,115 @@ use {
 
 use tauri::command;
 
+/// Every place the Epic Games Launcher (stable or beta) may keep its install manifests.
+/// The registry wins because a moved/reinstalled launcher updates it; ProgramData is the default.
 #[cfg(windows)]
-#[command]
-pub fn get_fortnite_manifest() -> Result<Option<serde_json::Value>, String> {
-    let program_data = std::env::var_os("PROGRAMDATA")
-        .ok_or_else(|| "PROGRAMDATA is not set".to_string())?;
-    let dir = std::path::PathBuf::from(program_data)
-        .join("Epic")
-        .join("EpicGamesLauncher")
-        .join("Data")
-        .join("Manifests");
-    let entries = match std::fs::read_dir(&dir) {
-        Ok(entries) => entries,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
-        Err(error) => return Err(format!("Cannot read Epic manifests: {error}")),
-    };
-    for entry in entries {
-        let entry = entry.map_err(|error| error.to_string())?;
-        if entry.path().extension().and_then(|ext| ext.to_str()) != Some("item") {
-            continue;
-        }
-        let content = match std::fs::read_to_string(entry.path()) {
-            Ok(content) => content,
-            Err(error) => {
-                eprintln!("Cannot read Epic manifest {}: {error}", entry.path().display());
-                continue;
-            }
-        };
-        let manifest: serde_json::Value = match serde_json::from_str(&content) {
-            Ok(manifest) => manifest,
-            Err(error) => {
-                eprintln!("Invalid Epic manifest {}: {error}", entry.path().display());
-                continue;
-            }
-        };
-        if is_fortnite_manifest(&manifest) {
-            return Ok(Some(manifest));
+fn epic_manifest_dirs() -> Vec<std::path::PathBuf> {
+    use std::path::PathBuf;
+    use windows::Win32::System::Registry::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+
+    let mut dirs: Vec<PathBuf> = Vec::new();
+    for key in ["SOFTWARE\\WOW6432Node\\Epic Games\\EpicGamesLauncher", "SOFTWARE\\Epic Games\\EpicGamesLauncher"] {
+        if let Some(data) = read_reg_string(HKEY_LOCAL_MACHINE, key, Some("AppDataPath")) {
+            dirs.push(PathBuf::from(data.trim()).join("Manifests"));
         }
     }
-    Ok(None)
+    if let Some(dir) = read_reg_string(HKEY_CURRENT_USER, "SOFTWARE\\Epic Games\\EOS", Some("ModSdkMetadataDir")) {
+        dirs.push(PathBuf::from(dir.trim()));
+    }
+    if let Some(program_data) = std::env::var_os("PROGRAMDATA") {
+        dirs.push(PathBuf::from(program_data).join("Epic\\EpicGamesLauncher\\Data\\Manifests"));
+    }
+
+    let mut seen = std::collections::HashSet::new();
+    dirs.retain(|dir| seen.insert(dir.to_string_lossy().replace('/', "\\").trim_end_matches('\\').to_lowercase()));
+    dirs
 }
 
 #[cfg(windows)]
+fn read_fortnite_manifests(dir: &std::path::Path) -> Vec<serde_json::Value> {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return Vec::new();
+    };
+    entries
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("item"))
+        .filter_map(|path| match std::fs::read_to_string(&path).map(|c| serde_json::from_str::<serde_json::Value>(&c)) {
+            Ok(Ok(manifest)) => Some(manifest),
+            Ok(Err(error)) => {
+                eprintln!("Invalid Epic manifest {}: {error}", path.display());
+                None
+            }
+            Err(error) => {
+                eprintln!("Cannot read Epic manifest {}: {error}", path.display());
+                None
+            }
+        })
+        .filter(is_fortnite_manifest)
+        .collect()
+}
+
+/// `LauncherInstalled.dat` survives when the `.item` files are missing (e.g. after a launcher reset).
+/// Shaped like a manifest so the frontend reads it the same way.
+#[cfg(windows)]
+fn read_launcher_installed() -> Vec<serde_json::Value> {
+    let Some(program_data) = std::env::var_os("PROGRAMDATA") else {
+        return Vec::new();
+    };
+    let path = std::path::PathBuf::from(program_data).join("Epic\\UnrealEngineLauncher\\LauncherInstalled.dat");
+    let Some(data) = std::fs::read_to_string(path).ok().and_then(|c| serde_json::from_str::<serde_json::Value>(&c).ok()) else {
+        return Vec::new();
+    };
+    data.get("InstallationList")
+        .and_then(|list| list.as_array())
+        .into_iter()
+        .flatten()
+        .map(|entry| {
+            serde_json::json!({
+                "AppName": entry.get("AppName").cloned().unwrap_or_default(),
+                "DisplayName": "Fortnite",
+                "InstallLocation": entry.get("InstallLocation").cloned().unwrap_or_default(),
+                "AppVersionString": entry.get("AppVersion").cloned().unwrap_or_default(),
+                "CatalogNamespace": "fn",
+                "LaunchCommand": "",
+                "LaunchExecutable": "FortniteGame/Binaries/Win64/FortniteLauncher.exe"
+            })
+        })
+        .filter(is_fortnite_manifest)
+        .collect()
+}
+
+#[cfg(windows)]
+const FORTNITE_CLIENT_EXE: &str = "FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping.exe";
+
+/// Several manifests can claim Fortnite (stale ones from an old drive or a reinstall).
+/// Prefer one whose game files exist and that Epic marks complete; then any with files; then the first.
+fn pick_fortnite_manifest(
+    candidates: Vec<serde_json::Value>,
+    has_client: impl Fn(&str) -> bool,
+) -> Option<serde_json::Value> {
+    let location = |m: &serde_json::Value| m.get("InstallLocation").and_then(|v| v.as_str()).unwrap_or("").to_string();
+    let complete = |m: &serde_json::Value| !m.get("bIsIncompleteInstall").and_then(|v| v.as_bool()).unwrap_or(false);
+
+    let ranked = candidates.iter().max_by_key(|m| (has_client(&location(m)), complete(m)));
+    match ranked {
+        Some(best) if has_client(&location(best)) => Some(best.clone()),
+        _ => candidates.into_iter().next(),
+    }
+}
+
+#[cfg(windows)]
+#[command]
+pub fn get_fortnite_manifest() -> Result<Option<serde_json::Value>, String> {
+    let mut candidates: Vec<serde_json::Value> =
+        epic_manifest_dirs().iter().flat_map(|dir| read_fortnite_manifests(dir)).collect();
+    candidates.extend(read_launcher_installed());
+    Ok(pick_fortnite_manifest(candidates, |location| {
+        std::path::Path::new(location).join(FORTNITE_CLIENT_EXE).is_file()
+    }))
+}
+
 fn is_fortnite_manifest(manifest: &serde_json::Value) -> bool {
     ["AppName", "DisplayName"].iter().any(|key| {
         manifest.get(key).and_then(|value| value.as_str())
@@ -67,10 +134,26 @@ fn is_fortnite_manifest(manifest: &serde_json::Value) -> bool {
         .is_some_and(|location| !location.trim().is_empty())
 }
 
-#[cfg(all(test, windows))]
+#[cfg(test)]
 mod manifest_tests {
-    use super::is_fortnite_manifest;
+    use super::{is_fortnite_manifest, pick_fortnite_manifest};
     use serde_json::json;
+
+    #[test]
+    fn prefers_a_complete_install_whose_files_exist() {
+        let stale = json!({"AppName": "Fortnite", "InstallLocation": "C:\\Old\\Fortnite"});
+        let partial = json!({"AppName": "Fortnite", "InstallLocation": "E:\\Fortnite", "bIsIncompleteInstall": true});
+        let good = json!({"AppName": "Fortnite", "InstallLocation": "D:\\Games\\Fortnite"});
+        let exists = |loc: &str| loc != "C:\\Old\\Fortnite";
+
+        let picked = pick_fortnite_manifest(vec![stale.clone(), partial.clone(), good.clone()], exists);
+        assert_eq!(picked, Some(good));
+        // Only incomplete installs on disk: still better than a stale path.
+        assert_eq!(pick_fortnite_manifest(vec![stale.clone(), partial.clone()], exists), Some(partial));
+        // Nothing on disk: keep the old behaviour (first manifest) so the error stays meaningful.
+        assert_eq!(pick_fortnite_manifest(vec![stale.clone()], |_| false), Some(stale));
+        assert_eq!(pick_fortnite_manifest(vec![], |_| true), None);
+    }
 
     #[test]
     fn identifies_fortnite_without_relying_on_its_display_name() {
@@ -314,50 +397,38 @@ fn epic_launcher_candidates() -> Vec<std::path::PathBuf> {
     paths
 }
 
+/// Reads a REG_SZ value (`None` name = the key's default value).
 #[cfg(windows)]
-fn read_epic_protocol_exe() -> Option<std::path::PathBuf> {
+fn read_reg_string(
+    root: windows::Win32::System::Registry::HKEY,
+    subkey: &str,
+    name: Option<&str>,
+) -> Option<String> {
     use std::os::windows::ffi::OsStringExt;
     use windows::core::PCWSTR;
     use windows::Win32::Foundation::ERROR_SUCCESS;
-    use windows::Win32::System::Registry::{
-        RegCloseKey, RegOpenKeyExW, RegQueryValueExW, HKEY_CLASSES_ROOT, KEY_READ, REG_VALUE_TYPE,
-    };
+    use windows::Win32::System::Registry::{RegCloseKey, RegOpenKeyExW, RegQueryValueExW, KEY_READ, REG_VALUE_TYPE};
 
-    let subkey: Vec<u16> = "com.epicgames.launcher\\shell\\open\\command\0"
-        .encode_utf16()
-        .collect();
+    let subkey: Vec<u16> = subkey.encode_utf16().chain(Some(0)).collect();
+    let name: Option<Vec<u16>> = name.map(|n| n.encode_utf16().chain(Some(0)).collect());
+    let name_ptr = name.as_ref().map_or(PCWSTR::null(), |n| PCWSTR(n.as_ptr()));
 
     unsafe {
         let mut hkey = std::mem::zeroed();
-        if RegOpenKeyExW(
-            HKEY_CLASSES_ROOT,
-            PCWSTR(subkey.as_ptr()),
-            Some(0),
-            KEY_READ,
-            &mut hkey,
-        ) != ERROR_SUCCESS
-        {
+        if RegOpenKeyExW(root, PCWSTR(subkey.as_ptr()), Some(0), KEY_READ, &mut hkey) != ERROR_SUCCESS {
             return None;
         }
 
         let mut kind = REG_VALUE_TYPE::default();
         let mut size = 0u32;
-        let _ = RegQueryValueExW(hkey, PCWSTR::null(), None, Some(&mut kind), None, Some(&mut size));
-
+        let _ = RegQueryValueExW(hkey, name_ptr, None, Some(&mut kind), None, Some(&mut size));
         if size == 0 {
             let _ = RegCloseKey(hkey);
             return None;
         }
 
         let mut buf = vec![0u8; size as usize];
-        let status = RegQueryValueExW(
-            hkey,
-            PCWSTR::null(),
-            None,
-            Some(&mut kind),
-            Some(buf.as_mut_ptr()),
-            Some(&mut size),
-        );
+        let status = RegQueryValueExW(hkey, name_ptr, None, Some(&mut kind), Some(buf.as_mut_ptr()), Some(&mut size));
         let _ = RegCloseKey(hkey);
         if status != ERROR_SUCCESS {
             return None;
@@ -368,21 +439,26 @@ fn read_epic_protocol_exe() -> Option<std::path::PathBuf> {
             .map(|c| u16::from_le_bytes([c[0], c[1]]))
             .take_while(|c| *c != 0)
             .collect();
-        let value = std::ffi::OsString::from_wide(&wide)
-            .to_string_lossy()
-            .to_string();
-
-        // "D:\Epic Games\...\EpicGamesLauncher.exe" %1
-        let trimmed = value.trim();
-        let exe = if let Some(rest) = trimmed.strip_prefix('"') {
-            rest.split('"').next().unwrap_or("").to_string()
-        } else {
-            trimmed.split_whitespace().next().unwrap_or("").to_string()
-        };
-
-        let path = std::path::PathBuf::from(exe);
-        path.is_file().then_some(path)
+        Some(std::ffi::OsString::from_wide(&wide).to_string_lossy().to_string())
     }
+}
+
+#[cfg(windows)]
+fn read_epic_protocol_exe() -> Option<std::path::PathBuf> {
+    use windows::Win32::System::Registry::HKEY_CLASSES_ROOT;
+
+    let value = read_reg_string(HKEY_CLASSES_ROOT, "com.epicgames.launcher\\shell\\open\\command", None)?;
+
+    // "D:\Epic Games\...\EpicGamesLauncher.exe" %1
+    let trimmed = value.trim();
+    let exe = if let Some(rest) = trimmed.strip_prefix('"') {
+        rest.split('"').next().unwrap_or("").to_string()
+    } else {
+        trimmed.split_whitespace().next().unwrap_or("").to_string()
+    };
+
+    let path = std::path::PathBuf::from(exe);
+    path.is_file().then_some(path)
 }
 
 /// Opens a custom URL protocol via the OS (e.g. Epic Games Launcher deep links).
