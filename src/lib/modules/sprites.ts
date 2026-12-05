@@ -1,3 +1,4 @@
+import season from '$lib/data/season.json';
 import type { AccountData } from '$types/account';
 
 export type SpriteRarity = 'rare' | 'epic' | 'legendary' | 'mythic';
@@ -36,10 +37,10 @@ const IMAGE_ROOT = '/elementals';
 export const SPRITE_EXPORT_VARIANTS: SpriteVariant[] = ['base', 'fortune', 'cursed', 'gold'];
 
 /** Left → right: rare → epic → legendary → mythic. */
-// Filled in when the season's Sprites ship; empty shows the "coming after the update" notice.
-export const SPRITE_EXPORT_ORDER: readonly string[] = [];
+// Season data lives in $lib/data/season.json; empty lists show the "coming after the update" notice.
+export const SPRITE_EXPORT_ORDER: readonly string[] = season.sprites.exportOrder;
 
-export const SPRITE_FAMILIES: SpriteFamily[] = [];
+export const SPRITE_FAMILIES: SpriteFamily[] = season.sprites.families as SpriteFamily[];
 
 /** Short label for export tiles (drops the leading "Elemental …"). */
 export function spriteShortName(name: string) {
@@ -160,7 +161,7 @@ export function writeSpriteCollection(
 }
 
 /** Ability-code aliases. Slug match is automatic from SPRITE_FAMILIES. */
-export const SPRITE_RELIC_FAMILIES: Record<string, string> = {};
+export const SPRITE_RELIC_FAMILIES: Record<string, string> = season.sprites.relicAliases;
 
 /** Magpie / trophy suffix → album variant. Unknown tokens stay base. */
 export function spriteVariantFromToken(raw: string): SpriteVariant {

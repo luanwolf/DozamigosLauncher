@@ -6,6 +6,7 @@
   import ShoppingBagIcon from '@lucide/svelte/icons/shopping-bag';
   import TagIcon from '@lucide/svelte/icons/tag';
   import { openUrl } from '@tauri-apps/plugin-opener';
+  import seasonData from '$lib/data/season.json';
   import { t } from '$lib/i18n';
   import { BOOK_XP_PER_LEVEL } from '$lib/modules/br-challenges';
   import type { SeasonInfo } from '$lib/modules/fortnite-season';
@@ -35,8 +36,8 @@
   let freeGames = $state<FreeGame[]>([]);
   let steamGames = $state<SteamFreeGame[]>([]);
   let slideIndex = $state(0);
-  // Fixed season key art (Fortnite Infinito T1); free-game slides fall back to it too.
-  const seasonBanner = '/misc/keyart-infinito.webp';
+  // Fixed season key art from season.json; free-game slides fall back to it too.
+  const seasonBanner = seasonData.keyArt;
   const seasonTitle = $derived(
     season?.name || (requiresLogin ? $t('home.season.loginForTimeline') : $t('home.season.title'))
   );
