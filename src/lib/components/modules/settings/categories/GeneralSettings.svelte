@@ -85,8 +85,9 @@
   const isDesktop = ['windows', 'macos', 'linux'].includes(type());
 </script>
 
-<div class="space-y-6">
+<div class="space-y-2.5">
   {#if type() === 'windows'}
+    <h3 class="label-kicker pt-2 text-xs text-primary first:pt-0">{$t('settings.groups.game')}</h3>
     <SettingItem
       description={$t('settings.general.gamePath.description')}
       labelFor="gamePath"
@@ -116,6 +117,7 @@
   {/if}
 
   {#if isDesktop}
+    <h3 class="label-kicker pt-2 text-xs text-primary first:pt-0">{$t('settings.groups.system')}</h3>
     <SettingItem
       description={$t('settings.general.discordStatus.description')}
       labelFor="discordStatus"
@@ -141,6 +143,7 @@
       <Switch id="openAtStartup" checked={$settingsStore.app?.openAtStartup} onCheckedChange={handleOpenAtStartup} />
     </SettingItem>
 
+    <h3 class="label-kicker pt-2 text-xs text-primary first:pt-0">{$t('settings.groups.notifications')}</h3>
     <SettingItem
       description={$t('settings.general.windowsNotifications.description')}
       labelFor="windowsNotifications"
@@ -189,6 +192,7 @@
     </SettingItem>
   {/if}
 
+  <h3 class="label-kicker pt-2 text-xs text-primary first:pt-0">{$t('settings.groups.help')}</h3>
   <SettingItem
     description={$t('settings.general.rerunOnboarding.description')}
     orientation="horizontal"

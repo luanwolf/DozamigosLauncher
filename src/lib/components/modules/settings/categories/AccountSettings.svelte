@@ -30,7 +30,7 @@
   }
 </script>
 
-<div class="space-y-6">
+<div class="space-y-2.5">
   <SettingItem
     description={$t('settings.accounts.accountOrder.description')}
     orientation="vertical"

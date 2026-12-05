@@ -19,7 +19,7 @@
   }
 </script>
 
-<div class="space-y-6">
+<div class="space-y-2.5">
   <SettingItem labelFor="userAgent" orientation="vertical" title={$t('settings.general.userAgent.title')}>
     <Input id="userAgent" onchange={(e) => handleSettingChange(e, 'userAgent')} value={$settingsStore.app?.userAgent} />
   </SettingItem>

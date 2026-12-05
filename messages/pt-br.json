@@ -1325,6 +1325,20 @@
       "title": "Configurações"
     },
     "description": "Preferências, contas e menu.",
+    "tabHints": {
+      "general": "Jogo, sistema e notificações",
+      "customization": "Aparência e menu do launcher",
+      "accounts": "Contas conectadas e automações",
+      "downloader": "Biblioteca e downloads da Epic",
+      "advanced": "Logs, cache e opções técnicas",
+      "integrations": "Serviços externos (dev)"
+    },
+    "groups": {
+      "game": "Jogo",
+      "system": "Sistema",
+      "notifications": "Notificações",
+      "help": "Assistente"
+    },
     "tabs": {
       "general": "Geral",
       "customization": "Customização",

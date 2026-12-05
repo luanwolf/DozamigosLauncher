@@ -14,14 +14,19 @@
 </script>
 
 <div
-  class={['flex', orientation === 'horizontal' ? 'flex-row items-center justify-between gap-x-4' : 'flex-col gap-y-2']}
+  class={[
+    'rounded-lg border border-border/30 bg-background/30 px-4 py-3.5',
+    orientation === 'horizontal' ? 'flex flex-row items-center justify-between gap-x-6' : 'flex flex-col gap-y-3'
+  ]}
 >
-  <Label class="flex flex-col items-start gap-1" for={labelFor}>
-    <span class="font-display text-lg leading-none text-foreground">{title}</span>
+  <Label class="flex min-w-0 flex-col items-start gap-1" for={labelFor}>
+    <span class="text-[0.95rem] leading-tight font-semibold text-foreground">{title}</span>
     {#if description}
-      <span class="font-tagline text-sm font-normal text-muted-foreground">{description}</span>
+      <span class="text-[0.8rem] leading-snug font-normal text-muted-foreground">{description}</span>
     {/if}
   </Label>
 
-  {@render children()}
+  <div class={orientation === 'horizontal' ? 'shrink-0' : 'w-full'}>
+    {@render children()}
+  </div>
 </div>
