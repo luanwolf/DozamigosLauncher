@@ -26,17 +26,6 @@
 			]
 		},
 		{
-			"identifier": "fs:allow-app-read-recursive",
-			"allow": [
-				{
-					"path": "C:/ProgramData/Epic/EpicGamesLauncher/Data/Manifests/*"
-				},
-				{
-					"path": "C:/ProgramData/Epic/EpicGamesLauncher/Data/Manifests"
-				}
-			]
-		},
-		{
 			"identifier": "shell:allow-execute",
 			"allow": [
 				{

@@ -6,6 +6,7 @@
   import { purchaseCatalogEntry } from '$lib/modules/mcp';
   import { accountStore } from '$lib/storage';
   import { accountDataCache, createDiscountedStore, ownedItemsCache } from '$lib/stores';
+  import { escapeHtml } from '$lib/utils';
   import { Button, buttonVariants } from '$components/ui/button';
   import * as Dialog from '$components/ui/dialog';
   import type { ShopItem } from '$types/shop';
@@ -94,7 +95,7 @@
 
       <Dialog.Description class="flex flex-wrap items-center gap-1 wrap-break-word whitespace-normal">
         {@html $t('itemShop.purchaseConfirmation.description', {
-          name: `<span class="font-semibold">${item.name}</span>`,
+          name: `<span class="font-semibold">${escapeHtml(item.name)}</span>`,
           price: `<span class="font-semibold">${$discountedPrice.toLocaleString($language)}</span>`,
           vbucksIcon: '<img class="size-5 inline-block" alt="V-Bucks" src="/resources/currency_mtxswap.png"/>'
         })}

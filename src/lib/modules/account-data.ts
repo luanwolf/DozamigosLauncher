@@ -122,7 +122,7 @@ export async function warmAccountData(account: AccountData | null | undefined): 
     work.push(
       lockerCache.ensure(account),
       accountProfileCache.ensure(account),
-      stwStoreCache.ensure(account),
+      // STW store is not warmed: it drags in ~400 KB of item locales; the store page loads it on open.
       brStatsCache.ensure(account),
       ensureLibrary(account).catch((error) => {
         logger.warn('Failed to warm game library', { error });
@@ -163,7 +163,7 @@ export async function refreshHourlyLauncherData(account: AccountData | null | un
     work.push(
       lockerCache.ensure(account, { force: true }),
       accountProfileCache.ensure(account, { force: true }),
-      stwStoreCache.ensure(account, { force: true }),
+      ...(stwStoreCache.get(account).data ? [stwStoreCache.ensure(account, { force: true })] : []),
       brStatsCache.ensure(account, { force: true }),
       ensureLibrary(account).catch((error) => {
         logger.warn('Failed to refresh game library', { error });

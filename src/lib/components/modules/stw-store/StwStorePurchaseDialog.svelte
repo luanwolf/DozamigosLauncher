@@ -14,7 +14,7 @@
     removeOfferFromStore
   } from '$lib/modules/stw-catalog';
   import { accountStore } from '$lib/storage';
-  import { handleError } from '$lib/utils';
+  import { escapeHtml, handleError } from '$lib/utils';
   import type { GrantedItem } from '$lib/utils/mcp-loot';
   import { Button, buttonVariants } from '$components/ui/button';
   import * as Dialog from '$components/ui/dialog';
@@ -127,7 +127,7 @@
         <Dialog.Description class="flex flex-wrap items-center gap-1 wrap-break-word whitespace-normal">
           {#if singlePurchase}
             {@html $t('stwStore.purchaseDialog.confirmSingle', {
-              name: `<span class="font-semibold">${offer.title}</span>`,
+              name: `<span class="font-semibold">${escapeHtml(offer.title)}</span>`,
               price: `<span class="font-semibold">${unitPrice.toLocaleString($language)}</span>`,
               goldIcon: `<img class="size-5 inline-block" alt="" src="${currency?.imageUrl ?? ''}"/>`
             })}

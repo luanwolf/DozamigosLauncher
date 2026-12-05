@@ -13,6 +13,11 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** For API text placed inside {@html} strings (item names in purchase dialogs). */
+export function escapeHtml(text: string) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 /**
  * Extracts a short human-readable detail from an error.
  * Uses Epic's errorMessage when available, otherwise falls back to Error.message.
@@ -222,9 +227,9 @@ export function accountMatchesSearch(
 export function getAccountsByTag(tag: string): AccountData[] {
   const needle = tag.trim().toLowerCase();
   if (!needle) return [];
-  return accountStore.get().accounts.filter((account) =>
-    (account.tags ?? []).some((entry) => entry.toLowerCase() === needle)
-  );
+  return accountStore
+    .get()
+    .accounts.filter((account) => (account.tags ?? []).some((entry) => entry.toLowerCase() === needle));
 }
 
 export function bytesToSize(bytes: number, decimals = 2, unit = 1000) {

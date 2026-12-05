@@ -101,8 +101,8 @@
       const launcherAccessTokenData = await getAccessTokenUsingExchangeCode(oldExchangeData.code, launcherAppClient2);
       const launcherExchangeData = await getExchangeCodeUsingAccessToken(launcherAccessTokenData.access_token);
 
-      launchData.game_parameters = manifestData?.launchCommand.split(' ') || [];
-      launchData.user_parameters = settings.app?.launchArguments?.split(' ') || [];
+      launchData.game_parameters = manifestData?.launchCommand.split(' ').filter(Boolean) ?? [];
+      launchData.user_parameters = settings.app?.launchArguments?.split(' ').filter(Boolean) ?? [];
       launchData.egl_parameters = [
         '-AUTH_LOGIN=unused',
         `-AUTH_PASSWORD=${launcherExchangeData.code}`,
