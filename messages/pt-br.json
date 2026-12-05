@@ -1057,7 +1057,6 @@
       "progress": "{percent}% da temporada concluída",
       "loadFailed": "Não foi possível carregar os dados da temporada.",
       "loginForTimeline": "Entre na conta para ver o progresso da temporada.",
-      "datesUnavailable": "Temporada encontrada, mas sem datas.",
       "heroAlt": "Temporada {season}",
       "heroAltFallback": "Temporada do Battle Royale",
       "battlePass": {

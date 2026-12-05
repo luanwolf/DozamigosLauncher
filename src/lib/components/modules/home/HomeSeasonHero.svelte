@@ -66,6 +66,9 @@
     return timelineEnd ? Math.max(0, Math.ceil((timelineEnd.getTime() - Date.now()) / 86_400_000)) : 0;
   });
 
+  // A stale fallback timeline reads "0 days": show nothing rather than a wrong countdown.
+  const showTimeline = $derived(hasLiveTimeline && daysRemaining > 0);
+
   const progressPercent = $derived.by(() => {
     if (season?.progressPercent != null && hasLiveTimeline) return season.progressPercent;
 
@@ -181,10 +184,8 @@
                 <h1 class="text-holo font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
                   {seasonTitle}
                 </h1>
-                <p class="font-tagline text-sm text-foreground/85 sm:text-base">
-                  {hasLiveTimeline ? endsInLabel : $t('home.season.datesUnavailable')}
-                </p>
-                {#if hasLiveTimeline}
+                {#if showTimeline}
+                  <p class="font-tagline text-sm text-foreground/85 sm:text-base">{endsInLabel}</p>
                   <Progress class="h-1.5 max-w-xs bg-background/50" value={progressPercent} />
                 {/if}
                 <div class="pt-2">

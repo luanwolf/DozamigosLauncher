@@ -1,3 +1,4 @@
+import seasonData from '$lib/data/season.json';
 import type { AccountData } from '$types/account';
 
 type CalendarState = {
@@ -242,7 +243,7 @@ export async function fetchSeasonInfo(options: FetchSeasonInfoOptions = {}): Pro
 
   return withFallbackTimeline({
     seasonNumber: 0,
-    name: 'Temporada atual',
+    name: seasonData.name,
     hasTimeline: false,
     keyArt
   });
