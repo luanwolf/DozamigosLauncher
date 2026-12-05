@@ -84,7 +84,7 @@ fn read_launcher_installed() -> Vec<serde_json::Value> {
         .map(|entry| {
             serde_json::json!({
                 "AppName": entry.get("AppName").cloned().unwrap_or_default(),
-                "DisplayName": "Fortnite",
+                "DisplayName": entry.get("AppName").cloned().unwrap_or_default(),
                 "InstallLocation": entry.get("InstallLocation").cloned().unwrap_or_default(),
                 "AppVersionString": entry.get("AppVersion").cloned().unwrap_or_default(),
                 "CatalogNamespace": "fn",
@@ -100,7 +100,8 @@ fn read_launcher_installed() -> Vec<serde_json::Value> {
 const FORTNITE_CLIENT_EXE: &str = "FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping.exe";
 
 /// Several manifests can claim Fortnite (stale ones from an old drive or a reinstall).
-/// Prefer one whose game files exist and that Epic marks complete; then any with files; then the first.
+/// Prefer one whose game files exist and that Epic marks complete; then any with files.
+/// None when no candidate has the game on disk, so auto-detect reports "not found" instead of a dead path.
 fn pick_fortnite_manifest(
     candidates: Vec<serde_json::Value>,
     has_client: impl Fn(&str) -> bool,
@@ -108,11 +109,10 @@ fn pick_fortnite_manifest(
     let location = |m: &serde_json::Value| m.get("InstallLocation").and_then(|v| v.as_str()).unwrap_or("").to_string();
     let complete = |m: &serde_json::Value| !m.get("bIsIncompleteInstall").and_then(|v| v.as_bool()).unwrap_or(false);
 
-    let ranked = candidates.iter().max_by_key(|m| (has_client(&location(m)), complete(m)));
-    match ranked {
-        Some(best) if has_client(&location(best)) => Some(best.clone()),
-        _ => candidates.into_iter().next(),
-    }
+    candidates
+        .into_iter()
+        .filter(|m| has_client(&location(m)))
+        .max_by_key(|m| complete(m))
 }
 
 #[cfg(windows)]
@@ -179,9 +179,16 @@ mod manifest_tests {
         assert_eq!(picked, Some(good));
         // Only incomplete installs on disk: still better than a stale path.
         assert_eq!(pick_fortnite_manifest(vec![stale.clone(), partial.clone()], exists), Some(partial));
-        // Nothing on disk: keep the old behaviour (first manifest) so the error stays meaningful.
-        assert_eq!(pick_fortnite_manifest(vec![stale.clone()], |_| false), Some(stale));
+        // Nothing on disk: report not found rather than a path without the game.
+        assert_eq!(pick_fortnite_manifest(vec![stale.clone()], |_| false), None);
         assert_eq!(pick_fortnite_manifest(vec![], |_| true), None);
+    }
+
+    #[test]
+    fn launcher_installed_entries_of_other_games_are_not_fortnite() {
+        // Shape read_launcher_installed builds: DisplayName mirrors AppName.
+        assert!(!is_fortnite_manifest(&json!({"AppName": "Sugar", "DisplayName": "Sugar", "InstallLocation": "D:/Games/rocketleague"})));
+        assert!(is_fortnite_manifest(&json!({"AppName": "Fortnite", "DisplayName": "Fortnite", "InstallLocation": "D:/Games/Fortnite"})));
     }
 
     #[test]
