@@ -22,7 +22,10 @@ export const logger = new Logger({
   minLevel: getLevel('info'),
   type: 'pretty',
 
-  prettyLogTemplate: '{{hh}}:{{MM}}:{{ss}}.{{ms}} {{logLevelName}} {{name}}{{logMessage}} {{logObject}}',
+  // tslog appends the message and object itself; unknown placeholders only print warnings.
+  prettyLogTemplate: '{{hh}}:{{MM}}:{{ss}}.{{ms}} {{logLevelName}} {{name}} ',
+  // Capturing a stack trace per log line is costly; file/line are meaningless in a minified build anyway.
+  hideLogPositionForProduction: !dev,
   prettyErrorTemplate: dev
     ? '\n{{errorName}} {{errorMessage}}\n{{errorStack}}'
     : // Files and line numbers are not available in production builds

@@ -6,11 +6,11 @@
   import { HUD_PAGE_WIDTH } from '$lib/constants/page-layout';
   import { t } from '$lib/i18n';
   import { lockerCache } from '$lib/modules/account-data';
+  import { onCosmeticImageError } from '$lib/modules/cosmetic-image';
   import { beginExportToast } from '$lib/modules/export-toast';
   import { LOCKER_CATEGORIES, type LockerCategory, type LockerData, type LockerOwnedItem } from '$lib/modules/locker';
   import { isLockerExclusiveId } from '$lib/modules/locker-exclusives';
   import { exportLockerCategoryWebp } from '$lib/modules/locker-export';
-  import { onCosmeticImageError } from '$lib/modules/cosmetic-image';
   import { rarityBackgroundStyle } from '$lib/modules/locker-export-rarity';
   import { accountStore } from '$lib/storage';
   import { handleError } from '$lib/utils';
@@ -92,7 +92,9 @@
           : categoryLabel(category),
         accountLabel: $activeAccount?.displayName,
         onProgress: ({ done, total }) => {
-          exportToast.progress($t('locker.exportProgress', { percent: total > 0 ? Math.round((done / total) * 100) : 0 }));
+          exportToast.progress(
+            $t('locker.exportProgress', { percent: total > 0 ? Math.round((done / total) * 100) : 0 })
+          );
         }
       });
       if (result.path) {
@@ -150,11 +152,13 @@
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center">
           <div class="relative min-w-0 flex-1">
-            <SearchIcon class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <SearchIcon
+              class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            />
             <Input class="pl-9" placeholder={$t('locker.search')} bind:value={search} />
           </div>
           <Select.Root type="single" bind:value={category}>
-            <Select.Trigger class="h-10 w-full rounded-none sm:w-52">
+            <Select.Trigger class="h-10 w-full rounded-md sm:w-52">
               <span class="truncate">
                 {categoryLabel(category)}
                 {#if locker}
@@ -190,7 +194,7 @@
         <StoreItemGrid variant="br">
           {#each filtered as item (item.itemId)}
             <button
-              class="relative aspect-square w-full overflow-hidden rounded-md border border-transparent text-left transition-colors hover:border-border"
+              class="relative aspect-square w-full overflow-hidden rounded-md border border-transparent text-left transition-colors [content-visibility:auto] hover:border-border"
               onclick={() => {
                 previewItem = item;
               }}

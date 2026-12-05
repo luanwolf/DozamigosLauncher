@@ -2,12 +2,12 @@
   import CheckIcon from '@lucide/svelte/icons/check';
   import StarIcon from '@lucide/svelte/icons/star';
   import { language, t } from '$lib/i18n';
-  import { accountStore } from '$lib/storage';
-  import { createDiscountedStore, createIsOwnedStore } from '$lib/stores';
   import { onCosmeticImageError } from '$lib/modules/cosmetic-image';
   import { rarityBackgroundStyle } from '$lib/modules/locker-export-rarity';
   import { isLeavingToday } from '$lib/modules/shop-history';
   import { getShopItemWishlistKey } from '$lib/modules/shop-item-key';
+  import { accountStore } from '$lib/storage';
+  import { createDiscountedStore, createIsOwnedStore } from '$lib/stores';
   import { shopWishlistStore, toggleShopWishlistKey } from '$lib/stores/shop-wishlist';
   import type { ShopItem } from '$types/shop';
 
@@ -40,7 +40,7 @@
 </script>
 
 <div
-  class="relative w-full cursor-pointer overflow-hidden rounded-md pb-[100%] transition-colors hover:ring-2 hover:ring-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+  class="relative w-full cursor-pointer overflow-hidden rounded-md pb-[100%] transition-colors [content-visibility:auto] hover:ring-2 hover:ring-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
   style={rarityStyle}
   onclick={showItemModal}
   onkeydown={(event) => event.key === 'Enter' && showItemModal()}
