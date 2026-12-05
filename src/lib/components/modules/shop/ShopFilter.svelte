@@ -20,7 +20,7 @@
 </script>
 
 <Select.Root allowDeselect={true} type="multiple" bind:value>
-  <Select.Trigger class="h-10 min-w-40 rounded-none">
+  <Select.Trigger class="h-10 min-w-40 rounded-md">
     <FilterIcon class="size-5" />
     <span class="not-sm:hidden">
       {filters.find((x) => x.value === value?.at(-1))?.label || $t('itemShop.selectFilter')}

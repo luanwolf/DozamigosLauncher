@@ -161,7 +161,7 @@
 <Button
   class={cn(
     'launch-cta flex shrink-0 items-center justify-center gap-x-2',
-    runningAppIds.has(fortniteAppId) && 'bg-[var(--glow-magenta)] hover:bg-[oklch(0.66_0.24_340)]'
+    runningAppIds.has(fortniteAppId) && 'bg-[var(--glow-magenta)] bg-none hover:bg-[oklch(0.72_0.17_350)]'
   )}
   disabled={!$activeAccount || (isLaunching && !runningAppIds.has(fortniteAppId)) || isStopping}
   onclick={() => (runningAppIds.has(fortniteAppId) ? stopFortnite() : openLaunchDialog())}

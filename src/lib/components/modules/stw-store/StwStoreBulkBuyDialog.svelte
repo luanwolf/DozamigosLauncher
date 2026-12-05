@@ -156,14 +156,14 @@
 
     <div class="space-y-3">
       {#each STW_BULK_CATEGORIES as category (category)}
-        <div class="flex items-center justify-between gap-3 rounded-none border px-3 py-2">
+        <div class="flex items-center justify-between gap-3 rounded-md border px-3 py-2">
           <Label class="cursor-pointer" for={`stw-bulk-${category}`}>{categoryLabel(category)}</Label>
           <Switch id={`stw-bulk-${category}`} bind:checked={selected[category]} disabled={isPurchasing} />
         </div>
       {/each}
     </div>
 
-    <div class="space-y-1 rounded-none border bg-muted/40 px-3 py-2 text-sm">
+    <div class="space-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm">
       <div class="flex justify-between gap-2">
         <span class="text-muted-foreground">{$t('stwStore.bulkBuy.offers')}</span>
         <span class="font-medium tabular-nums">{summary.offers}</span>

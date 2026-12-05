@@ -139,7 +139,7 @@
 
       <div class="flex gap-3">
         <img
-          class="size-16 rounded-none object-cover"
+          class="size-16 rounded-md object-cover"
           style="background-color: var(--color-muted)"
           alt={offer.title}
           src={grant.display.imageUrl}
@@ -190,7 +190,7 @@
           </p>
         </div>
 
-        <div class="flex items-center justify-between rounded-none border bg-muted/40 px-3 py-2">
+        <div class="flex items-center justify-between rounded-md border bg-muted/40 px-3 py-2">
           <span class="text-sm text-muted-foreground">{$t('stwStore.purchaseDialog.total')}</span>
           <div class="flex items-center gap-1">
             {#if currency}

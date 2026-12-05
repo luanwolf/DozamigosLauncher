@@ -101,7 +101,7 @@
 
     <div class="space-y-4">
       <div class="grid grid-cols-2 gap-4">
-        <div class="rounded-none border bg-card p-4">
+        <div class="rounded-md border bg-card p-4">
           <div class="mb-1 flex items-center gap-2">
             <DownloadIcon class="size-6 text-primary" />
             <span class="font-medium">{$t('library.installConfirmation.downloadSize')}</span>
@@ -115,7 +115,7 @@
           <div class="text-xs text-muted-foreground">{$t('library.installConfirmation.compressed')}</div>
         </div>
 
-        <div class="rounded-none border bg-card p-4">
+        <div class="rounded-md border bg-card p-4">
           <div class="mb-1 flex items-center gap-2">
             <PackageIcon class="size-6 text-primary" />
             <span class="font-medium">{$t('library.installConfirmation.installSize')}</span>
@@ -130,7 +130,7 @@
         </div>
       </div>
 
-      <div class="rounded-none border bg-card p-4">
+      <div class="rounded-md border bg-card p-4">
         <div class="mb-1 flex items-center gap-2">
           <HardDriveIcon class="size-6 text-primary" />
           <span class="font-medium">{$t('library.installConfirmation.storage.title')}</span>

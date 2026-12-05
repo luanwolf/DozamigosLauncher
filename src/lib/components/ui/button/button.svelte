@@ -4,17 +4,14 @@
   import { cn, type WithElementRef } from '$lib/utils';
 
   export const buttonVariants = tv({
-    base: "glitch-target focus-visible:border-ring focus-visible:ring-ring/40 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex shrink-0 items-center justify-center gap-2 rounded-none text-sm font-semibold leading-none tracking-wide whitespace-nowrap transition-[color,background-color,border-color,transform] outline-none focus-visible:ring-[2px] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 active:translate-y-px",
+    base: "glitch-target focus-visible:border-ring focus-visible:ring-ring/40 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-semibold leading-none tracking-wide whitespace-nowrap transition-[color,background-color,border-color,transform] outline-none focus-visible:ring-[2px] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 active:translate-y-px",
     variants: {
       variant: {
-        default:
-          'hud-cut bg-primary text-primary-foreground hover:bg-primary/90 [clip-path:polygon(0_0,calc(100%-8px)_0,100%_8px,100%_100%,8px_100%,0_calc(100%-8px))]',
-        destructive:
-          'hud-cut bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 [clip-path:polygon(0_0,calc(100%-8px)_0,100%_8px,100%_100%,8px_100%,0_calc(100%-8px))]',
+        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
+        destructive: 'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20',
         outline:
-          'hud-cut border border-border bg-transparent text-foreground hover:border-primary/60 hover:bg-accent/60 hover:text-accent-foreground [clip-path:polygon(0_0,calc(100%-8px)_0,100%_8px,100%_100%,8px_100%,0_calc(100%-8px))]',
-        secondary:
-          'hud-cut bg-secondary text-secondary-foreground hover:bg-secondary/80 [clip-path:polygon(0_0,calc(100%-8px)_0,100%_8px,100%_100%,8px_100%,0_calc(100%-8px))]',
+          'border border-border bg-transparent text-foreground hover:border-primary/60 hover:bg-accent/60 hover:text-accent-foreground',
+        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline'
       },

@@ -113,7 +113,7 @@
 >
   <AccountCombobox disabled={busy} type="multiple" bind:value={selectedAccounts} />
 
-  <div class="flex items-center justify-between gap-3 rounded-none border border-border/70 px-3 py-2">
+  <div class="flex items-center justify-between gap-3 rounded-md border border-border/70 px-3 py-2">
     <Label for="auto-pin">{$t('saveQuests.autoPin')}</Label>
     <Switch id="auto-pin" disabled={busy} bind:checked={autoPin} />
   </div>

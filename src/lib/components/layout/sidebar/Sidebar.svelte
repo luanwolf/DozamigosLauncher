@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { on } from 'svelte/events';
-  import { getVersion } from '@tauri-apps/api/app';
   import { page } from '$app/state';
-  import { openUrl } from '@tauri-apps/plugin-opener';
   import DownloadIcon from '@lucide/svelte/icons/download';
+  import { getVersion } from '@tauri-apps/api/app';
+  import { openUrl } from '@tauri-apps/plugin-opener';
   import appIcon from '$lib/assets/app-icon.png';
   import { APP_VERSION } from '$lib/constants/app';
   import { NavZones, zoneForPath, type NavZone } from '$lib/constants/sidebar';
@@ -62,7 +62,7 @@
         aria-label="Dozamigos"
         href="/inicio"
       >
-        <img class="size-9 object-contain" alt="Dozamigos" decoding="async" src={appIcon} />
+        <img class="size-9 rounded-[22%] object-contain" alt="Dozamigos" decoding="async" src={appIcon} />
       </a>
 
       <nav class="flex flex-1 flex-col gap-1 p-1.5" aria-label="Zonas Dozamigos">
@@ -75,7 +75,7 @@
                   class={cn(
                     'zone-rail-btn glitch-target flex size-11 items-center justify-center transition-colors',
                     isActive
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'nav-active-rail text-primary-foreground'
                       : 'text-muted-foreground hover:bg-sidebar-accent hover:text-foreground'
                   )}
                   aria-current={isActive ? 'page' : undefined}
@@ -132,7 +132,7 @@
             </Tooltip.Content>
           </Tooltip.Root>
           <span
-            class="max-w-[3.25rem] truncate text-center text-[9px] leading-none tabular-nums text-muted-foreground/65"
+            class="max-w-[3.25rem] truncate text-center text-[9px] leading-none text-muted-foreground/65 tabular-nums"
             aria-label="{$t('sidebar.version')} {appVersion}"
             title="{$t('sidebar.version')} {appVersion}"
           >
@@ -156,7 +156,6 @@
             {#each panelItems as item (item.id)}
               {@const isActive = page.url.pathname === item.href}
               {@const isDisabled = item.requiresLogin && !$activeAccount}
-              {@const Icon = item.icon}
 
               <Sidebar.MenuItem>
                 <Sidebar.MenuButton {isActive}>
@@ -166,9 +165,9 @@
                         <Button
                           {...props}
                           class={cn(
-                            'relative h-9 w-full justify-start gap-2.5 rounded-none px-2.5 text-sm font-medium',
+                            'relative h-9 w-full justify-start gap-2.5 rounded-md px-2.5 text-sm font-medium',
                             isActive
-                              ? 'bg-sidebar-accent text-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-1 before:bg-primary'
+                              ? 'nav-active pl-4 text-foreground'
                               : 'text-foreground/70 hover:bg-sidebar-accent/80 hover:text-foreground'
                           )}
                           disabled={isDisabled}
@@ -177,7 +176,6 @@
                           size="sm"
                           variant="ghost"
                         >
-                          <Icon class="size-4 shrink-0 opacity-80" />
                           <span class="truncate">{$t(`${item.id}.page.title`)}</span>
                         </Button>
                       </Tooltip.Trigger>

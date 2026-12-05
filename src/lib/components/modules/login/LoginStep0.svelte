@@ -47,7 +47,7 @@
       {@const Icon = method.icon}
 
       <button
-        class="flex flex-col items-center rounded-none border bg-background p-4 transition hover:bg-muted/50"
+        class="flex flex-col items-center rounded-md border bg-background p-4 transition hover:bg-muted/50"
         onclick={() => selectLoginMethod(method.id)}
       >
         <span class="mb-3 rounded-full bg-muted p-3">

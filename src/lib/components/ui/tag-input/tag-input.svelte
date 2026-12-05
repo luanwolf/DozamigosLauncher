@@ -37,10 +37,10 @@
 </script>
 
 <div class="flex w-full flex-col gap-2">
-  <div class="relative flex cursor-text flex-wrap items-center gap-2 overflow-hidden rounded-none border bg-card p-2">
+  <div class="relative flex cursor-text flex-wrap items-center gap-2 overflow-hidden rounded-md border bg-card p-2">
     {#each items as item, i (i)}
       <div
-        class="flex max-w-full cursor-default items-center gap-2 rounded-none bg-muted px-1 py-0.5 text-sm select-none"
+        class="flex max-w-full cursor-default items-center gap-2 rounded-md bg-muted px-1 py-0.5 text-sm select-none"
       >
         <span class="overflow-hidden break-words whitespace-normal">{item}</span>
         <button

@@ -52,7 +52,7 @@
 
     {#if value && showClearButton}
       <button
-        class="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+        class="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
         onclick={handleClear}
         type="button"
       >
@@ -62,9 +62,9 @@
   </div>
 
   <button
-    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border bg-background text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border bg-background text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
     onclick={handleClick}
-    title={title}
+    {title}
     type="button"
   >
     <FolderOpenIcon class="size-4" />

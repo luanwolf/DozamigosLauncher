@@ -39,7 +39,7 @@
   const { title, message, color, icon: Icon }: AlertProps = $props();
 </script>
 
-<div class={['rounded-none border p-3', backgroundcolors[color], !title && Icon ? 'flex items-center gap-2' : '']}>
+<div class={['rounded-md border p-3', backgroundcolors[color], !title && Icon ? 'flex items-center gap-2' : '']}>
   {#if title}
     <div class="mb-1 flex items-center gap-2">
       {#if Icon}

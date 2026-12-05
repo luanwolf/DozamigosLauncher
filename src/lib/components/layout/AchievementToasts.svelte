@@ -11,7 +11,7 @@
     >
       <div class="min-w-0 flex-1">
         <p
-          class="glitch-toast-title font-display truncate text-base leading-none text-foreground"
+          class="glitch-toast-title truncate font-display text-base leading-none text-foreground"
           data-text={toast.title}
         >
           {toast.title}
@@ -57,12 +57,12 @@
 
   .achievement-rail {
     height: 3px;
-    background: oklch(0.3 0.05 265);
+    background: oklch(0.3 0.06 285);
   }
 
   .achievement-rail-fill {
     height: 100%;
-    background: var(--glow-magenta);
+    background: var(--holo);
     transition: width 0.2s ease;
   }
 

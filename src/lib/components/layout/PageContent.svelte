@@ -45,7 +45,7 @@
           {#if title}
             <div class="min-w-0">
               {#if typeof title === 'string'}
-                <h2 class="font-display text-2xl leading-none text-foreground sm:text-3xl md:text-4xl">{title}</h2>
+                <h2 class="font-display text-holo text-2xl leading-none text-foreground sm:text-3xl md:text-4xl">{title}</h2>
               {:else}
                 {@render title()}
               {/if}

@@ -16,7 +16,7 @@
 </script>
 
 <Select.Root allowDeselect={true} type="single" bind:value={selected}>
-  <Select.Trigger class="h-10 min-w-40 rounded-none">
+  <Select.Trigger class="h-10 min-w-40 rounded-md">
     <LayoutGridIcon class="size-5 shrink-0" />
     <span class="truncate not-sm:hidden">
       {selectedLabel || $t('itemShop.allTypes')}

@@ -16,65 +16,75 @@
 :root {
   --app-header-height: 3.75rem;
 
-  /* Deep sea, weathered wood and gold. */
-  --background: oklch(0.14 0.035 225);
-  --foreground: oklch(0.96 0.01 95);
+  /* Infinite: night-indigo sky, iridescent lilac/pink/cyan, sunset-cloud amber. */
+  --background: oklch(0.15 0.055 280);
+  --foreground: oklch(0.97 0.012 300);
 
-  --card: oklch(0.19 0.035 225);
-  --card-foreground: oklch(0.96 0.01 95);
-  --popover: oklch(0.2 0.035 225);
-  --popover-foreground: oklch(0.96 0.01 95);
+  --card: oklch(0.2 0.065 282);
+  --card-foreground: oklch(0.97 0.012 300);
+  --popover: oklch(0.21 0.065 282);
+  --popover-foreground: oklch(0.97 0.012 300);
 
-  --primary: oklch(0.79 0.13 80);
-  --primary-foreground: oklch(0.16 0.03 70);
+  --primary: oklch(0.82 0.11 305);
+  --primary-foreground: oklch(0.2 0.07 285);
 
-  --secondary: oklch(0.24 0.04 220);
-  --secondary-foreground: oklch(0.92 0.02 95);
-  --muted: oklch(0.22 0.035 220);
-  --muted-foreground: oklch(0.75 0.035 85);
+  --secondary: oklch(0.26 0.07 285);
+  --secondary-foreground: oklch(0.93 0.025 300);
+  --muted: oklch(0.24 0.06 283);
+  --muted-foreground: oklch(0.78 0.045 295);
 
-  --accent: oklch(0.28 0.045 200);
-  --accent-foreground: oklch(0.96 0.01 95);
-  --destructive: oklch(0.58 0.2 25);
+  --accent: oklch(0.3 0.08 290);
+  --accent-foreground: oklch(0.97 0.012 300);
+  --destructive: oklch(0.62 0.2 18);
   --destructive-foreground: oklch(0.98 0 0);
 
-  --border: oklch(0.38 0.055 80);
-  --input: oklch(0.25 0.04 220);
+  --border: oklch(0.42 0.08 295);
+  --input: oklch(0.27 0.065 285);
   --ring: var(--primary);
 
-  --chart-1: oklch(0.72 0.17 250);
-  --chart-2: oklch(0.72 0.24 340);
-  --chart-3: oklch(0.85 0.14 200);
-  --chart-4: oklch(0.55 0.11 265);
-  --chart-5: oklch(0.4 0.07 265);
+  --chart-1: oklch(0.82 0.11 305);
+  --chart-2: oklch(0.78 0.15 350);
+  --chart-3: oklch(0.86 0.1 210);
+  --chart-4: oklch(0.8 0.13 60);
+  --chart-5: oklch(0.62 0.13 270);
 
-  --sidebar: oklch(0.12 0.03 225);
+  --sidebar: oklch(0.13 0.05 278);
   --sidebar-foreground: var(--card-foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.24 0.045 200);
+  --sidebar-accent: oklch(0.26 0.075 290);
   --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: oklch(0.34 0.055 80);
+  --sidebar-border: oklch(0.36 0.075 292);
   --sidebar-ring: var(--ring);
 
   /* Surface tokens — HUD components use these instead of literal colors */
-  --surface-1: oklch(0.2 0.035 225 / 0.95);
-  --surface-2: oklch(0.16 0.035 225 / 0.92);
-  --surface-3: oklch(0.25 0.04 210 / 0.9);
-  --edge: oklch(0.48 0.08 80 / 0.7);
-  --edge-soft: oklch(0.48 0.08 80 / 0.55);
-  --glow-magenta: oklch(0.72 0.13 55);
-  --glow-cyan: oklch(0.77 0.1 190);
-  --glow-blue: oklch(0.67 0.1 205);
-  --glow-yellow: oklch(0.88 0.16 95);
-  --veil: oklch(0.12 0.03 225);
-  --canvas-mid: oklch(0.17 0.035 225);
+  --surface-1: oklch(0.22 0.07 285 / 0.92);
+  --surface-2: oklch(0.18 0.06 280 / 0.9);
+  --surface-3: oklch(0.27 0.08 292 / 0.9);
+  --edge: oklch(0.78 0.08 300 / 0.32);
+  --edge-soft: oklch(0.78 0.08 300 / 0.22);
+  --glow-magenta: oklch(0.78 0.15 350);
+  --glow-cyan: oklch(0.86 0.1 210);
+  --glow-blue: oklch(0.72 0.14 270);
+  --glow-yellow: oklch(0.82 0.13 65);
+  --veil: oklch(0.13 0.05 278);
+  --canvas-mid: oklch(0.2 0.075 290);
+
+  /* Holographic sweep from the INFINITE wordmark: cyan → lilac → pink → amber. */
+  --holo: linear-gradient(
+    100deg,
+    var(--glow-cyan) 0%,
+    oklch(0.88 0.08 290) 28%,
+    var(--glow-magenta) 55%,
+    oklch(0.9 0.06 320) 72%,
+    var(--glow-yellow) 100%
+  );
 
   /*
    * Three tiers from the season key art:
-   *   kicker  — "CAPÍTULO 7 | TEMPORADA 4"  (condensed, airy tracking)
-   *   display — "ASSUMA O CONTROLE"         (wide, heavy, slanted)
-   *   tagline — "SEU JOGO • SUAS REGRAS"    (condensed bold italic)
+   *   kicker  — "∞ | S1"                       (condensed, airy tracking)
+   *   display — "INFINITE"                     (wide, heavy, upright)
+   *   tagline — "THE FUTURE HAS A BEGINNING"   (condensed, very wide tracking)
    */
   --font-kicker: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Exo 2', ui-sans-serif, system-ui, sans-serif;
@@ -83,7 +93,7 @@
   --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
-  --radius: 0.15rem;
+  --radius: 0.6rem;
   --shadow-x: 0;
   --shadow-y: 1px;
   --shadow-blur: 0px;
@@ -99,7 +109,7 @@
   --shadow-xl: 0 6px 0 0 oklch(0 0 0 / 0.5);
   --shadow-2xl: 0 8px 0 0 oklch(0 0 0 / 0.55);
 
-  --steel: oklch(0.78 0.06 265);
+  --steel: oklch(0.84 0.05 290);
   --signal: var(--glow-magenta);
 }
 
@@ -310,7 +320,8 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: oklch(0.42 0.09 258);
+    background-color: oklch(0.55 0.1 300 / 0.6);
+    border-radius: 999px;
   }
 
   *::-webkit-scrollbar-track {
@@ -344,16 +355,14 @@
   .font-display {
     font-family: var(--font-display);
     font-weight: 800;
-    font-style: italic;
-    letter-spacing: 0.005em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
   }
 
   .font-tagline {
     font-family: var(--font-tagline);
-    font-weight: 700;
-    font-style: italic;
-    letter-spacing: 0.1em;
+    font-weight: 600;
+    letter-spacing: 0.32em;
     text-transform: uppercase;
   }
 
@@ -372,16 +381,15 @@
     isolation: isolate;
     background-color: var(--background);
     background-image:
-      radial-gradient(ellipse 90% 55% at 70% -10%, oklch(0.38 0.1 205 / 0.35), transparent 55%),
-      radial-gradient(ellipse 55% 38% at 8% 100%, oklch(0.45 0.1 75 / 0.14), transparent 52%),
-      repeating-linear-gradient(
-        -18deg,
-        transparent,
-        transparent 11px,
-        oklch(0.55 0.07 262 / 0.035) 11px,
-        oklch(0.55 0.07 262 / 0.035) 12px
-      ),
-      linear-gradient(180deg, var(--canvas-mid) 0%, var(--background) 42%);
+      radial-gradient(1px 1px at 12% 18%, oklch(1 0 0 / 0.55), transparent),
+      radial-gradient(1px 1px at 37% 9%, oklch(1 0 0 / 0.4), transparent),
+      radial-gradient(1.5px 1.5px at 64% 22%, oklch(1 0 0 / 0.5), transparent),
+      radial-gradient(1px 1px at 86% 12%, oklch(1 0 0 / 0.45), transparent),
+      radial-gradient(1px 1px at 52% 38%, oklch(1 0 0 / 0.3), transparent),
+      radial-gradient(ellipse 60% 45% at 18% -8%, oklch(0.62 0.16 340 / 0.28), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 82% -6%, oklch(0.6 0.14 250 / 0.3), transparent 60%),
+      radial-gradient(ellipse 70% 30% at 50% 108%, oklch(0.62 0.12 55 / 0.16), transparent 60%),
+      linear-gradient(180deg, var(--canvas-mid) 0%, var(--background) 48%);
   }
 
   .app-canvas > * {
@@ -394,8 +402,11 @@
     position: relative;
     overflow: hidden;
     border: 1px solid var(--edge);
+    border-radius: calc(var(--radius) + 6px);
     background: linear-gradient(160deg, var(--surface-1) 0%, var(--surface-2) 100%);
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.08),
+      0 10px 30px -12px oklch(0.05 0.05 280 / 0.7);
   }
 
   .hud-panel::before {
@@ -403,17 +414,18 @@
     position: absolute;
     top: 0;
     left: 0;
-    bottom: 0;
+    right: 0;
     z-index: 1;
-    width: 3px;
-    background: var(--glow-magenta);
+    height: 2px;
+    background: var(--holo);
+    opacity: 0.85;
   }
 
   .hud-toolbar {
     border: 1px solid var(--edge-soft);
-    background: oklch(0.18 0.045 265 / 0.65);
+    border-radius: calc(var(--radius) + 4px);
+    background: oklch(0.2 0.065 285 / 0.85);
     padding: 0.75rem 1rem;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   }
 
   .hud-surface-flat {
@@ -443,7 +455,7 @@
   .hud-chip {
     @apply inline-flex h-7 shrink-0 items-center gap-1.5 border border-border/70 bg-muted/40 px-2 text-xs font-semibold tracking-wide;
     line-height: 1;
-    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    border-radius: 999px;
   }
 
   .hud-chip img {
@@ -576,16 +588,16 @@
     position: relative;
     overflow: hidden;
     border: 1px solid var(--edge);
+    border-radius: calc(var(--radius) + 2px);
     background: var(--surface-2);
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
   }
 
   .surface-tile-interactive {
     position: relative;
     overflow: hidden;
     border: 1px solid var(--edge);
+    border-radius: calc(var(--radius) + 2px);
     background: var(--surface-2);
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
     transition:
       border-color 0.15s ease,
       background-color 0.15s ease;
@@ -594,6 +606,47 @@
   .surface-tile-interactive:hover {
     border-color: var(--primary);
     background: var(--surface-3);
+    box-shadow: 0 0 18px -6px var(--primary);
+  }
+
+  /* Iridescent wordmark fill for big titles; fill-color wins over text-* utilities. */
+  .text-holo {
+    background-image: var(--holo);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px oklch(0.8 0.12 300 / 0.35));
+  }
+
+  /* Selected menu entry: soft iridescent wash + rounded glowing pip, no hard edge. */
+  .nav-active,
+  .settings-tab[data-state='active'] {
+    background: linear-gradient(
+      90deg,
+      oklch(0.82 0.11 305 / 0.24) 0%,
+      oklch(0.78 0.15 350 / 0.12) 55%,
+      transparent 100%
+    );
+    box-shadow: inset 0 0 0 1px oklch(0.82 0.11 305 / 0.22);
+  }
+
+  .nav-active::before,
+  .settings-tab[data-state='active']::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.3rem;
+    width: 0.3rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: var(--holo);
+    box-shadow: 0 0 10px oklch(0.82 0.11 305 / 0.8);
+    transform: translateY(-50%);
+  }
+
+  .nav-active-rail {
+    background: var(--holo);
+    box-shadow: 0 0 16px -2px oklch(0.8 0.14 320 / 0.7);
   }
 
   .label-kicker {
@@ -644,16 +697,13 @@
     text-transform: uppercase;
     min-width: 0;
     padding-inline: 0.75rem;
-    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-    background-image: linear-gradient(
-      110deg,
-      var(--primary) 0%,
-      var(--primary) 40%,
-      oklch(0.88 0.11 250) 50%,
-      var(--primary) 60%,
-      var(--primary) 100%
-    );
+    border-radius: 999px;
+    color: var(--primary-foreground);
+    background-image: var(--holo);
     background-size: 200% 100%;
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.5),
+      0 0 22px -4px oklch(0.8 0.14 320 / 0.7);
   }
 
   @media (min-width: 640px) {
@@ -677,7 +727,8 @@
     position: relative;
     overflow: hidden;
     min-height: min(42vh, 20rem);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+    border-radius: calc(var(--radius) + 10px);
+    box-shadow: 0 18px 40px -18px oklch(0.05 0.05 280 / 0.8);
   }
 
   @media (min-width: 640px) {
@@ -748,33 +799,28 @@
     inset: 0;
     z-index: 3;
     mix-blend-mode: screen;
+    /* Soft light flare (the INFINITE star burst) instead of the old RGB tear. */
     background:
-      linear-gradient(90deg, transparent 0 18%, oklch(0.72 0.24 340 / 0.45) 18% 24%, transparent 24% 100%),
-      linear-gradient(90deg, transparent 0 56%, oklch(0.85 0.14 200 / 0.4) 56% 63%, transparent 63% 100%),
-      repeating-linear-gradient(0deg, oklch(0.85 0.14 200 / 0.14) 0 1px, transparent 1px 3px);
-    animation: hero-burst 0.46s steps(3, end) 1 both;
+      radial-gradient(circle at 30% 40%, oklch(1 0 0 / 0.55), transparent 22%),
+      linear-gradient(120deg, transparent 30%, oklch(0.9 0.08 310 / 0.35) 50%, transparent 70%);
+    background-size:
+      100% 100%,
+      250% 100%;
+    animation: hero-burst 0.7s ease-out 1 both;
   }
 
   @keyframes hero-burst {
     0% {
       opacity: 0.9;
-      clip-path: inset(0 0 68% 0);
-      transform: translateX(-10px);
-    }
-    30% {
-      opacity: 0.75;
-      clip-path: inset(44% 0 26% 0);
-      transform: translateX(12px);
-    }
-    60% {
-      opacity: 0.5;
-      clip-path: inset(12% 0 74% 0);
-      transform: translateX(-6px);
+      background-position:
+        0 0,
+        100% 0;
     }
     100% {
       opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transform: translateX(0);
+      background-position:
+        0 0,
+        -50% 0;
     }
   }
 
@@ -811,11 +857,11 @@
       linear-gradient(
         90deg,
         var(--veil) 0%,
-        oklch(0.12 0.03 225 / 0.5) 38%,
-        oklch(0.12 0.03 225 / 0.35) 62%,
-        oklch(0.12 0.03 225 / 0.75) 100%
+        oklch(0.13 0.05 278 / 0.45) 38%,
+        oklch(0.13 0.05 278 / 0.2) 62%,
+        oklch(0.13 0.05 278 / 0.6) 100%
       ),
-      linear-gradient(0deg, oklch(0.12 0.03 225 / 0.88) 0%, transparent 48%);
+      linear-gradient(0deg, oklch(0.13 0.05 278 / 0.88) 0%, transparent 50%);
   }
 
   .storm-hero-copy {
@@ -840,13 +886,14 @@
     width: 100%;
     max-width: 15rem;
     padding: 0.75rem 0.85rem;
-    border: 1px solid oklch(1 0 0 / 0.12);
-    background: oklch(0.1 0.04 268 / 0.55);
-    backdrop-filter: blur(6px);
+    border: 1px solid oklch(1 0 0 / 0.14);
+    border-radius: calc(var(--radius) + 4px);
+    background: oklch(0.16 0.06 282 / 0.5);
+    backdrop-filter: blur(10px);
   }
 
   .zone-rail-btn {
-    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+    border-radius: calc(var(--radius) + 2px);
   }
 
   .deck-grid {
@@ -872,6 +919,7 @@
     gap: 0.75rem;
     padding: 0.875rem 1rem;
     border: 1px solid var(--edge);
+    border-radius: calc(var(--radius) + 4px);
     background: linear-gradient(135deg, var(--surface-3), var(--surface-2));
     transition:
       border-color 0.15s ease,
@@ -879,15 +927,10 @@
       transform 0.15s ease;
   }
 
-  @media (min-width: 640px) {
-    .deck-tile {
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-    }
-  }
-
   .deck-tile:hover {
     border-color: var(--primary);
     transform: translateY(-1px);
+    box-shadow: 0 0 22px -6px var(--primary);
   }
 
   .deck-tile-icon {
@@ -949,7 +992,7 @@
   .header-glitch-edge {
     border-bottom: none;
     box-shadow: inset 0 -2px 0 0 transparent;
-    background-image: linear-gradient(90deg, var(--glow-blue) 0%, var(--glow-magenta) 50%, var(--glow-blue) 100%);
+    background-image: var(--holo);
     background-size: 100% 2px;
     background-repeat: no-repeat;
     background-position: bottom;
@@ -966,9 +1009,7 @@
     inset: 0;
     z-index: 2;
     opacity: 0;
-    background:
-      linear-gradient(90deg, transparent 0 22%, oklch(0.72 0.24 340 / 0.5) 22% 26%, transparent 26% 100%),
-      linear-gradient(90deg, transparent 0 61%, oklch(0.72 0.17 250 / 0.5) 61% 68%, transparent 68% 100%);
+    background: linear-gradient(115deg, transparent 35%, oklch(0.92 0.06 300 / 0.18) 50%, transparent 65%);
     mix-blend-mode: screen;
     animation: none;
   }
@@ -1007,7 +1048,7 @@
    * the toast root stays untouched so Sonner keeps driving its own stacking.
    */
   .glitch-toast::after {
-    background: linear-gradient(90deg, oklch(0.72 0.24 340 / 0.35), transparent 40%, oklch(0.85 0.14 200 / 0.3));
+    background: linear-gradient(90deg, oklch(0.78 0.15 350 / 0.3), transparent 40%, oklch(0.86 0.1 210 / 0.28));
     animation: none;
   }
 
@@ -1222,55 +1263,6 @@
 
   .p-safe {
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  }
-}
-
-/*
- * clip-path crops the 1px border away, so every chamfered corner ends up with a
- * bare diagonal. Native corner shaping bevels the border box itself, which makes
- * the border wrap the cut. Behind @supports so older WebView2 runtimes keep the
- * clip-path fallback. Unlayered on purpose, to override the @layer components
- * clip-path above.
- */
-@supports (corner-shape: bevel) {
-  .hud-panel,
-  .hud-toolbar,
-  .hud-chip,
-  .cheat-admin-chip,
-  .cheat-admin-list,
-  .hud-cut,
-  .surface-tile,
-  .surface-tile-interactive,
-  .deck-tile {
-    clip-path: none;
-    corner-shape: bevel;
-  }
-
-  .hud-cut {
-    border-radius: 0 8px 0 8px;
-  }
-
-  .hud-panel {
-    border-radius: 0 14px 0 14px;
-  }
-
-  .hud-toolbar,
-  .surface-tile,
-  .surface-tile-interactive {
-    border-radius: 0 10px 0 10px;
-  }
-
-  .hud-chip,
-  .cheat-admin-chip,
-  .cheat-admin-list {
-    border-radius: 0 6px 0 6px;
-  }
-
-  /* Matches the media query that adds the chamfer in the first place. */
-  @media (min-width: 640px) {
-    .deck-tile {
-      border-radius: 0 14px 0 14px;
-    }
   }
 }
 

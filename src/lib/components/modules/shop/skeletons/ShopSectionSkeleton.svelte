@@ -8,7 +8,7 @@
 </script>
 
 <div class="flex w-full flex-col gap-5">
-  <div class="skeleton-loader h-8 w-48 rounded-none"></div>
+  <div class="skeleton-loader h-8 w-48 rounded-md"></div>
   <StoreItemGrid variant="br">
     <!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
     {#each Array(itemCount) as _, index (index)}

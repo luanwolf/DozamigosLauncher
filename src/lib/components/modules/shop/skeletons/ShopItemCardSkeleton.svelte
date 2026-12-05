@@ -1,4 +1,4 @@
-<div class="relative w-full overflow-hidden rounded-none pb-[100%]">
+<div class="relative w-full overflow-hidden rounded-md pb-[100%]">
   <div class="skeleton-loader absolute inset-0"></div>
   <div class="absolute right-0 bottom-0 left-0 bg-linear-to-t from-background to-transparent p-2.5">
     <div class="flex flex-col">

@@ -157,7 +157,7 @@
       {$t('accountManager.loginMethods.webConfirmation.instructions')}
     </p>
 
-    <div class="mb-6 rounded-none">
+    <div class="mb-6 rounded-md">
       <Button
         class="flex w-full items-center justify-center gap-x-2"
         disabled={!deviceCodeData?.verificationUrl}

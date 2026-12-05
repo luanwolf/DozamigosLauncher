@@ -103,7 +103,7 @@
 
 <form class="flex w-full items-center gap-3" onsubmit={searchAndAdd}>
   <InputWithAutocomplete
-    class="h-10 flex-1 rounded-none"
+    class="h-10 flex-1 rounded-md"
     disabled={isLoading}
     placeholder={$t('lookupPlayers.search')}
     type="search"
@@ -129,7 +129,7 @@
     <Tabs.Root class="min-w-0 flex-1" bind:value={activeTab}>
       <Tabs.List class="h-auto w-full gap-1 bg-transparent p-0">
         {#each tabs as tab (tab.id)}
-          <Tabs.Trigger class="h-9 flex-1 gap-1.5 rounded-none px-2 text-xs sm:text-sm" value={tab.id}>
+          <Tabs.Trigger class="h-9 flex-1 gap-1.5 rounded-md px-2 text-xs sm:text-sm" value={tab.id}>
             <span class="truncate">{tab.name}</span>
             {#if tab.count}
               <span

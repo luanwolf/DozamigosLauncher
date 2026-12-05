@@ -186,7 +186,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button
-            class="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-xs font-semibold tracking-wide uppercase hover:border-primary hover:text-primary disabled:opacity-50"
+            class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-semibold tracking-wide uppercase hover:border-primary hover:text-primary disabled:opacity-50"
             disabled={isRefreshing}
             onclick={() => refreshAll()}
             type="button"
@@ -195,7 +195,7 @@
             {$t('stwMissionAlerts.refresh')}
           </button>
           <a
-            class="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-xs font-semibold tracking-wide uppercase hover:border-primary hover:text-primary"
+            class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-xs font-semibold tracking-wide uppercase hover:border-primary hover:text-primary"
             href="/br-stw/stw-mission-alerts"
           >
             {$t('home.missionAlerts.viewAll')}

@@ -171,7 +171,7 @@
   </Button>
 
   {#if !isFetching && results.length}
-    <div class="flex items-center justify-between rounded-none border border-border/70 bg-card px-3 py-2">
+    <div class="flex items-center justify-between rounded-md border border-border/70 bg-card px-3 py-2">
       <span class="text-sm text-muted-foreground">{$t('vbucksInformation.total')}</span>
       <span class="flex items-center gap-1.5 text-lg font-bold tabular-nums">
         <img class="size-5" alt="" src="/resources/currency_mtxswap.png" />

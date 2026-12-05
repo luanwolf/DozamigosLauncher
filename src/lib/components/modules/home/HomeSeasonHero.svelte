@@ -35,13 +35,8 @@
   let freeGames = $state<FreeGame[]>([]);
   let steamGames = $state<SteamFreeGame[]>([]);
   let slideIndex = $state(0);
-  let pirateArtFailed = $state(false);
-
-  const seasonBanner = $derived(
-    !pirateArtFailed && Date.now() <= new Date('2026-12-04T23:59:59Z').getTime()
-      ? 'https://pbs.twimg.com/media/HV4oqdwawAA7fu3?format=jpg&name=large'
-      : season?.keyArt || null
-  );
+  // Fixed season key art (Fortnite Infinito T1); free-game slides fall back to it too.
+  const seasonBanner = '/misc/keyart-infinito.webp';
   const seasonTitle = $derived(
     season?.name || (requiresLogin ? $t('home.season.loginForTimeline') : $t('home.season.title'))
   );
@@ -148,9 +143,6 @@
         class="storm-hero-media storm-hero-media-fade {i === activeIndex ? 'is-active' : ''}"
         decoding="async"
         loading={i === 0 ? 'eager' : 'lazy'}
-        onerror={() => {
-          if (slide.kind === 'season' && !pirateArtFailed) pirateArtFailed = true;
-        }}
         {src}
       />
     {/if}
@@ -171,7 +163,7 @@
             <div class="flex w-full flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
               <div class="max-w-xl min-w-0 space-y-2">
                 <p class="label-kicker text-primary">{$t('home.season.kicker')}</p>
-                <h1 class="font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
+                <h1 class="text-holo font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
                   {seasonTitle}
                 </h1>
                 <p class="font-tagline text-sm text-foreground/85 sm:text-base">
@@ -207,7 +199,7 @@
         {:else if current.kind === 'steam'}
           <div class="max-w-xl space-y-2">
             <p class="label-kicker text-primary">{$t('home.steamFreeGames.kicker')}</p>
-            <h1 class="font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
+            <h1 class="text-holo font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
               {current.game.title}
             </h1>
             <p class="text-sm text-foreground/85 sm:text-base">
@@ -226,7 +218,7 @@
         {:else}
           <div class="max-w-xl space-y-2">
             <p class="label-kicker text-primary">{$t('home.freeGames.kicker')}</p>
-            <h1 class="font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
+            <h1 class="text-holo font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
               {current.game.title}
             </h1>
             <p class="text-sm text-foreground/85 sm:text-base">

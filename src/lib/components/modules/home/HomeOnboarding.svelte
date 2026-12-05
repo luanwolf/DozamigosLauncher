@@ -72,7 +72,7 @@
 <section class="flex w-full flex-col gap-6">
   <header class="space-y-2">
     <p class="label-kicker text-primary">{$t('home.onboarding.kicker')}</p>
-    <h1 class="font-display text-3xl leading-none text-foreground sm:text-4xl">
+    <h1 class="font-display text-holo text-3xl leading-none text-foreground sm:text-4xl">
       {$t('home.onboarding.title')}
     </h1>
     <p class="text-sm text-muted-foreground">{$t('home.onboarding.description')}</p>

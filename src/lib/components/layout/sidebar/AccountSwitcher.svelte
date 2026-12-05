@@ -80,7 +80,7 @@
 
       <ChevronDownIcon
         class={cn(
-          'ml-auto size-7 rounded-none p-1 transition-transform duration-200',
+          'ml-auto size-7 rounded-md p-1 transition-transform duration-200',
           dropdownOpen ? (dropdownSide === 'right' ? '-rotate-90' : 'rotate-180') : ''
         )}
       />
@@ -90,7 +90,7 @@
   <DropdownMenu.Content class="p-2" side={dropdownSide}>
     {#if allAccounts.length}
       <input
-        class="w-full rounded-none border-input bg-input px-3 py-2 text-sm focus:ring-2 focus:ring-ring focus:outline-none"
+        class="w-full rounded-md border-input bg-input px-3 py-2 text-sm focus:ring-2 focus:ring-ring focus:outline-none"
         onkeydown={handleKeyPress}
         onkeyup={handleKeyPress}
         placeholder={$t('accountManager.searchAccounts')}
