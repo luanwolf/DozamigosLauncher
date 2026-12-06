@@ -75,19 +75,21 @@ jobs:
           tagName: v__VERSION__
           releaseName: 'v__VERSION__'
           releaseBody: |
-            ## Dozamigos Launcher v0.2.6
+            ## Dozamigos Launcher v0.2.7
 
             Baixe o instalador **Windows NSIS** (`.exe`) abaixo. Quem já tem o launcher instalado recebe o aviso de atualização na próxima abertura.
 
             ### Arquivos desta release
-            - `Dozamigos.Launcher_0.2.6_x64-setup.exe` — instalador Windows (recomendado)
+            - `Dozamigos.Launcher_0.2.7_x64-setup.exe` — instalador Windows (recomendado)
             - `latest.json` — manifesto da atualização automática
             - assinatura do instalador (usada pelo updater)
 
             ### Novidades
-            - Álbum de Elementais com a variante Assombrados e o Lil' Uzi Vert Jr. A coroa fica na cabeça.
-            - A coleção é marcada na mão, separada por conta.
-            - A temporada atual começa em 1º de novembro e termina em 4 de dezembro.
+            - Visual novo da temporada Fortnite Infinito: ícone, cores, keyart e telas no mesmo padrão.
+            - Configurações reorganizadas em abas, com mais espaço e descrições.
+            - A detecção do Fortnite procura a instalação a partir do Epic Games Launcher (versões beta e estável) e oferece "Copiar diagnóstico" quando não acha.
+            - Launcher mais leve e com menos travadas.
+            - Os Elementais da temporada passada saíram; a página volta com a próxima atualização do Fortnite.
           releaseDraft: ${{ github.event_name == 'workflow_dispatch' && inputs.draft }}
           prerelease: false
           uploadUpdaterJson: true
