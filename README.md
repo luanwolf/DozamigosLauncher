@@ -2,7 +2,7 @@
   <img src="assets/banner.png" alt="Dozamigos Launcher" width="520" />
 
   <p>
-    <a href="https://github.com/luanwolf/DozamigosLauncher/releases/latest"><img alt="Versão" src="https://img.shields.io/badge/versão-0.2.7-a855f7?style=flat-square" /></a>
+    <a href="https://github.com/luanwolf/DozamigosLauncher/releases/latest"><img alt="Versão" src="https://img.shields.io/github/v/release/luanwolf/DozamigosLauncher?label=vers%C3%A3o&color=a855f7&style=flat-square" /></a>
     <img alt="Plataforma" src="https://img.shields.io/badge/Windows-Tauri-2b3140?style=flat-square&logo=windows&logoColor=white" />
     <a href="LICENSE"><img alt="Licença" src="https://img.shields.io/badge/licença-GPL--3.0-2b3140?style=flat-square" /></a>
   </p>
