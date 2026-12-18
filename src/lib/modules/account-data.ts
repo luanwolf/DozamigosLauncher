@@ -14,7 +14,6 @@ import { fetchLocker, type LockerData } from '$lib/modules/locker';
 import { fetchAccountProfile } from '$lib/modules/lookup';
 import { clientQuestLogin, queryProfile } from '$lib/modules/mcp';
 import { runProbes } from '$lib/modules/process-validator';
-import { fetchSpriteAccountState, type SpriteAccountState } from '$lib/modules/sprites-account';
 import { fetchSpriteCatalogLabels, type SpriteCatalogLabels } from '$lib/modules/sprites-catalog';
 import { accountStore } from '$lib/storage';
 import type { AccountData } from '$types/account';
@@ -90,12 +89,6 @@ export const leaksCache = createCache<string, LeaksData>(byLocale, (locale) => f
 export const freeGamesCache = createCache<string, FreeGame[]>(byLocale, () => fetchFreeGames(), {
   maxAgeMs: HOURLY_MAX_AGE_MS
 });
-
-export const spriteAccountCache = createCache<AccountData, SpriteAccountState>(
-  byAccount,
-  (account) => fetchSpriteAccountState(account),
-  { maxAgeMs: HOURLY_MAX_AGE_MS }
-);
 
 export const spriteCatalogCache = createCache<string, SpriteCatalogLabels>(
   byLocale,

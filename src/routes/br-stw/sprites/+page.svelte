@@ -6,14 +6,16 @@
   import SparklesIcon from '@lucide/svelte/icons/sparkles';
   import { HUD_PAGE_WIDTH } from '$lib/constants/page-layout';
   import { language, t } from '$lib/i18n';
-  import { spriteAccountCache, spriteCatalogCache } from '$lib/modules/account-data';
+  import { spriteCatalogCache } from '$lib/modules/account-data';
   import { beginExportToast } from '$lib/modules/export-toast';
-  import { rarityBackgroundStyle } from '$lib/modules/locker-export-rarity';
   import {
     readSpriteCollection,
     SPRITE_ENTRIES,
     SPRITE_EXPORT_ORDER,
     SPRITE_EXPORT_VARIANTS,
+    spriteCardTheme,
+    spriteShortName,
+    SPRITE_VARIANT_KEYS,
     updateSpriteCollection,
     writeSpriteCollection,
     type SpriteCollection,
@@ -21,7 +23,6 @@
     type SpriteRarity,
     type SpriteVariant
   } from '$lib/modules/sprites';
-  import { SPRITE_DUST_ICON } from '$lib/modules/sprites-account';
   import { resolveSpriteLabel } from '$lib/modules/sprites-catalog';
   import { exportSpriteAlbumWebp } from '$lib/modules/sprites-export';
   import { accountStore } from '$lib/storage';
@@ -30,6 +31,7 @@
   import PageContent from '$components/layout/PageContent.svelte';
   import SpritePreviewModal from '$components/modules/sprites/SpritePreviewModal.svelte';
   import { Input } from '$components/ui/input';
+  import * as Select from '$components/ui/select';
 
   type RarityFilter = 'all' | SpriteRarity;
   type VariantFilter = 'all' | SpriteVariant;
@@ -46,36 +48,24 @@
   let previewEntry = $state<SpriteEntry | null>(null);
   let collection = $state<SpriteCollection>({ extracted: [], mastered: [] });
   let collectionAvailable = $state(false);
-  const accountState = $derived(spriteAccountCache.get($activeAccount));
-  const epic = $derived(accountState.data);
-  // Epic reports extraction per family; the album marks it on the base variant.
-  const epicOwned = $derived(
-    new Set([
-      ...Object.keys(epic?.levels ?? {}),
-      ...(epic?.mastered ?? []),
-      ...[...(epic?.extracted ?? [])].map((family) => `${family}:base`)
-    ])
-  );
-  // Manual marks stay as a fallback for what Epic does not expose.
+  // Tracker only: everything comes from the user's own marks, nothing is read from the account.
   const progress = $derived({
-    mastered: new Set([...collection.mastered, ...(epic?.mastered ?? [])]),
-    extracted: new Set([...collection.extracted, ...epicOwned])
+    mastered: new Set(collection.mastered),
+    extracted: new Set(collection.extracted)
   });
   const catalog = $derived(catalogState.data);
 
-  const labelFor = (entry: (typeof SPRITE_ENTRIES)[number]) =>
-    resolveSpriteLabel(entry.slug, { name: entry.name, ability: entry.ability }, catalog);
+  // Cards show just the sprite's own name ("Água", "Cavaleiro"), without the "Elemental" prefix.
+  const labelFor = (entry: (typeof SPRITE_ENTRIES)[number]) => {
+    const label = resolveSpriteLabel(entry.slug, { name: entry.name, ability: entry.ability }, catalog);
+    return { ...label, name: spriteShortName(label.name) };
+  };
 
-  const variantLabels = $derived<Record<SpriteVariant, string>>({
-    base: $t('sprites.variants.base'),
-    gold: $t('sprites.variants.gold'),
-    'cheat-master': $t('sprites.variants.cheatMaster'),
-    'loot-hacker': $t('sprites.variants.lootHacker'),
-    'bounty-hunter': $t('sprites.variants.bountyHunter'),
-    'trick-or-treat': $t('sprites.variants.trickOrTreat'),
-    fortune: $t('sprites.variants.fortune'),
-    cursed: $t('sprites.variants.cursed')
-  });
+  const variantLabels = $derived(
+    Object.fromEntries(
+      Object.entries(SPRITE_VARIANT_KEYS).map(([variant, key]) => [variant, $t(`sprites.variants.${key}` as 'sprites.variants.base')])
+    ) as Record<SpriteVariant, string>
+  );
 
   const rarityLabels: Record<SpriteRarity, string> = {
     rare: 'Raro',
@@ -83,6 +73,13 @@
     legendary: 'Lendário',
     mythic: 'Mítico'
   };
+
+  const statusOptions = $derived<[StatusFilter, string][]>([
+    ['all', $t('sprites.filters.allStatuses')],
+    ['extracted', $t('sprites.filters.onlyExtracted')],
+    ['mastered', $t('sprites.filters.onlyMastered')],
+    ['missing', $t('sprites.filters.onlyMissing')]
+  ]);
 
   const isExtracted = (entry: SpriteEntry) => progress.extracted.has(entry.key) || progress.mastered.has(entry.key);
 
@@ -113,7 +110,11 @@
     });
   });
 
-  const cardBackground = (rarity: SpriteRarity) => rarityBackgroundStyle({ rarity });
+  // Same card art as Fortnite.GG (shared with the export image).
+  const artBackground = (entry: SpriteEntry) =>
+    `background: linear-gradient(${spriteCardTheme(entry)
+      .stops.map(([offset, color]) => `${color} ${offset * 100}%`)
+      .join(', ')})`;
 
   function setCollection(entry: SpriteEntry, field: 'extracted' | 'mastered', input: HTMLInputElement) {
     const updated = updateSpriteCollection(collection, entry.key, field, input.checked);
@@ -140,10 +141,9 @@
         accountLabel: $activeAccount?.displayName ?? $t('sprites.collection.localName'),
         ownedKeys,
         masteredKeys,
+        missingOnly: status === 'missing',
         locale: $language,
         catalog,
-        levels: epic?.levels,
-        resources: epic?.resources,
         onProgress: ({ done, total }) => {
           exportToast.progress(
             $t('sprites.export.progress', { percent: total > 0 ? Math.round((done / total) * 100) : 0 })
@@ -152,13 +152,13 @@
       });
       if (result.path) {
         exportToast.done(
-          $t('sprites.export.done', { count: result.owned, total: result.count }),
+          $t('sprites.export.done', { count: status === 'missing' ? result.count : result.owned, total: result.count }),
           result.path,
           $t('sprites.export.open')
         );
       } else {
         exportToast.fail();
-        toast.success($t('sprites.export.done', { count: result.owned, total: result.count }));
+        toast.success($t('sprites.export.done', { count: status === 'missing' ? result.count : result.owned, total: result.count }));
       }
     } catch (error) {
       exportToast.fail();
@@ -170,16 +170,6 @@
 
   $effect(() => {
     void spriteCatalogCache.ensure($language);
-  });
-
-  $effect(() => {
-    const account = $activeAccount;
-    if (!account) return;
-    void spriteAccountCache.ensure(account).then((data) => {
-      if (!data) {
-        handleError({ error: spriteAccountCache.get(account).error, message: $t('sprites.mastery.failed'), account });
-      }
-    });
   });
 
   $effect(() => {
@@ -221,54 +211,41 @@
       <p class="max-w-md text-sm text-muted-foreground">{$t('sprites.empty.description')}</p>
     </div>
   {:else}
-    <p class="text-sm text-muted-foreground">
-      {accountState.loading ? $t('sprites.collection.syncing') : $t('sprites.collection.manualHint')}
-    </p>
-
-    {#if epic}
-      <div class="flex flex-wrap items-center gap-2 rounded-md border border-border/40 bg-black/40 p-2 text-sm">
-        <span class="flex items-center gap-1.5 rounded bg-black/50 px-2 py-1" title={$t('sprites.resources.dust')}>
-          <img class="size-6" alt="" src={SPRITE_DUST_ICON} />
-          <span class="font-semibold">{epic.resources.dust}</span>
-          <span class="text-xs text-muted-foreground">{$t('sprites.resources.dust')}</span>
-        </span>
-        <span class="text-xs text-muted-foreground">{$t('sprites.resources.gizmos')}:</span>
-        {#each epic.resources.gizmos as gizmo (gizmo.id)}
-          <span
-            class="flex items-center gap-1.5 rounded bg-black/50 px-2 py-1"
-            class:opacity-40={!gizmo.quantity}
-            title={gizmo.label}
-          >
-            {#if gizmo.iconUrl}<img class="size-6" alt="" src={gizmo.iconUrl} />{/if}
-            <span class="font-semibold">{gizmo.quantity}</span>
-            <span class="text-xs text-muted-foreground">{gizmo.label}</span>
-          </span>
-        {/each}
-      </div>
-    {/if}
-    <div class="grid gap-2 md:grid-cols-[minmax(0,1fr)_160px_160px_160px]">
+    <div class="grid gap-2 md:grid-cols-[minmax(0,1fr)_180px_180px_180px]">
       <div class="relative">
         <SearchIcon class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input class="pl-9" placeholder={$t('sprites.search')} bind:value={search} />
       </div>
-      <select class="h-9 rounded-md border border-input bg-background px-3 text-sm" bind:value={status}>
-        <option value="all">{$t('sprites.filters.allStatuses')}</option>
-        <option value="extracted">{$t('sprites.filters.onlyExtracted')}</option>
-        <option value="mastered">{$t('sprites.filters.onlyMastered')}</option>
-        <option value="missing">{$t('sprites.filters.onlyMissing')}</option>
-      </select>
-      <select class="h-9 rounded-md border border-input bg-background px-3 text-sm" bind:value={rarity}>
-        <option value="all">{$t('sprites.filters.allRarities')}</option>
-        {#each Object.entries(rarityLabels) as [value, label]}
-          <option {value}>{label}</option>
-        {/each}
-      </select>
-      <select class="h-9 rounded-md border border-input bg-background px-3 text-sm" bind:value={variant}>
-        <option value="all">{$t('sprites.filters.allVariants')}</option>
-        {#each SPRITE_EXPORT_VARIANTS as value (value)}
-          <option {value}>{variantLabels[value]}</option>
-        {/each}
-      </select>
+      <Select.Root type="single" value={status} onValueChange={(value) => (status = value as StatusFilter)}>
+        <Select.Trigger class="w-full">{statusOptions.find(([value]) => value === status)?.[1]}</Select.Trigger>
+        <Select.Content>
+          {#each statusOptions as [value, label] (value)}
+            <Select.Item {value}>{label}</Select.Item>
+          {/each}
+        </Select.Content>
+      </Select.Root>
+      <Select.Root type="single" value={rarity} onValueChange={(value) => (rarity = value as RarityFilter)}>
+        <Select.Trigger class="w-full">
+          {rarity === 'all' ? $t('sprites.filters.allRarities') : rarityLabels[rarity]}
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="all">{$t('sprites.filters.allRarities')}</Select.Item>
+          {#each Object.entries(rarityLabels) as [value, label] (value)}
+            <Select.Item {value}>{label}</Select.Item>
+          {/each}
+        </Select.Content>
+      </Select.Root>
+      <Select.Root type="single" value={variant} onValueChange={(value) => (variant = value as VariantFilter)}>
+        <Select.Trigger class="w-full">
+          {variant === 'all' ? $t('sprites.filters.allVariants') : variantLabels[variant]}
+        </Select.Trigger>
+        <Select.Content>
+          <Select.Item value="all">{$t('sprites.filters.allVariants')}</Select.Item>
+          {#each SPRITE_EXPORT_VARIANTS as value (value)}
+            <Select.Item {value}>{variantLabels[value]}</Select.Item>
+          {/each}
+        </Select.Content>
+      </Select.Root>
     </div>
 
     <p class="text-xs text-muted-foreground">
@@ -281,12 +258,11 @@
         {@const owned = isExtracted(entry)}
         {@const hasMastery = isMastered(entry)}
         <article
-          class="group flex flex-col overflow-hidden rounded-md border border-border/40 {hasMastery
-            ? 'border-amber-400 ring-1 ring-amber-400/60'
+          class="group flex flex-col overflow-hidden rounded-xl bg-[rgba(20,21,24,0.55)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)] {hasMastery
+            ? 'ring-2 ring-[#fce51e] ring-inset'
             : owned
-              ? 'border-primary ring-1 ring-primary/50'
+              ? 'ring-2 ring-[#5fdc4c] ring-inset'
               : ''}"
-          style={cardBackground(entry.rarity)}
         >
           <button
             type="button"
@@ -295,19 +271,30 @@
               previewEntry = entry;
             }}
           >
-            <div class="relative">
+            <div class="relative isolate" style={artBackground(entry)}>
+              {#if spriteCardTheme(entry).texture}
+                <img
+                  class="absolute inset-0 -z-10 size-full object-cover [mask-image:linear-gradient(to_top,transparent_2%,black_95%)]"
+                  alt=""
+                  loading="lazy"
+                  src={spriteCardTheme(entry).texture}
+                />
+              {/if}
               <img
-                class="aspect-square w-full shrink-0 object-contain p-1"
+                class="aspect-square w-full shrink-0 object-contain p-1 drop-shadow-[10px_12px_12px_rgba(0,0,0,0.4)]"
                 alt={labels.name}
                 loading="lazy"
                 src={entry.image}
               />
               {#if hasMastery}
+                <span
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#fce51e]/20 to-transparent to-55%"
+                ></span>
                 <img
-                  class="pointer-events-none absolute top-0 left-1/2 z-10 h-[22%] w-auto -translate-x-1/2 drop-shadow-[0_2px_2px_rgba(0,0,0,0.9)]"
+                  class="pointer-events-none absolute top-[6%] left-[54%] z-10 h-[21px] w-[31px] [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.7))_drop-shadow(0_2px_4px_rgba(0,0,0,0.5))]"
                   title={$t('sprites.mastery.mastered')}
                   alt=""
-                  src="/elementals/mastery-crown.webp"
+                  src="/elementals/mastery-crown.png"
                 />
               {:else if owned}
                 <span
@@ -318,20 +305,19 @@
                 </span>
               {/if}
             </div>
-            <div class="mt-auto flex-1 space-y-0.5 bg-black/75 px-2 pt-2 pb-2 text-white">
+            <div class="mt-auto flex-1 space-y-0.5 px-2 pt-2 pb-2 text-white">
               <p class="truncate text-xs font-semibold">{labels.name}</p>
               <p class="text-[10px] text-white/70">
                 {variantLabels[entry.variant]} · {rarityLabels[entry.rarity]}
-                {#if epic?.levels[entry.key]}· {$t('sprites.level', { level: epic.levels[entry.key] })}{/if}
               </p>
             </div>
           </button>
-          <div class="flex flex-wrap gap-x-3 gap-y-1 bg-black/85 px-2 py-2 text-xs text-white">
+          <div class="flex flex-wrap gap-x-3 gap-y-1 border-t border-white/5 px-2 py-2 text-xs text-white">
             <label class="flex cursor-pointer items-center gap-1">
               <input
                 type="checkbox"
                 checked={owned}
-                disabled={!collectionAvailable || epicOwned.has(entry.key)}
+                disabled={!collectionAvailable}
                 aria-label={$t('sprites.collection.ownedLabel', {
                   name: labels.name,
                   variant: variantLabels[entry.variant]
@@ -344,7 +330,7 @@
               <input
                 type="checkbox"
                 checked={hasMastery}
-                disabled={!collectionAvailable || !!epic?.mastered.has(entry.key)}
+                disabled={!collectionAvailable}
                 aria-label={$t('sprites.collection.masteredLabel', {
                   name: labels.name,
                   variant: variantLabels[entry.variant]

@@ -18,9 +18,11 @@
   import { accountStore } from '$lib/storage';
   import { handleError } from '$lib/utils';
   import { HUD_PAGE_WIDTH } from '$lib/constants/page-layout';
+  import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
+  import PageActionButton from '$components/layout/PageActionButton.svelte';
   import PageContent from '$components/layout/PageContent.svelte';
+  import PageLoading from '$components/layout/PageLoading.svelte';
   import AccountResultCard from '$components/ui/AccountResultCard.svelte';
-  import { Button } from '$components/ui/button';
   import { Progress } from '$components/ui/progress';
 
   const activeAccount = accountStore.getActiveStore();
@@ -96,16 +98,15 @@
   description={$t('earnedXP.page.description')}
   title={$t('earnedXP.page.title')}
 >
-  <Button
-    class="w-full sm:w-auto sm:self-start"
-    disabled={isFetching}
-    loading={isFetching}
-    loadingText={$t('earnedXP.loading')}
-    onclick={fetchXPData}
-    type="button"
-  >
-    {$t('earnedXP.check')}
-  </Button>
+  {#snippet actions()}
+    <PageActionButton disabled={isFetching} label={$t('earnedXP.check')} loading={isFetching} onclick={fetchXPData}>
+      <RefreshCwIcon class="size-4" />
+    </PageActionButton>
+  {/snippet}
+
+  {#if isFetching && !xpState}
+    <PageLoading label={$t('earnedXP.loading')} />
+  {/if}
 
   {#if !isFetching && xpState}
     {@const gamemodes = [

@@ -128,6 +128,36 @@ async function claimLlamasForAll(accounts: AccountData[], { logEmpty = true } = 
   return totalOpened;
 }
 
+/** Opens Winterfest presents on every account that has a key. Quiet when there is nothing to open. */
+async function openWinterfestForAll(accounts: AccountData[]) {
+  const { describeWinterfestItem, isWinterfestLive, openWinterfestPresents } = await import('$lib/modules/winterfest');
+  if (!isWinterfestLive()) return;
+  markMcpBusy();
+
+  await mapPool(
+    accounts,
+    async (account) => {
+      try {
+        const result = await openWinterfestPresents(account);
+        if (result.opened > 0) {
+          const names = result.rewards.map((id) => describeWinterfestItem(id).name).join(', ');
+          const message = names
+            ? get(t)('activityLog.winterfestGot', { items: names })
+            : get(t)('activityLog.winterfestOpened', { count: result.opened });
+          await notify('info', message, {
+            title: get(t)('activityLog.winterfestTitle'),
+            account: account.displayName,
+            items: result.received
+          });
+        }
+      } catch (error) {
+        logger.warn('Winterfest auto-open failed', { accountId: account.accountId, error });
+      }
+    },
+    1
+  );
+}
+
 function questName(templateKey: string, locale: Locale): string {
   const names = dailyQuests[templateKey]?.names;
   return names?.[locale] || names?.['pt-br' as Locale] || templateKey;
@@ -224,9 +254,11 @@ export async function runStartupActions() {
 
   const shouldClaimLlamas = readLocalStorage<boolean>('autoClaimLlamas', false);
   const shouldAutoReroll = readLocalStorage<boolean>('autoReroll', false);
-  if (!shouldClaimLlamas && !shouldAutoReroll) return;
+  const shouldOpenWinterfest = readLocalStorage<boolean>('autoClaimWinterfest', false);
+  if (!shouldClaimLlamas && !shouldAutoReroll && !shouldOpenWinterfest) return;
 
   const actions: Promise<void>[] = [];
+  if (shouldOpenWinterfest) actions.push(openWinterfestForAll(accounts));
 
   if (shouldClaimLlamas) {
     actions.push(
@@ -249,11 +281,14 @@ let llamaHourlyTimeout: ReturnType<typeof setTimeout> | null = null;
  * avoid spamming the activity log on each scheduled run.
  */
 async function runScheduledHourlyTasks() {
-  const shouldClaimLlamas = readLocalStorage<boolean>('autoClaimLlamas', false);
-  if (!shouldClaimLlamas) return;
-
   const { accounts } = accountStore.get();
   if (!accounts.length) return;
+
+  // Winterfest keys arrive once a day; checking each hour catches them without tracking Epic's reset time.
+  if (readLocalStorage<boolean>('autoClaimWinterfest', false)) await openWinterfestForAll(accounts);
+
+  const shouldClaimLlamas = readLocalStorage<boolean>('autoClaimLlamas', false);
+  if (!shouldClaimLlamas) return;
 
   try {
     const serverMs = await fetchEpicServerTimeMs(accounts);

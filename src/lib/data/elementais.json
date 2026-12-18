@@ -1,0 +1,86 @@
+{
+  "water": {
+    "nome": "Água",
+    "descricao": "Reabastece os escudos para você e companheiros de esquadrão próximos enquanto na água — 1 por tick na base, até 5 no nível máximo."
+  },
+  "air": {
+    "nome": "Ar",
+    "descricao": "Corra mais rápido, pule mais alto enquanto corre e não sofra dano de queda."
+  },
+  "bookwyrm": {
+    "nome": "Sabichinho",
+    "descricao": "Os sprites no seu inventário ganham uma porcentagem do XP de sprite que você ganha. A porcentagem aumenta a cada subida de nível!"
+  },
+  "triage": {
+    "nome": "Médico",
+    "descricao": "Todos os efeitos de cura curam mais! O bônus aumenta a cada subida de nível!"
+  },
+  "motorhead": {
+    "nome": "Mecânico",
+    "descricao": "Os veículos em que você anda têm vida extra e gastam combustível mais devagar. A vida extra aumenta a cada subida de nível!"
+  },
+  "habanero": {
+    "nome": "Quebrada",
+    "descricao": "Ao correr em disparada, você ganha o efeito Picante por alguns segundos. O tempo de recarga diminui a cada subida de nível!"
+  },
+  "ghost": {
+    "nome": "Fantasma",
+    "descricao": "Deixa você invisível ao recarregar — 2 segundos na base, até 4 no nível máximo."
+  },
+  "drifter": {
+    "nome": "Aura",
+    "descricao": "Concede uma carga de Rocha de Choque quando você causa dano suficiente — 175 de dano na base, caindo para 75 no nível máximo."
+  },
+  "burdee": {
+    "nome": "Piupiu",
+    "descricao": "Aliados perto de você recebem parte de cada consumível de cura que você usa. A parte compartilhada aumenta a cada subida de nível!"
+  },
+  "knight": {
+    "nome": "Cavaleiro",
+    "descricao": "Quando seu escudo quebra, uma bolha de escudo jr. surge sobre você! A duração da bolha aumenta a cada subida de nível!"
+  },
+  "forageable": {
+    "nome": "Durrr",
+    "descricao": "Chance de encontrar comida ao saquear contêineres, e a comida cura mais! A chance aumenta a cada subida de nível!"
+  },
+  "cheer": {
+    "nome": "Pompom",
+    "descricao": "Você é revivido e revive seus aliados mais rápido. A velocidade para reviver aumenta a cada subida de nível!"
+  },
+  "seven": {
+    "nome": "Sete",
+    "descricao": "Torna as pegadas inimigas visíveis para todo o seu esquadrão rastreá-las — os rastros duram 10 segundos na base, até 30 no nível máximo."
+  },
+  "peely": {
+    "nome": "Peeky Peely",
+    "descricao": "Marca variantes raras de sprite e os inimigos que as carregam num raio de 40 m, até 80 m no nível máximo — mas também revela a sua localização."
+  },
+  "nox": {
+    "nome": "Nox",
+    "descricao": "Todos os tempos de recarga são reduzidos! A redução aumenta a cada subida de nível!"
+  },
+  "commando": {
+    "nome": "Guerrilheiro",
+    "descricao": "Ganhe munição a cada subida de nível! No nível máximo, cada eliminação concede munição!"
+  },
+  "assassin": {
+    "nome": "Sombrio",
+    "descricao": "Ficar agachado por alguns segundos concede camuflagem por um tempo. A duração aumenta a cada subida de nível!"
+  },
+  "snowman": {
+    "nome": "Nevuxo",
+    "descricao": "Turbina seu deslize com gelo, permitindo que você deslize mais rápido. A velocidade aumenta a cada subida de nível!"
+  },
+  "zeropoint": {
+    "nome": "Ponto Zero",
+    "descricao": "Cria uma Bolha de Escudo Jr. quando você usa um item de cura em si mesmo (fora borrifos e granadas) — dura 6 segundos na base, até 10 no nível máximo."
+  },
+  "infinity": {
+    "nome": "Fin",
+    "descricao": "Sendo um Infinito no nível máximo, você pode equipar 2 itens de raridade infinita. Eliminar outros Infinitos sobe este sprite até o nível máximo."
+  },
+  "glitch": {
+    "nome": "Bugado",
+    "descricao": "Melhora um item aleatório do seu inventário a cada subida de nível."
+  }
+}

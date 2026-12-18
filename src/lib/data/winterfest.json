@@ -1,0 +1,145 @@
+{
+  "name": "Festival Invernal 2026",
+  "start": "2026-12-17T11:00:00.000Z",
+  "end": "2027-01-07T14:00:00.000Z",
+  "keyArt": "/winterfest/festival-invernal-2026.webp",
+  "candidateNodes": [
+    "ERG.Node.A.1",
+    "ERG.Node.A.2",
+    "ERG.Node.A.3",
+    "ERG.Node.A.4",
+    "ERG.Node.A.5",
+    "ERG.Node.A.6",
+    "ERG.Node.A.7",
+    "ERG.Node.A.8",
+    "ERG.Node.A.9",
+    "ERG.Node.A.10",
+    "ERG.Node.A.11",
+    "ERG.Node.A.12",
+    "ERG.Node.A.13",
+    "ERG.Node.A.14",
+    "ERG.Node.A.15",
+    "ERG.Node.B.1",
+    "ERG.Node.C.1",
+    "ERG.Node.D.1",
+    "ERG.Node.E.1",
+    "ERG.Node.F.1",
+    "ERG.Node.G.1",
+    "ERG.Node.H.1",
+    "ERG.Node.I.1",
+    "ERG.Node.J.1",
+    "ERG.Node.K.1",
+    "ERG.Node.L.1",
+    "ERG.Node.M.1",
+    "ERG.Node.N.1",
+    "ERG.Node.O.1"
+  ],
+  "nodeRewards": {},
+  "rewards": [
+    {
+      "templateId": "AthenaCharacter:Character_FoggySnug",
+      "name": "Minúsculo",
+      "type": "outfit",
+      "rarity": "epic",
+      "image": "https://fortnite-api.com/images/cosmetics/br/character_foggysnug/icon.png"
+    },
+    {
+      "templateId": "AthenaCharacter:Character_PatientBengal",
+      "name": "Renael",
+      "type": "outfit",
+      "rarity": "epic",
+      "image": "https://fortnite-api.com/images/cosmetics/br/character_patientbengal/icon.png"
+    },
+    {
+      "templateId": "AthenaGlider:Glider_HolidayLlama",
+      "name": "Arauto Festivo",
+      "type": "glider",
+      "rarity": "uncommon",
+      "image": "https://fortnite-api.com/images/cosmetics/br/glider_holidayllama/icon.png"
+    },
+    {
+      "templateId": "AthenaPickaxe:Pickaxe_GarlandLeaves",
+      "name": "Piruleta",
+      "type": "pickaxe",
+      "rarity": "rare",
+      "image": "https://fortnite-api.com/images/cosmetics/br/pickaxe_garlandleaves/icon.png"
+    },
+    {
+      "templateId": "AthenaPickaxe:Pickaxe_GarlandBouquet",
+      "name": "Bastões Nevados",
+      "type": "pickaxe",
+      "rarity": "rare",
+      "image": "https://fortnite-api.com/images/cosmetics/br/pickaxe_garlandbouquet/icon.png"
+    },
+    {
+      "templateId": "AthenaBackpack:Backpack_GarlandBouquet",
+      "name": "Mochila de Inverno",
+      "type": "backpack",
+      "rarity": "rare",
+      "image": "https://fortnite-api.com/images/cosmetics/br/backpack_garlandbouquet/icon.png"
+    },
+    {
+      "templateId": "AthenaBackpack:Backpack_GarlandLeaves",
+      "name": "Scanner de Neve",
+      "type": "backpack",
+      "rarity": "rare",
+      "image": "https://fortnite-api.com/images/cosmetics/br/backpack_garlandleaves/icon.png"
+    },
+    {
+      "templateId": "AthenaItemWrap:Wrap_GreenLobster",
+      "name": "Envelopamentos de Inverno",
+      "type": "wrap",
+      "rarity": "rare",
+      "image": "https://fortnite-api.com/images/cosmetics/br/wrap_greenlobster/icon.png"
+    },
+    {
+      "templateId": "AthenaSkyDiveContrail:Contrail_SquallTunnel",
+      "name": "Rastro Invernal",
+      "type": "contrail",
+      "rarity": "uncommon",
+      "image": "https://fortnite-api.com/images/cosmetics/br/contrail_squalltunnel/icon.png"
+    },
+    {
+      "templateId": "AthenaDance:Spray_S44WinterFest",
+      "name": "Passeio de Renael",
+      "type": "spray",
+      "rarity": "epic",
+      "image": "https://fortnite-api.com/images/cosmetics/br/spray_s44winterfest/icon.png"
+    },
+    {
+      "templateId": "AthenaDance:Spray_S44WinterFest2",
+      "name": "Poses Invernais",
+      "type": "spray",
+      "rarity": "epic",
+      "image": "https://fortnite-api.com/images/cosmetics/br/spray_s44winterfest2/icon.png"
+    },
+    {
+      "templateId": "AthenaDance:Spray_S44WinterFest3",
+      "name": "Dinamite Ho Ho Ho",
+      "type": "spray",
+      "rarity": "epic",
+      "image": "https://fortnite-api.com/images/cosmetics/br/spray_s44winterfest3/icon.png"
+    },
+    {
+      "templateId": "AthenaDance:Emoticon_S44WinterFest",
+      "name": "Rena Festiva",
+      "type": "emoji",
+      "rarity": "uncommon",
+      "image": "https://fortnite-api.com/images/cosmetics/br/emoticon_s44winterfest/smallicon.png"
+    },
+    {
+      "templateId": "SparksSong:sid_placeholder_1025",
+      "name": "Deck The Wall",
+      "type": "jamTrack",
+      "rarity": "rare",
+      "image": "https://cdn.fortnite-api.com/tracks/7853cecbf79c628b.jpg"
+    },
+    {
+      "templateId": "Sprite:snowman",
+      "name": "Nevuxo",
+      "type": "sprite",
+      "rarity": "legendary",
+      "image": "/elementals/snowman-sprite.webp"
+    }
+  ]
+}

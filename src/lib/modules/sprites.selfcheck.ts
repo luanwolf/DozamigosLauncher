@@ -9,6 +9,7 @@ import {
   SPRITE_EXPORT_VARIANTS,
   SPRITE_FAMILIES,
   SPRITE_RELIC_FAMILIES,
+  spriteCardTheme,
   spriteShortName,
   spriteVariantFromToken,
   updateSpriteCollection,
@@ -28,10 +29,14 @@ import {
   spriteXpToLevel
 } from './sprites-account';
 
-// The catalog ships empty between seasons (the page shows a notice instead).
-assert.equal(SPRITE_FAMILIES.length, 0);
-assert.equal(SPRITE_ENTRIES.length, 0);
-assert.equal(SPRITE_EXPORT_ORDER.length, 0);
+// Current season (∞ S1): 21 families, every family in the export order, every entry with art.
+assert.equal(SPRITE_FAMILIES.length, 21);
+assert.equal(SPRITE_EXPORT_ORDER.length, 21);
+assert.ok(SPRITE_ENTRIES.every((entry) => entry.image.startsWith('/elementals/')));
+assert.equal(mapApiSpriteFamilyId('SnowmanSprite'), 'snowman');
+assert.equal(mapApiSpriteFamilyId('Owl'), 'bookwyrm');
+assert.equal(mapApiSpriteFamilyId('Dr'), 'triage');
+const realFamilyCount = SPRITE_FAMILIES.length;
 
 // Parsers resolve families through SPRITE_RELIC_FAMILIES, so register a fixture season there.
 const FIXTURE_SLUGS = [
@@ -115,8 +120,14 @@ assert.equal(spriteVariantFromToken('Reaper'), 'bounty-hunter');
 assert.equal(spriteVariantFromToken('TrickTreat'), 'trick-or-treat');
 assert.equal(spriteVariantFromToken('Cursed'), 'cursed');
 assert.equal(mapApiSpriteFamilyId('RookGecko'), 'lil-uzi');
-assert.equal(spriteVariantFromToken('galaxy'), 'loot-hacker');
-assert.deepEqual(SPRITE_EXPORT_VARIANTS, ['base', 'fortune', 'cursed', 'gold']);
+assert.equal(spriteVariantFromToken('galaxy'), 'galaxy');
+assert.equal(spriteVariantFromToken('LootHacker'), 'loot-hacker');
+assert.equal(spriteVariantFromToken('Candy'), 'gummy');
+assert.equal(spriteVariantFromToken('Frozen'), 'frozen');
+// Every variant in the album shows up in the page's variant filter.
+assert.ok(SPRITE_ENTRIES.every((entry) => SPRITE_EXPORT_VARIANTS.includes(entry.variant)));
+assert.equal(SPRITE_ENTRIES.length, 70);
+assert.equal(SPRITE_FAMILIES.length, realFamilyCount + FIXTURE_SLUGS.length);
 assert.equal(mapApiSpriteFamilyId('PirateCalamari'), 'squiplash');
 assert.equal(mapApiSpriteFamilyId('WhiteTigerSprite'), 'sir-oscar');
 assert.equal(mapApiSpriteFamilyId('LushlyZest'), 'mini-miku');
@@ -206,7 +217,7 @@ const progress = parseSpriteProgress({
   ]
 });
 
-assert.deepEqual([...progress.mastered].sort(), ['chester:base', 'chester:gold', 'chester:loot-hacker']);
+assert.deepEqual([...progress.mastered].sort(), ['chester:base', 'chester:galaxy', 'chester:gold']);
 assert.deepEqual([...progress.extracted], ['chester']);
 
 const bountyProgress = parseSpriteProgress({
@@ -238,7 +249,12 @@ for (const key of [
   'sprites.variants.bountyHunter',
   'sprites.variants.trickOrTreat',
   'sprites.variants.fortune',
-  'sprites.variants.cursed'
+  'sprites.variants.cursed',
+  'sprites.variants.frozen',
+  'sprites.variants.infinite',
+  'sprites.variants.outOfTime',
+  'sprites.variants.gummy',
+  'sprites.variants.galaxy'
 ] as const) {
   assert.equal(typeof m[key], 'function', key);
   assert.ok(m[key]({}, { locale: 'pt-br' }));
@@ -588,7 +604,7 @@ assert.deepEqual(parseRelicId('WayfinderSprite_Variant_LootHacker'), {
 });
 assert.deepEqual(parseRelicId('RePeteSprite_Variant_Galaxy'), {
   family: 're-pete',
-  variant: 'loot-hacker'
+  variant: 'galaxy'
 });
 assert.deepEqual(parseRelicId('Zero_Point_Piece_Variant_A'), {
   family: 'zee',
@@ -892,3 +908,14 @@ function magpieLeaf(id: string | undefined) {
 }
 
 console.log('sprites-account self-check passed');
+
+// Export album: every catalog entry appears once when walking families in album order.
+const albumKeys = SPRITE_EXPORT_ORDER.flatMap((slug) => SPRITE_ENTRIES.filter((entry) => entry.slug === slug)).map((e) => e.key);
+assert.equal(albumKeys.length, SPRITE_ENTRIES.length);
+assert.equal(new Set(albumKeys).size, SPRITE_ENTRIES.length);
+
+// Card art matches Fortnite.GG: rarity gradient, frozen gradient, gold texture.
+assert.deepEqual(spriteCardTheme({ rarity: 'rare', variant: 'base' }), { stops: [[0, '#104273'], [1, 'transparent']], texture: null });
+assert.equal(spriteCardTheme({ rarity: 'epic', variant: 'frozen' }).stops[0][1], '#3d8fc4');
+assert.equal(spriteCardTheme({ rarity: 'rare', variant: 'gold' }).texture, '/elementals/backgrounds/gold.webp');
+console.log('sprite album + card theme ok');

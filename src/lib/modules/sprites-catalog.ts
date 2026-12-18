@@ -1,3 +1,4 @@
+import elementais from '$lib/data/elementais.json';
 import { mapApiSpriteFamilyId, SPRITE_FAMILIES } from '$lib/modules/sprites';
 
 export type SpriteLabelSource = 'locale-file' | 'cosmetic' | 'sprites-api' | 'fallback';
@@ -166,13 +167,16 @@ export async function fetchSpriteCatalogLabels(locale?: string): Promise<SpriteC
   return catalog;
 }
 
+/** Hand-edited names/descriptions (src/lib/data/elementais.json) win over the downloaded catalog. */
+const EDITED = elementais as Record<string, { nome?: string; descricao?: string }>;
+
 export function resolveSpriteLabel(
   slug: string,
   fallback: { name: string; ability: string },
   catalog: SpriteCatalogLabels | null
 ) {
   return {
-    name: catalog?.names[slug] ?? fallback.name,
-    ability: catalog?.abilities[slug] ?? fallback.ability
+    name: EDITED[slug]?.nome || catalog?.names[slug] || fallback.name,
+    ability: EDITED[slug]?.descricao || catalog?.abilities[slug] || fallback.ability
   };
 }

@@ -110,7 +110,8 @@
       vk: $t('accountHub.profile.platforms.vk')
     };
 
-    return labels[key] ?? fallback;
+    // Unmapped ids from Epic come lowercase ("steam", "lego"); capitalise them for display.
+    return labels[key] ?? fallback.charAt(0).toUpperCase() + fallback.slice(1);
   }
 
   function humanizeMinorStatus(status: string) {

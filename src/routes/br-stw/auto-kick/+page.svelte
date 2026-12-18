@@ -15,6 +15,7 @@
   import { accountStore } from '$lib/storage';
   import { cn } from '$lib/utils';
   import { HUD_PAGE_WIDTH } from '$lib/constants/page-layout';
+  import PageActionButton from '$components/layout/PageActionButton.svelte';
   import PageContent from '$components/layout/PageContent.svelte';
   import { Alert } from '$components/ui/alert';
   import { Button } from '$components/ui/button';
@@ -73,15 +74,11 @@
     />
   {/if}
 
-  <Button
-    class="w-full sm:w-auto sm:self-start"
-    disabled={!canAddCurrentAccount}
-    onclick={addCurrentAccount}
-    type="button"
-  >
-    <UserPlusIcon class="size-4" />
-    {$t('autoKick.addCurrentAccount')}
-  </Button>
+  {#snippet actions()}
+    <PageActionButton disabled={!canAddCurrentAccount} label={$t('autoKick.addCurrentAccount')} onclick={addCurrentAccount}>
+      <UserPlusIcon class="size-4" />
+    </PageActionButton>
+  {/snippet}
 
   <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
     <div class="flex items-center gap-1.5">

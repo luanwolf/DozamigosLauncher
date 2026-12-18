@@ -7,11 +7,13 @@
   import TagIcon from '@lucide/svelte/icons/tag';
   import { openUrl } from '@tauri-apps/plugin-opener';
   import seasonData from '$lib/data/season.json';
+  import winterfest from '$lib/data/winterfest.json';
   import { t } from '$lib/i18n';
   import { BOOK_XP_PER_LEVEL } from '$lib/modules/br-challenges';
   import type { SeasonInfo } from '$lib/modules/fortnite-season';
   import { fetchFreeGames, type FreeGame } from '$lib/modules/free-games';
   import { isFreeGameRedeemed, redeemedFreeGameIds } from '$lib/modules/free-games-owned';
+  import { isWinterfestLive, WINTERFEST_END } from '$lib/modules/winterfest-parse';
   import { fetchSteamFreeGames, type SteamFreeGame } from '$lib/modules/steam-free-games';
   import { ownedAppsCache } from '$lib/stores';
   import { Button } from '$components/ui/button';
@@ -42,10 +44,23 @@
     season?.name || (requiresLogin ? $t('home.season.loginForTimeline') : $t('home.season.title'))
   );
 
-  type Slide = { kind: 'season' } | { kind: 'free'; game: FreeGame } | { kind: 'steam'; game: SteamFreeGame };
+  type Slide =
+    | { kind: 'season' }
+    | { kind: 'winterfest' }
+    | { kind: 'free'; game: FreeGame }
+    | { kind: 'steam'; game: SteamFreeGame };
+
+  // Right after the season while the event runs; drops out on its own after winterfest.json's end date.
+  const winterfestLive = isWinterfestLive();
+  const winterfestDays = Math.max(0, Math.ceil((WINTERFEST_END.getTime() - Date.now()) / 86_400_000));
+  const winterfestStart = new Date(winterfest.start).getTime();
+  const winterfestProgress = Math.min(
+    100,
+    Math.max(0, ((Date.now() - winterfestStart) / (WINTERFEST_END.getTime() - winterfestStart)) * 100)
+  );
 
   const slides = $derived.by((): Slide[] => {
-    const list: Slide[] = [{ kind: 'season' }];
+    const list: Slide[] = winterfestLive ? [{ kind: 'season' }, { kind: 'winterfest' }] : [{ kind: 'season' }];
     for (const game of freeGames) list.push({ kind: 'free', game });
     for (const game of steamGames) list.push({ kind: 'steam', game });
     return list;
@@ -133,14 +148,27 @@
 </script>
 
 <section class="storm-hero border border-border/60">
-  {#each slides as slide, i (slide.kind === 'season' ? 'season' : `${slide.kind}-${slide.kind === 'steam' ? slide.game.appId : slide.game.id}`)}
+  {#each slides as slide, i (slide.kind === 'season' || slide.kind === 'winterfest' ? slide.kind : `${slide.kind}-${slide.kind === 'steam' ? slide.game.appId : slide.game.id}`)}
     {@const src =
       slide.kind === 'free'
         ? slide.game.banner || slide.game.thumbnail || seasonBanner
         : slide.kind === 'steam'
           ? slide.game.banner || slide.game.image || seasonBanner
           : seasonBanner}
-    {#if src}
+    {#if slide.kind === 'winterfest'}
+      <!-- Art zoomed on its neon sign and pushed right, so the slide copy on the left doesn't cover it. -->
+      <img
+        alt=""
+        aria-hidden="true"
+        class="storm-hero-media-fade absolute top-[-31%] left-[28%] h-[154%] w-auto max-w-none transition-opacity duration-500 [mask-image:linear-gradient(to_right,transparent,black_14%)] {i ===
+        activeIndex
+          ? 'is-active'
+          : ''}"
+        decoding="async"
+        loading="lazy"
+        src={winterfest.keyArt}
+      />
+    {:else if src}
       <img
         alt=""
         aria-hidden="true"
@@ -197,6 +225,23 @@
               </div>
             </div>
           {/if}
+        {:else if current.kind === 'winterfest'}
+          <div class="max-w-xl space-y-2">
+            <p class="label-kicker text-primary">{$t('home.winterfest.kicker')}</p>
+            <h1 class="text-holo font-display text-3xl leading-none text-foreground sm:text-4xl md:text-5xl">
+              {$t('winterfest.page.title')}
+            </h1>
+            <p class="font-tagline text-sm text-foreground/85 sm:text-base">
+              {$t(`home.season.endsIn.${winterfestDays === 1 ? 'one' : 'other'}`, { count: winterfestDays })}
+            </p>
+            <Progress class="h-1.5 max-w-xs bg-background/50" value={winterfestProgress} />
+            <div class="pt-2">
+              <Button href="/br-stw/winterfest" size="lg">
+                <GiftIcon class="size-4" />
+                {$t('home.winterfest.open')}
+              </Button>
+            </div>
+          </div>
         {:else if current.kind === 'steam'}
           <div class="max-w-xl space-y-2">
             <p class="label-kicker text-primary">{$t('home.steamFreeGames.kicker')}</p>

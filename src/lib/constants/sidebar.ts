@@ -17,6 +17,7 @@ import MonitorSmartphone from '@lucide/svelte/icons/monitor-smartphone';
 import PackageIcon from '@lucide/svelte/icons/package';
 import ServerIcon from '@lucide/svelte/icons/server';
 import SettingsIcon from '@lucide/svelte/icons/settings';
+import SnowflakeIcon from '@lucide/svelte/icons/snowflake';
 import ShirtIcon from '@lucide/svelte/icons/shirt';
 import ShoppingBagIcon from '@lucide/svelte/icons/shopping-bag';
 import SparklesIcon from '@lucide/svelte/icons/sparkles';
@@ -72,6 +73,12 @@ export const NavZones = Object.freeze([
         href: '/br-stw/item-shop',
         icon: ShoppingBagIcon,
         requiresLogin: false
+      },
+      {
+        id: 'winterfest',
+        href: '/br-stw/winterfest',
+        icon: SnowflakeIcon,
+        requiresLogin: true
       },
       {
         id: 'specialOffers',

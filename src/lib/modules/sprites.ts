@@ -10,7 +10,16 @@ export type SpriteVariant =
   | 'bounty-hunter'
   | 'trick-or-treat'
   | 'fortune'
-  | 'cursed';
+  | 'cursed'
+  | 'frozen'
+  | 'infinite'
+  | 'out-of-time'
+  | 'gummy'
+  | 'galaxy'
+  | 'quack'
+  | 'gem'
+  | 'holofoil'
+  | 'cube';
 
 export type SpriteFamily = {
   slug: string;
@@ -32,9 +41,67 @@ export type SpriteEntry = SpriteFamily & {
   image: string;
 };
 
+/** Message key under `sprites.variants.*` for each variant. */
+export const SPRITE_VARIANT_KEYS: Record<SpriteVariant, string> = {
+  base: 'base',
+  gold: 'gold',
+  'cheat-master': 'cheatMaster',
+  'loot-hacker': 'lootHacker',
+  'bounty-hunter': 'bountyHunter',
+  'trick-or-treat': 'trickOrTreat',
+  fortune: 'fortune',
+  cursed: 'cursed',
+  frozen: 'frozen',
+  infinite: 'infinite',
+  'out-of-time': 'outOfTime',
+  gummy: 'gummy',
+  galaxy: 'galaxy',
+  quack: 'quack',
+  gem: 'gem',
+  holofoil: 'holofoil',
+  cube: 'cube'
+};
+
 const IMAGE_ROOT = '/elementals';
-/** Album rows for the current season: base, fortune, cursed (Assombrados), then gold (Dourado). */
-export const SPRITE_EXPORT_VARIANTS: SpriteVariant[] = ['base', 'fortune', 'cursed', 'gold'];
+
+const RARITY_TOP: Record<SpriteRarity, string> = {
+  rare: '#104273',
+  epic: '#4d1566',
+  legendary: '#743e0a',
+  mythic: '#a89442'
+};
+
+const VARIANT_TEXTURE: Partial<Record<SpriteVariant, string>> = {
+  gold: 'gold',
+  gummy: 'candy',
+  galaxy: 'galaxy',
+  gem: 'gem',
+  holofoil: 'holofoil',
+  cube: 'cube',
+  quack: 'quack',
+  infinite: 'i'
+};
+
+export type SpriteCardTheme = {
+  /** Top-to-bottom gradient behind the art, as [offset 0–1, color]. */
+  stops: [number, string][];
+  /** Variant texture that fades out downwards, drawn over the gradient. */
+  texture: string | null;
+};
+
+/** Card art behind a sprite, same as Fortnite.GG: rarity gradient, or the variant's own gradient/texture. */
+export function spriteCardTheme(entry: Pick<SpriteEntry, 'rarity' | 'variant'>): SpriteCardTheme {
+  const texture = VARIANT_TEXTURE[entry.variant];
+  const stops: [number, string][] =
+    entry.variant === 'frozen'
+      ? [[0, '#3d8fc4'], [0.45, '#1f5a86'], [1, 'transparent']]
+      : entry.variant === 'out-of-time'
+        ? [[0, '#3a2a9e'], [0.45, '#5b2f8f'], [1, 'transparent']]
+        : [[0, RARITY_TOP[entry.rarity]], [1, 'transparent']];
+  return { stops, texture: texture ? `${IMAGE_ROOT}/backgrounds/${texture}.webp` : null };
+}
+/** Album rows (and the variant filter) for the current season, from season.json. */
+export const SPRITE_EXPORT_VARIANTS = season.sprites.exportVariants as SpriteVariant[];
 
 /** Left → right: rare → epic → legendary → mythic. */
 // Season data lives in $lib/data/season.json; empty lists show the "coming after the update" notice.
@@ -168,7 +235,13 @@ export function spriteVariantFromToken(raw: string): SpriteVariant {
   const token = raw.toLowerCase().replace(/[\s_-]/g, '');
   if (token === 'cheatmaster') return 'cheat-master';
   if (token === 'gold') return 'gold';
-  if (token === 'loothacker' || token === 'galaxy') return 'loot-hacker';
+  if (token === 'loothacker') return 'loot-hacker';
+  if (token === 'galaxy') return 'galaxy';
+  if (token === 'gummy' || token === 'candy') return 'gummy';
+  if (token === 'frozen') return 'frozen';
+  if (token === 'infinite') return 'infinite';
+  if (token === 'outoftime' || token === 'specialevent') return 'out-of-time';
+  if (token === 'quack' || token === 'gem' || token === 'holofoil' || token === 'cube') return token;
   if (token === 'bountyhunter' || token === 'bounty' || token === 'reaper') return 'bounty-hunter';
   if (token === 'tricktreat' || token === 'trickortreat') return 'trick-or-treat';
   if (token === 'fortune' || token === 'jeweled') return 'fortune';
@@ -198,7 +271,7 @@ const MASTERY_QUEST = /^Quest:quest_s4\d_spritemastery_(redeem_)?p\d+_(q\d+)([a-
 const MASTERY_TOKEN = /^Token:athena_(s4\d)_spritemastery_token_([a-z0-9_]+)$/i;
 const BACKBLING_QUEST = /^Quest:quest_(s4\d)_spritebackbling_([a-z0-9]+?)(?:_0([123]))?$/i;
 const TROPHY_REWARD =
-  /^CosmeticVariantToken:vtid_backpack_coldtrophy_([a-z0-9_]+?)(?:_(gummy|galaxy|gold|gem|holofoil|cube|quack|cheatmaster|loothacker|bountyhunter|bounty|reaper|tricktreat|trickortreat|fortune|jeweled|cursed))?$/i;
+  /^CosmeticVariantToken:vtid_backpack_coldtrophy_([a-z0-9_]+?)(?:_(gummy|galaxy|gold|gem|holofoil|cube|quack|frozen|infinite|outoftime|cheatmaster|loothacker|bountyhunter|bounty|reaper|tricktreat|trickortreat|fortune|jeweled|cursed))?$/i;
 
 /**
  * Epic exposes Mastery through athena quests. Dust, gizmos and per-Sprite levels live in Magpie
@@ -253,11 +326,11 @@ export function parseSpriteProgress(profile: unknown): SpriteProgress {
     const templateId = quest.templateId ?? '';
     const tokenMatch = templateId.match(MASTERY_TOKEN);
     if (tokenMatch) {
-      const season = tokenMatch[1].toLowerCase();
+      const tokenSeason = tokenMatch[1].toLowerCase();
       let name = tokenMatch[2];
-      if (season >= 's43') {
+      if (tokenSeason >= 's43') {
         const indexed = name.match(/^(.*)_0([123])$/);
-        const variant = masterySuffixVariant(indexed?.[2]);
+        const variant = masterySuffixVariant(indexed?.[2], tokenSeason);
         if (indexed) name = indexed[1];
         const family = mapApiSpriteFamilyId(name);
         if (!family) continue;
@@ -273,7 +346,7 @@ export function parseSpriteProgress(profile: unknown): SpriteProgress {
     const backbling = templateId.match(BACKBLING_QUEST);
     if (!backbling || quest.attributes?.quest_state !== 'Claimed') continue;
     if (backbling[1].toLowerCase() < 's43') continue;
-    const variant = masterySuffixVariant(backbling[3]);
+    const variant = masterySuffixVariant(backbling[3], backbling[1].toLowerCase());
     const family = mapApiSpriteFamilyId(backbling[2]);
     if (!family) continue;
     mastered.add(`${family}:${variant}`);
@@ -283,7 +356,12 @@ export function parseSpriteProgress(profile: unknown): SpriteProgress {
   return { mastered, extracted };
 }
 
-function masterySuffixVariant(index: string | undefined): SpriteVariant {
+// shortcut: s44+ suffix meaning comes from season.json (frozen/infinite guessed from fortnite.gg order); fix it there if Epic differs.
+const SEASON_SUFFIXES = (season.sprites as { masterySuffixes?: Record<string, SpriteVariant> }).masterySuffixes ?? {};
+
+function masterySuffixVariant(index: string | undefined, tokenSeason = 's43'): SpriteVariant {
+  if (!index) return 'base';
+  if (tokenSeason > 's43') return SEASON_SUFFIXES[index] ?? 'base';
   if (index === '1') return 'fortune';
   if (index === '2') return 'cursed';
   if (index === '3') return 'gold';

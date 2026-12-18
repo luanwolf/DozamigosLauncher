@@ -96,6 +96,70 @@ fn read_launcher_installed() -> Vec<serde_json::Value> {
         .collect()
 }
 
+/// The new Epic launcher (eglv2) keeps no `.item` files: it appends to `installations.jsonl`
+/// under its AppDataPath (HKCU, default `%LOCALAPPDATA%\com.epicgames.eglv2`).
+#[cfg(windows)]
+fn eglv2_installations_path() -> Option<std::path::PathBuf> {
+    use windows::Win32::System::Registry::HKEY_CURRENT_USER;
+    read_reg_string(HKEY_CURRENT_USER, "SOFTWARE\\Epic Games\\EpicGamesLauncher", Some("AppDataPath"))
+        .map(|dir| std::path::PathBuf::from(dir.trim()))
+        .or_else(|| std::env::var_os("LOCALAPPDATA").map(|p| std::path::PathBuf::from(p).join("com.epicgames.eglv2")))
+        .map(|dir| dir.join("installations.jsonl"))
+}
+
+#[cfg(windows)]
+fn read_eglv2_installations() -> Vec<serde_json::Value> {
+    eglv2_installations_path()
+        .and_then(|path| std::fs::read_to_string(path).ok())
+        .map(|content| parse_eglv2_installations(&content))
+        .unwrap_or_default()
+}
+
+/// Journal: one JSON object per line, later lines replace earlier ones with the same installationId.
+fn parse_eglv2_installations(content: &str) -> Vec<serde_json::Value> {
+    let mut latest: Vec<(String, serde_json::Value)> = Vec::new();
+    for entry in content.lines().filter_map(|line| serde_json::from_str::<serde_json::Value>(line).ok()) {
+        let Some(id) = entry.get("installationId").and_then(|v| v.as_str()).map(str::to_string) else { continue };
+        latest.retain(|(seen, _)| *seen != id);
+        latest.push((id, entry));
+    }
+    latest
+        .into_iter()
+        .map(|(_, e)| e)
+        .filter(|e| e.get("namespace").and_then(|v| v.as_str()) == Some("fn")
+            && e.get("artifactId").and_then(|v| v.as_str()) == Some("Fortnite"))
+        .map(|e| {
+            let dir = e.get("dir").and_then(|v| v.as_str()).unwrap_or("").trim_end_matches(['/', '\\']).to_string();
+            serde_json::json!({
+                "AppName": "Fortnite",
+                "DisplayName": "Fortnite",
+                "InstallLocation": dir,
+                "AppVersionString": e.get("version").cloned().unwrap_or_default(),
+                "CatalogNamespace": "fn",
+                "LaunchCommand": "",
+                "LaunchExecutable": "FortniteGame/Binaries/Win64/FortniteLauncher.exe",
+                "bIsIncompleteInstall": !e.get("complete").and_then(|v| v.as_bool()).unwrap_or(true)
+            })
+        })
+        .filter(is_fortnite_manifest)
+        .collect()
+}
+
+/// Last resort when no launcher data names the install: the usual folders on every drive.
+#[cfg(windows)]
+fn guess_fortnite_folders() -> Vec<serde_json::Value> {
+    ('C'..='Z')
+        .flat_map(|d| ["Epic Games\\Fortnite", "Program Files\\Epic Games\\Fortnite", "Games\\Fortnite", "Fortnite"]
+            .map(|sub| format!("{d}:\\{sub}")))
+        .filter(|location| std::path::Path::new(location).join(FORTNITE_CLIENT_EXE).is_file())
+        .map(|location| serde_json::json!({
+            "AppName": "Fortnite", "DisplayName": "Fortnite", "InstallLocation": location,
+            "AppVersionString": "", "CatalogNamespace": "fn", "LaunchCommand": "",
+            "LaunchExecutable": "FortniteGame/Binaries/Win64/FortniteLauncher.exe"
+        }))
+        .collect()
+}
+
 #[cfg(windows)]
 const FORTNITE_CLIENT_EXE: &str = "FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping.exe";
 
@@ -120,10 +184,11 @@ fn pick_fortnite_manifest(
 pub fn get_fortnite_manifest() -> Result<Option<serde_json::Value>, String> {
     let mut candidates: Vec<serde_json::Value> =
         epic_manifest_dirs().iter().flat_map(|dir| read_fortnite_manifests(dir)).collect();
+    candidates.extend(read_eglv2_installations());
     candidates.extend(read_launcher_installed());
-    Ok(pick_fortnite_manifest(candidates, |location| {
-        std::path::Path::new(location).join(FORTNITE_CLIENT_EXE).is_file()
-    }))
+    let has_client = |location: &str| std::path::Path::new(location).join(FORTNITE_CLIENT_EXE).is_file();
+    Ok(pick_fortnite_manifest(candidates, has_client)
+        .or_else(|| pick_fortnite_manifest(guess_fortnite_folders(), has_client)))
 }
 
 /// What auto-detect looked at, for the "copy diagnostics" button when it finds nothing.
@@ -150,6 +215,12 @@ pub fn get_fortnite_detection_report() -> serde_json::Value {
         "exists": installed_dat.as_ref().is_some_and(|p| p.is_file()),
         "fortnite": describe(&read_launcher_installed())
     }));
+    let eglv2 = eglv2_installations_path();
+    sources.push(serde_json::json!({
+        "path": eglv2.as_ref().map(|p| p.display().to_string()),
+        "exists": eglv2.as_ref().is_some_and(|p| p.is_file()),
+        "fortnite": describe(&read_eglv2_installations())
+    }));
     let picked = get_fortnite_manifest().ok().flatten()
         .and_then(|m| m.get("InstallLocation").cloned());
     serde_json::json!({ "sources": sources, "picked": picked })
@@ -165,8 +236,21 @@ fn is_fortnite_manifest(manifest: &serde_json::Value) -> bool {
 
 #[cfg(test)]
 mod manifest_tests {
-    use super::{is_fortnite_manifest, pick_fortnite_manifest};
+    use super::{is_fortnite_manifest, parse_eglv2_installations, pick_fortnite_manifest};
     use serde_json::json;
+
+    #[test]
+    fn reads_the_latest_fortnite_entry_from_the_eglv2_journal() {
+        let journal = r#"{"version":1,"entries":3}
+{"installationId":"A","complete":true,"dir":"C:\\Old","namespace":"fn","artifactId":"Fortnite","version":"44.00"}
+{"installationId":"S","complete":true,"dir":"C:/Epic Games/Fortnite/","namespace":"fn","artifactId":"aa31f9e9"}
+{"installationId":"A","complete":false,"dir":"C:\\Epic Games\\Fortnite","namespace":"fn","artifactId":"Fortnite","version":"44.10"}"#;
+        let found = parse_eglv2_installations(journal);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0]["InstallLocation"], "C:\\Epic Games\\Fortnite");
+        assert_eq!(found[0]["AppVersionString"], "44.10");
+        assert_eq!(found[0]["bIsIncompleteInstall"], true);
+    }
 
     #[test]
     fn prefers_a_complete_install_whose_files_exist() {

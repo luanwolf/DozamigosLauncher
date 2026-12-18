@@ -77,7 +77,8 @@
     "loginRequired": "Faça login para abrir esta página.",
     "externalLinks": {
       "discord": "Servidor do Discord",
-      "repository": "Repositório no GitHub"
+      "repository": "Repositório no GitHub",
+      "reportBug": "Relatar um bug"
     },
     "version": "Versão",
     "categories": {
@@ -121,7 +122,7 @@
     }
   },
   "newVersionAvailable": {
-    "title": "Nova Versão Disponível",
+    "title": "Nova versão disponível",
     "description": "Baixe a versão {version}.",
     "download": "Baixar"
   },
@@ -227,7 +228,7 @@
       "description": "Códigos da Epic, nas contas que você marcar."
     },
     "codesPlaceholder": "Insira os códigos para resgatar e pressione Enter",
-    "redeemCodes": "Resgatar Códigos",
+    "redeemCodes": "Resgatar códigos",
     "redeeming": "Resgatando",
     "redeemed": "Resgatado",
     "redeemErrors": {
@@ -254,7 +255,7 @@
     "loginExpired": "Sessão expirada. Faça login novamente.",
     "unknownError": "Erro desconhecido",
     "platformTitle": "Plataforma de V-Bucks",
-    "platformDescription": "Define onde a loja cobra V-Bucks (útil para contas compartilhadas entre plataformas).",
+    "platformDescription": "Define onde a loja cobra V-Bucks. Serve para contas usadas em mais de uma plataforma.",
     "platformLabel": "Plataforma",
     "platformCurrent": "Atual: {platform}",
     "platformSave": "Salvar plataforma",
@@ -329,7 +330,7 @@
   "stwResources": {
     "page": {
       "title": "Recursos",
-      "description": "Inventário de recursos da campanha, com exportação em imagem."
+      "description": "Recursos da campanha, com exportação em imagem."
     },
     "refresh": "Atualizar",
     "loadFailed": "Não foi possível carregar os recursos.",
@@ -351,11 +352,11 @@
       "description": "Autenticações de dispositivo desta conta."
     },
     "authInfo": {
-      "noName": "Sem Nome",
+      "noName": "Sem nome",
       "activeAuth": "O launcher usa esta autenticação de dispositivo",
-      "id": "ID do Dispositivo",
+      "id": "ID do dispositivo",
       "created": "Criado em",
-      "lastAccess": "Último Acesso",
+      "lastAccess": "Último acesso",
       "location": "Localização",
       "ip": "IP",
       "date": "Data"
@@ -378,7 +379,7 @@
     },
     "selectTokenType": "Selecionar tipo de token",
     "selectClient": "Selecionar cliente",
-    "generate": "Gerar Token de Acesso",
+    "generate": "Gerar token de acesso",
     "generating": "Gerando",
     "generated": "Gerado e copiado para a área de transferência",
     "failedToGenerate": "Não foi possível gerar o token de acesso"
@@ -388,7 +389,7 @@
       "title": "Código de Autenticação",
       "description": "Gera um código e copia."
     },
-    "generate": "Gerar Código de Autenticação",
+    "generate": "Gerar código de autenticação",
     "generating": "Gerando",
     "generated": "Gerado e copiado para a área de transferência",
     "failedToGenerate": "Não foi possível gerar o código de autenticação"
@@ -405,13 +406,13 @@
     "addCurrentAccount": "Adicionar conta atual",
     "accountStatus": {
       "active": "Ativo",
-      "loginExpired": "Sessão Expirada",
+      "loginExpired": "Sessão expirada",
       "disconnected": "Desconectado"
     },
     "settings": {
       "kick": "Expulsar",
-      "claim": "Resgatar Recompensas",
-      "transferMaterials": "Transferir Materiais",
+      "claim": "Resgatar recompensas",
+      "transferMaterials": "Transferir materiais",
       "invite": "Convidar"
     },
     "notifications": {
@@ -424,7 +425,7 @@
   "stwParty": {
     "page": {
       "title": "Party",
-      "description": "Expulsar, sair, resgatar e convidar nas contas selecionadas."
+      "description": "Expulse, saia, resgate e convide nas contas escolhidas."
     },
     "actions": {
       "kickAll": "Expulsar todos",
@@ -450,7 +451,7 @@
   "xpBoosts": {
     "page": {
       "title": "Boosts de XP",
-      "description": "Use boosts pessoais ou envie boosts para um companheiro de equipe."
+      "description": "Use boosts ou envie para um companheiro de equipe."
     },
     "amount": "Quantidade",
     "target": "Alvo (companheiro de equipe)",
@@ -467,7 +468,7 @@
   "saveQuests": {
     "page": {
       "title": "Missões da campanha",
-      "description": "Progresso das missões da história. Dá para resgatar as concluídas."
+      "description": "Missões da história. Resgate as concluídas."
     },
     "load": "Carregar missões",
     "claimCompleted": "Resgatar concluídas",
@@ -479,15 +480,15 @@
   "supportCreator": {
     "page": {
       "title": "Apoie-um-Criador",
-      "description": "O código de criador vence em 14 dias. Dá para renovar sozinho."
+      "description": "O código de criador vence em 14 dias."
     },
-    "creatorCode": "Código do Criador",
+    "creatorCode": "Código do criador",
     "codePlaceholder": "Código do criador",
     "apply": "Aplicar",
     "remove": "Remover",
-    "checkCurrent": "Ver Código Atual",
+    "checkCurrent": "Ver código atual",
     "checking": "Verificando...",
-    "currentCode": "Código Atual",
+    "currentCode": "Código atual",
     "noCode": "Nenhum código definido",
     "autoRefresh": "Renovar automaticamente a cada 14 dias",
     "autoRefreshDescription": "Renova automaticamente antes do vencimento.",
@@ -517,7 +518,7 @@
       "none": "Nenhuma disponível",
       "error": "Erro ao resgatar"
     },
-    "claim": "Resgatar Lhamas Gratuitas",
+    "claim": "Resgatar lhamas gratuitas",
     "claiming": "Resgatando...",
     "claimed": "{count} Lhama(s) resgatada(s)!",
     "openedCount": "{count} Lhama(s) aberta(s)",
@@ -542,8 +543,8 @@
       "blacklisted": "Substituição automática",
       "selected": "Selecionada para substituir"
     },
-    "getQuests": "Ver Missões Diárias",
-    "loading": "Carregando Missões",
+    "getQuests": "Ver missões diárias",
+    "loading": "Carregando missões",
     "rerollSelected": "Substituir Selecionadas ({count})",
     "rerolling": "Substituindo...",
     "rerollsRemaining": "{count} substituição(ões) disponível(is)",
@@ -566,7 +567,7 @@
       "title": "EXP Ganha",
       "description": "EXP do Battle Royale, Criativo e Salve o Mundo."
     },
-    "check": "Verificar EXP Ganha",
+    "check": "Verificar EXP ganha",
     "loading": "Carregando",
     "resetsAt": "Reinicia em {time}",
     "summaryAccounts": "{count} conta(s)"
@@ -582,14 +583,14 @@
     "claimAll": "Resgatar todas",
     "claimFailed": "Não foi possível resgatar a oferta do passe.",
     "claimedToast": "Resgatado(s) {count} item(ns).",
-    "hint": "O auto-resgatar da Epic foi desativado. Resgate oferta a oferta (ou todas da conta). Recompensas de página que não aparecem no catálogo ainda precisam ser resgatadas no jogo; no fim da temporada a Epic concede o que ficou pendente.",
+    "hint": "A Epic desligou o resgate automático. Resgate oferta por oferta ou todas da conta de uma vez. Recompensas de página que não aparecem aqui ainda precisam ser resgatadas no jogo, e o que sobrar a Epic entrega no fim da temporada.",
     "level": "Nível {level}",
     "season": "Temporada {season}",
     "purchased": "Passe comprado",
     "freeTrack": "Trilha gratuita",
     "stars": "{count} estrelas",
     "offerPrice": "{price} estrelas",
-    "noOffers": "Nenhuma oferta resgatável no catálogo agora. Use o jogo para páginas do passe, se ainda houver recompensas pendentes."
+    "noOffers": "Nenhuma oferta para resgatar agora. Se ainda faltam recompensas de página do passe, resgate no jogo."
   },
   "leaks": {
     "page": {
@@ -618,29 +619,33 @@
   "sprites": {
     "page": {
       "title": "Elementais",
-      "description": "Elementais e variantes desta temporada, com exportação."
+      "description": "Os Elementais da temporada e suas variantes."
     },
     "empty": {
       "title": "Elementais em atualização",
-      "description": "Os Elementais da nova temporada serão adicionados após a atualização oficial do Fortnite. Volte em breve!"
+      "description": "Os Elementais da nova temporada entram depois da atualização do Fortnite."
     },
-    "summary": "{count} Elementais e variantes no catálogo",
-    "extractedSummary": "{count} extraído(s)",
-    "masteredSummary": "{count} dominado(s)",
     "extracted": "Extraído",
-    "level": "Lv {level}",
     "search": "Buscar Elemental ou variante…",
     "results": "{count} resultado(s)",
-    "source": "Imagens dos Elementais da temporada: Fortnite.GG.",
     "variants": {
-      "base": "Base",
+      "base": "Normal",
       "gold": "Dourado",
       "cheatMaster": "Trapaceiro",
       "lootHacker": "Hacker de Saque",
       "bountyHunter": "Caçador de Recompensas",
       "trickOrTreat": "Doces ou Travessuras",
       "fortune": "Valioso",
-      "cursed": "Assombrados"
+      "cursed": "Assombrados",
+      "frozen": "Congelado",
+      "infinite": "Infinito",
+      "outOfTime": "Out of Time",
+      "gummy": "Gelatina",
+      "galaxy": "Galáxia",
+      "quack": "Quack",
+      "gem": "Gema",
+      "holofoil": "Holográfica",
+      "cube": "Cubo"
     },
     "filters": {
       "allRarities": "Todas as raridades",
@@ -651,38 +656,22 @@
       "onlyMissing": "Só os que faltam"
     },
     "collection": {
-      "title": "Sua coleção",
-      "perAccount": "As marcações são salvas neste dispositivo, separadas por conta.",
-      "noAccount": "Sem conta conectada, as marcações ficam em uma coleção local separada.",
-      "explanation": "O álbum exportado tem quatro linhas: Base, Valioso, Assombrados e Dourado. Sem a variante no jogo, o espaço fica vazio.",
-      "manualHint": "Marque na mão o que você extraiu e o que já dominou.",
-      "syncing": "Consultando elementais e bugigangas da conta…",
       "owned": "Tenho",
-      "ownedLabel": "Tenho {name} — {variant}",
-      "masteredLabel": "Dominei {name} — {variant}",
+      "ownedLabel": "Tenho {name} ({variant})",
+      "masteredLabel": "Dominei {name} ({variant})",
       "localName": "Minha coleção",
       "loadFailed": "Não foi possível carregar as marcações dos Elementais.",
-      "saveFailed": "Não foi possível salvar as marcações dos Elementais.",
-      "dontShowAgain": "Não mostrar novamente"
+      "saveFailed": "Não foi possível salvar as marcações dos Elementais."
     },
     "mastery": {
-      "mastered": "Dominado",
-      "detected": "{count} dominado(s) detectado(s)",
-      "failed": "Não foi possível consultar os Elementais dominados da conta."
+      "mastered": "Dominado"
     },
     "export": {
       "button": "Exportar Elementais",
       "open": "Abrir imagem",
-      "empty": "Nada para exportar.",
-      "pending": "Pendente",
       "done": "{count}/{total} Elementais na imagem.",
       "failed": "Não foi possível exportar os Elementais.",
-      "progress": "Baixando imagens… {percent}%"
-    },
-    "resources": {
-      "dust": "Sprite Dust",
-      "gizmos": "Bugigangas",
-      "magpieLocked": "O launcher não lê dust, bugiganga nem nível. Isso fica no cliente do Fortnite."
+      "progress": "Montando a imagem… {percent}%"
     }
   },
   "itemShop": {
@@ -754,7 +743,7 @@
     "noFriends": "Nenhum amigo encontrado",
     "noRemainingGifts": "Nenhum presente restante hoje",
     "purchaseConfirmation": {
-      "title": "Confirmar Compra",
+      "title": "Confirmar compra",
       "description": "Tem certeza que deseja comprar {name} por {price} {vbucksIcon}?"
     },
     "purchasing": "Comprando",
@@ -763,12 +752,12 @@
     "alreadyOwned": "Você já possui este item",
     "failedToPurchase": "Não foi possível comprar o item",
     "giftConfirmation": {
-      "title": "Confirmar Presente",
+      "title": "Confirmar presente",
       "description": "Escolha os amigos para presentear com {name} por {price} {vbucksIcon}."
     },
     "selectFriends": "Selecionar amigos",
     "selectedFriendCount": "{count} amigos selecionados",
-    "sendGift": "Enviar Presente",
+    "sendGift": "Enviar presente",
     "sendingGift": "Enviando presente",
     "sentGift": "Presente enviado",
     "reachedDailyGiftLimit": "Você atingiu o limite diário de presentes",
@@ -785,7 +774,7 @@
       "title": "Comprar V-Bucks",
       "description": "Compre V-Bucks na Epic Games Store."
     },
-    "hint": "Abra ou copie o link. Ele já entra logado. Use na hora (vale só uma vez).",
+    "hint": "Abra ou copie o link. Ele já entra logado e vale uma vez só, então use na hora.",
     "openOnStore": "Comprar na Epic",
     "openAll": "Ver todos os pacotes",
     "linkCopied": "Link de compra copiado para {account}",
@@ -831,7 +820,7 @@
   "specialOffers": {
     "page": {
       "title": "Ofertas especiais",
-      "description": "Pacotes oficiais disponíveis na Epic Games Store ou PlayStation Store."
+      "description": "Pacotes oficiais da Epic Games Store e da PSN."
     },
     "refresh": "Atualizar",
     "loading": "Carregando ofertas especiais…",
@@ -845,7 +834,7 @@
   "economy": {
     "page": {
       "title": "Economia e conta",
-      "description": "Saldo de V-Bucks, presentes, passe e resumo do armário na conta ativa."
+      "description": "V-Bucks, presentes, passe e armário da conta ativa."
     },
     "refresh": "Atualizar",
     "loading": "Carregando…",
@@ -1077,6 +1066,10 @@
       "viewAll": "Ver jogos gratuitos",
       "endsAt": "Termina em {date}"
     },
+    "winterfest": {
+      "kicker": "Evento de fim de ano",
+      "open": "Ver Festival Invernal"
+    },
     "steamFreeGames": {
       "kicker": "Grátis na Steam",
       "free": "Grátis agora",
@@ -1143,7 +1136,7 @@
       "week": "V-Bucks na semana",
       "month": "V-Bucks no mês",
       "year": "V-Bucks no ano",
-      "apiLimitation": "A API da Epic (world/info) só traz os alertas de hoje. Semana/mês/ano somam dias registrados neste launcher ({tracked}/{total} na semana atual)."
+      "apiLimitation": "A Epic só informa os alertas de hoje. Semana, mês e ano somam os dias que este launcher registrou ({tracked}/{total} na semana atual)."
     },
     "freeLlamas": {
       "refresh": "Atualizar Lhamas",
@@ -1170,8 +1163,8 @@
     "refresh": "Atualizar loja",
     "loading": "Carregando loja...",
     "empty": "Nada pra comprar agora.",
-    "emptyAvailable": "Não há mais itens para comprar nesta rotação (ou você já comprou tudo).",
-    "availableOnlyHint": "Apenas itens que ainda podem ser comprados na sua conta.",
+    "emptyAvailable": "Nada mais para comprar nesta rotação.",
+    "availableOnlyHint": "Só os itens que sua conta ainda pode comprar.",
     "alreadyPurchased": "Esta oferta já não está disponível. A loja foi atualizada.",
     "buy": "Comprar",
     "purchased": "Compra concluída!",
@@ -1247,7 +1240,7 @@
     "refreshing": "Atualizando...",
     "loadFailed": "Não foi possível carregar os alertas. Tente de novo.",
     "claimed": "Resgatado",
-    "groupMission": "Missão em Grupo",
+    "groupMission": "Missão em grupo",
     "unknownMission": "Missão desconhecida",
     "overview": {
       "vbucksToday": "{count} V-Bucks hoje",
@@ -1261,8 +1254,8 @@
       "superchargerWeapon": "Arma"
     },
     "tabs": {
-      "overview": "Visão Geral",
-      "all": "Todos os Alertas"
+      "overview": "Visão geral",
+      "all": "Todos os alertas"
     },
     "sections": {
       "survivors": "Sobreviventes Lendários/Míticos",
@@ -1276,15 +1269,15 @@
     },
     "noMissions": "Nenhuma missão disponível",
     "rewards": "Recompensas",
-    "alertRewards": "Recompensas de Alerta",
+    "alertRewards": "Recompensas de alerta",
     "filters": {
       "title": "Filtros",
       "zone": "Zona",
-      "missionType": "Tipo de Missão",
+      "missionType": "Tipo de missão",
       "group": "Grupo",
       "rarity": "Raridade",
       "rewards": "Recompensas",
-      "reset": "Limpar Filtros"
+      "reset": "Limpar filtros"
     }
   },
   "lookupPlayers": {
@@ -1297,11 +1290,11 @@
     },
     "statuses": {
       "operational": "Operacional",
-      "down": "Fora do Ar",
-      "majorOutage": "Queda Grave",
-      "partialOutage": "Queda Parcial",
-      "underMaintenance": "Em Manutenção",
-      "degradedPerformance": "Desempenho Reduzido",
+      "down": "Fora do ar",
+      "majorOutage": "Queda grave",
+      "partialOutage": "Queda parcial",
+      "underMaintenance": "Em manutenção",
+      "degradedPerformance": "Desempenho reduzido",
       "unknown": "Desconhecido"
     },
     "notification": {
@@ -1318,7 +1311,7 @@
       "description": "Avisa quando o Fortnite voltar."
     },
     "queue": {
-      "title": "Fila Ativa",
+      "title": "Fila ativa",
       "description": "Tempo estimado de espera: {time}"
     }
   },
@@ -1385,18 +1378,18 @@
         "diagnosticsCopied": "Diagnóstico copiado. Cole ao pedir ajuda."
       },
       "userAgent": {
-        "title": "User-Agent Personalizado"
+        "title": "User-Agent personalizado"
       },
       "launchArguments": {
-        "title": "Argumentos de Inicialização",
+        "title": "Argumentos de inicialização",
         "description": "Extras na hora de abrir o Fortnite."
       },
       "missionCheckInterval": {
-        "title": "Intervalo de Verificação de Missão",
-        "description": "Define com que frequência o launcher verifica se você está em uma missão do SoM."
+        "title": "Intervalo de verificação de missão",
+        "description": "De quanto em quanto tempo o launcher confere se você está numa missão do SoM."
       },
       "claimRewardsDelay": {
-        "title": "Atraso para Resgatar Recompensas",
+        "title": "Atraso para resgatar recompensas",
         "description": "Espera antes de resgatar recompensas depois de sair da missão."
       },
       "discordStatus": {
@@ -1404,7 +1397,7 @@
         "description": "Mostra no Discord que você está no Dozamigos Launcher."
       },
       "hideToTray": {
-        "title": "Minimizar para a Bandeja do Sistema"
+        "title": "Minimizar para a bandeja do sistema"
       },
       "openAtStartup": {
         "title": "Abrir com o Windows",
@@ -1428,19 +1421,19 @@
         "description": "Avisa quando surgir uma promoção com 100% de desconto na Steam."
       },
       "checkForUpdates": {
-        "title": "Verificar Atualizações"
+        "title": "Verificar atualizações"
       },
       "debugLogs": {
-        "title": "Ativar Logs de Depuração"
+        "title": "Ativar logs de depuração"
       },
       "openSettingsFolder": {
-        "title": "Abrir Pasta de Configurações",
-        "button": "Abrir Pasta"
+        "title": "Abrir pasta de configurações",
+        "button": "Abrir pasta"
       }
     },
     "accounts": {
       "accountOrder": {
-        "title": "Ordem das Contas",
+        "title": "Ordem das contas",
         "description": "Arraste para mudar a ordem das contas.",
         "moveUp": "Mover para cima",
         "moveDown": "Mover para baixo"
@@ -1448,15 +1441,15 @@
     },
     "downloader": {
       "downloadPath": {
-        "title": "Pasta de Download",
+        "title": "Pasta de download",
         "description": "Pasta onde os jogos são baixados."
       },
       "autoUpdate": {
-        "title": "Atualização Automática",
+        "title": "Atualização automática",
         "description": "Atualiza o jogo quando sai versão nova."
       },
       "sendNotifications": {
-        "title": "Enviar Notificações",
+        "title": "Enviar notificações",
         "description": "Avisa quando um jogo baixa ou atualiza."
       },
       "account": {
@@ -1493,7 +1486,7 @@
   "accountManager": {
     "noAccount": "Sem conta",
     "searchAccounts": "Pesquisar contas...",
-    "login": "Adicionar Nova Conta",
+    "login": "Adicionar nova conta",
     "logout": "Sair",
     "failedToSwitch": "Não foi possível trocar para {name}",
     "loggingOut": "Saindo de {name}...",
@@ -1502,26 +1495,26 @@
     "selectAccount": "Selecionar uma conta",
     "selectAccounts": "Selecionar contas",
     "selectedAccounts": "{count} contas selecionadas",
-    "chooseLoginMethod": "Escolher Método de Login",
+    "chooseLoginMethod": "Escolher método de login",
     "back": "Voltar",
     "recommended": "Recomendado",
     "continue": "Continuar",
     "verifying": "Verificando...",
     "loginSteps": {
-      "select": "Escolher Método",
+      "select": "Escolher método",
       "login": "Entrar",
       "completed": "Concluído"
     },
     "loginMethods": {
       "webConfirmation": {
-        "title": "Confirmação Web",
+        "title": "Confirmação web",
         "description": "Entra no site da Epic e confirma o acesso.",
         "instructions": "Abre o site da Epic. Depois de autorizar, clique em Continuar.",
         "generatingURL": "Gerando URL...",
-        "openWebsite": "Abrir Site da Epic Games"
+        "openWebsite": "Abrir site da Epic Games"
       },
       "exchangeCode": {
-        "title": "Código de Autorização",
+        "title": "Código de autorização",
         "description": "Use um código de autorização da Epic Games.",
         "instructions": "Abra a página da Epic, faça login e copie o código exibido (32 caracteres). Cole aqui em poucos minutos.",
         "inputPlaceholder": "Cole o código da Epic aqui",
@@ -1559,21 +1552,21 @@
     "noIncomingRequests": "Nenhuma solicitação recebida",
     "noOutgoingRequests": "Nenhuma solicitação enviada",
     "noBlockedUsers": "Nenhum usuário bloqueado",
-    "sendFriendRequest": "Enviar Solicitação de Amizade",
+    "sendFriendRequest": "Enviar solicitação de amizade",
     "sentFriendRequest": "Pedido de amizade enviado",
     "copyId": "Copiar ID",
     "acceptRequest": "Aceitar solicitação",
-    "removeFriend": "Remover Amigo",
-    "cancelRequest": "Cancelar Solicitação",
-    "denyRequest": "Recusar Solicitação",
+    "removeFriend": "Remover amigo",
+    "cancelRequest": "Cancelar solicitação",
+    "denyRequest": "Recusar solicitação",
     "blockUser": "Bloquear",
     "unblockUser": "Desbloquear",
-    "changeNickname": "Alterar Apelido"
+    "changeNickname": "Alterar apelido"
   },
   "freeGames": {
     "page": {
       "title": "Jogos Gratuitos",
-      "description": "Jogos gratuitos da Epic Games Store. O resgate abre a página do jogo no Epic Games Launcher."
+      "description": "Jogos grátis da semana na Epic Games Store."
     },
     "refresh": "Atualizar",
     "loading": "Carregando...",
@@ -1588,7 +1581,7 @@
     "claimGame": "Resgatar",
     "claimFailedUseLink": "O resgate pelo launcher falhou. Abrindo o Epic Games Launcher no PC.",
     "openingLauncher": "Abrindo a página do jogo no Epic Games Launcher…",
-    "claimAll": "Resgatar Todos os Jogos Gratuitos",
+    "claimAll": "Resgatar todos",
     "claiming": "Resgatando...",
     "claimedCount": "{count} jogo(s) resgatado(s)!",
     "allAlreadyOwned": "Todos os jogos já estão na sua biblioteca",
@@ -1598,7 +1591,7 @@
     "statusBrowserOnly": "Resgatar na Epic (link)",
     "statusError": "Erro",
     "autoClaim": "Resgatar automaticamente ao abrir",
-    "autoClaimDescription": "Resgata jogos gratuitos automaticamente ao carregar a página.",
+    "autoClaimDescription": "Resgata os jogos grátis sozinho quando a página abre.",
     "steam": {
       "title": "Grátis na Steam",
       "description": "Promoções com 100% de desconto. O resgate é feito na própria Steam.",
@@ -1610,7 +1603,7 @@
   "library": {
     "page": {
       "title": "Biblioteca",
-      "description": "Jogos instalados e disponíveis na Epic Games Store desta conta."
+      "description": "Seus jogos da Epic Games Store, instalados ou não."
     },
     "loggingIn": "Fazendo login...",
     "loggedIn": "Entrou na conta",
@@ -1639,14 +1632,14 @@
       "install": "Instalar",
       "removeFromQueue": {
         "short": "Remover",
-        "long": "Remover da Fila"
+        "long": "Remover da fila"
       },
       "dropdown": {
         "autoUpdate": {
-          "enable": "Ativar Atualização Automática",
-          "disable": "Desativar Atualização Automática"
+          "enable": "Ativar atualização automática",
+          "disable": "Desativar atualização automática"
         },
-        "verifyAndRepair": "Verificar e Reparar",
+        "verifyAndRepair": "Verificar e reparar",
         "uninstall": "Desinstalar",
         "size": "Tamanho"
       },
@@ -1666,9 +1659,9 @@
       "startedUpdate": "Atualização de {name} iniciada"
     },
     "installConfirmation": {
-      "downloadSize": "Tamanho do Download",
+      "downloadSize": "Tamanho do download",
       "compressed": "Comprimido",
-      "installSize": "Tamanho da Instalação",
+      "installSize": "Tamanho da instalação",
       "afterExtraction": "Após extração",
       "storage": {
         "title": "Armazenamento",
@@ -1684,7 +1677,7 @@
       "download": "Baixar"
     },
     "uninstallConfirmation": {
-      "title": "Confirmar Desinstalação",
+      "title": "Confirmar desinstalação",
       "description": "Tem certeza que deseja desinstalar {name}?",
       "uninstalled": "{name} desinstalado",
       "failedToUninstall": "Não foi possível desinstalar {name}"
@@ -1697,12 +1690,12 @@
     },
     "noDownloads": "Nenhum download em andamento",
     "paused": "Pausado",
-    "queued": "Na Fila",
+    "queued": "Na fila",
     "completed": "Concluído",
-    "clearAll": "Limpar Tudo",
+    "clearAll": "Limpar tudo",
     "downloadFailed": "Falha no download",
     "cancelDownloadConfirmation": {
-      "title": "Cancelar Download",
+      "title": "Cancelar download",
       "description": "Tem certeza que deseja cancelar o download? Os arquivos já baixados serão mantidos."
     }
   },
@@ -1716,12 +1709,12 @@
       "placeholder": "Digite uma operação"
     },
     "profileId": {
-      "label": "ID do Perfil",
-      "placeholder": "Selecionar ID do Perfil"
+      "label": "ID do perfil",
+      "placeholder": "Selecionar ID do perfil"
     },
     "route": {
       "label": "Rota",
-      "placeholder": "Selecionar Rota"
+      "placeholder": "Selecionar rota"
     },
     "body": {
       "label": "Corpo (JSON)"
@@ -1804,6 +1797,51 @@
     "gameError": "Erro ao resgatar {title}: {detail}",
     "questsRerolled": "Missões diárias substituídas automaticamente",
     "questRerolledDetail": "Missão substituída: {old} → {new}",
-    "questError": "Erro ao substituir missão: {detail}"
+    "questError": "Erro ao substituir missão: {detail}",
+    "winterfestTitle": "Festival Invernal",
+    "winterfestOpened": "{count} presente(s) aberto(s).",
+    "winterfestGot": "Saiu do presente: {items}"
+  },
+  "winterfest": {
+    "page": {
+      "title": "Festival Invernal",
+      "description": "Veja o que tem em cada presente e abra sem entrar no jogo."
+    },
+    "endsAt": "Termina em {date}",
+    "ended": "O Festival Invernal acabou",
+    "progress": "{owned} de {total} presentes abertos",
+    "keys": "chave(s)",
+    "openAll": "Abrir presentes",
+    "openThis": "Abrir este",
+    "opening": "Abrindo…",
+    "opened": "{count} presente(s) aberto(s)",
+    "noKeys": "Sem chave por hoje. Amanhã chega outra.",
+    "loadFailed": "Não deu para ler o Festival Invernal da conta.",
+    "openFailed": "A Epic não deixou abrir o presente.",
+    "loginHint": "Entre com uma conta para ver e abrir os presentes.",
+    "notStarted": "A conta ainda não tem o chalé liberado. Entre no Fortnite uma vez e volte aqui.",
+    "auto": "Abrir presentes automaticamente?",
+    "autoDescription": "De hora em hora o launcher confere as contas e usa as chaves que tiverem. Skins primeiro.",
+    "owned": "Obtido",
+    "markOwned": "Marcar como o que saiu",
+    "markOwnedHint": "Abriu presente manualmente? Marque manualmente no launcher para registrar o item.",
+    "lastOpened": "Saiu do último presente",
+    "priority": "Skin",
+    "howItWorks": "A Epic só mostra o que tem num presente depois que ele é aberto. O launcher anota o que saiu e, nas próximas aberturas, pega as skins primeiro em todas as contas.",
+    "types": {
+      "outfit": "Traje",
+      "glider": "Asa-delta",
+      "pickaxe": "Picareta",
+      "backpack": "Acessório para as Costas",
+      "wrap": "Envelopamento",
+      "contrail": "Rastro",
+      "spray": "Grafite",
+      "emoji": "Emoticon",
+      "jamTrack": "Faixa de Improviso",
+      "sprite": "Elemental"
+    },
+    "copyDiagnostics": "Copiar",
+    "diagnosticsCopied": "Copiado.",
+    "diagnostics": "Dados do chalé (para suporte)"
   }
 }

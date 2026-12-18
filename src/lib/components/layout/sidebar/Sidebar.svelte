@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { on } from 'svelte/events';
   import { page } from '$app/state';
+  import BugIcon from '@lucide/svelte/icons/bug';
   import DownloadIcon from '@lucide/svelte/icons/download';
   import { getVersion } from '@tauri-apps/api/app';
   import { openUrl } from '@tauri-apps/plugin-opener';
@@ -48,6 +49,9 @@
 
   const showPanel = $derived(panelItems.length > 0 && wideEnough);
   const shellWidth = $derived(showPanel ? '18.25rem' : '3.75rem');
+
+  // Opens GitHub's new-issue form for the repo (version prefilled in the body).
+  const NEW_ISSUE_URL = $derived(`https://github.com/luanwolf/DozamigosLauncher/issues/new?body=${encodeURIComponent(`Versão: v${appVersion}\n\nO que aconteceu:\n`)}`);
 </script>
 
 <Sidebar.Root
@@ -111,6 +115,25 @@
             </Tooltip.Content>
           </Tooltip.Root>
         {/if}
+
+        <Tooltip.Root>
+          <Tooltip.Trigger>
+            <a
+              class="zone-rail-btn glitch-target flex size-11 items-center justify-center text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
+              aria-label={$t('sidebar.externalLinks.reportBug')}
+              href={NEW_ISSUE_URL}
+              onclick={(event) => {
+                event.preventDefault();
+                void openUrl(NEW_ISSUE_URL);
+              }}
+            >
+              <BugIcon class="size-5" />
+            </a>
+          </Tooltip.Trigger>
+          <Tooltip.Content side="right">
+            {$t('sidebar.externalLinks.reportBug')}
+          </Tooltip.Content>
+        </Tooltip.Root>
 
         <div class="flex flex-col items-center gap-0.5">
           <Tooltip.Root>

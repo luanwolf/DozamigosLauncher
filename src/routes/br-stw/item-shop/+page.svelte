@@ -400,7 +400,7 @@
     <div>
       {#if !filteredSections}
         {#if errorOccurred}
-          <p class="text-red-500">{$t('itemShop.failedtoFetch')}</p>
+          <p class="text-sm text-destructive">{$t('itemShop.failedtoFetch')}</p>
         {:else}
           <div class="space-y-10 sm:space-y-12">
             <!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
@@ -416,7 +416,7 @@
           {/each}
         </div>
       {:else}
-        <p>{$t('itemShop.noItems')}</p>
+        <p class="text-sm text-muted-foreground">{$t('itemShop.noItems')}</p>
       {/if}
     </div>
 

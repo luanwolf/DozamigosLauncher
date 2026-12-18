@@ -30,6 +30,7 @@
   } from '$lib/modules/stw-xp-boosts';
   import { getAccountLabel, getAccountsFromSelection, handleError } from '$lib/utils';
   import PageContent from '$components/layout/PageContent.svelte';
+  import HudPanel from '$components/ui/hud/HudPanel.svelte';
   import AccountCombobox from '$components/ui/AccountCombobox.svelte';
   import AccountResultCard from '$components/ui/AccountResultCard.svelte';
   import { Button } from '$components/ui/button';
@@ -136,35 +137,37 @@
   description={$t('xpBoosts.page.description')}
   title={$t('xpBoosts.page.title')}
 >
-  <AccountCombobox disabled={busy} type="multiple" bind:value={selectedAccounts} />
+  <HudPanel bodyClass="flex flex-col gap-4">
+    <AccountCombobox disabled={busy} type="multiple" bind:value={selectedAccounts} />
 
-  <div class="grid gap-3 sm:grid-cols-2">
-    <div class="space-y-2">
-      <Label for="xp-amount">{$t('xpBoosts.amount')}</Label>
-      <Input id="xp-amount" disabled={busy} min="1" type="number" bind:value={amount} />
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div class="space-y-2">
+        <Label for="xp-amount">{$t('xpBoosts.amount')}</Label>
+        <Input id="xp-amount" disabled={busy} min="1" type="number" bind:value={amount} />
+      </div>
+      <div class="space-y-2">
+        <Label for="xp-target">{$t('xpBoosts.target')}</Label>
+        <Input id="xp-target" disabled={busy} placeholder={$t('xpBoosts.targetPlaceholder')} bind:value={targetPlayer} />
+      </div>
     </div>
-    <div class="space-y-2">
-      <Label for="xp-target">{$t('xpBoosts.target')}</Label>
-      <Input id="xp-target" disabled={busy} placeholder={$t('xpBoosts.targetPlaceholder')} bind:value={targetPlayer} />
-    </div>
-  </div>
 
-  <div class="flex flex-wrap gap-2">
-    <Button disabled={!selectedAccounts.length || busy} loading={busy} onclick={loadBoosts} variant="outline">
-      {$t('xpBoosts.load')}
-    </Button>
-    <Button disabled={!selectedAccounts.length || busy} loading={busy} onclick={() => consume('personal')}>
-      {$t('xpBoosts.usePersonal')}
-    </Button>
-    <Button
-      disabled={!selectedAccounts.length || busy || !targetPlayer.trim()}
-      loading={busy}
-      onclick={() => consume('teammate')}
-      variant="secondary"
-    >
-      {$t('xpBoosts.useTeammate')}
-    </Button>
-  </div>
+    <div class="flex flex-wrap gap-2">
+      <Button disabled={!selectedAccounts.length || busy} loading={busy} onclick={loadBoosts} variant="outline">
+        {$t('xpBoosts.load')}
+      </Button>
+      <Button disabled={!selectedAccounts.length || busy} loading={busy} onclick={() => consume('personal')}>
+        {$t('xpBoosts.usePersonal')}
+      </Button>
+      <Button
+        disabled={!selectedAccounts.length || busy || !targetPlayer.trim()}
+        loading={busy}
+        onclick={() => consume('teammate')}
+        variant="secondary"
+      >
+        {$t('xpBoosts.useTeammate')}
+      </Button>
+    </div>
+  </HudPanel>
 
   {#if results.length}
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">

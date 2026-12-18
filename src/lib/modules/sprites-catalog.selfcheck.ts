@@ -1,11 +1,21 @@
 import { strict as assert } from 'node:assert';
+import elementais from '$lib/data/elementais.json';
 import { mapApiSpriteFamilyId, SPRITE_FAMILIES, spriteShortName } from './sprites';
 import { applySpriteLocaleFile, fallbackCatalog, resolveSpriteLabel } from './sprites-catalog';
 
-// Empty between seasons: no fallback labels and no ids resolve until the new Sprites ship.
-assert.equal(SPRITE_FAMILIES.length, 0);
-assert.deepEqual(fallbackCatalog(), { names: {}, abilities: {}, sources: {} });
+// Every current family has a fallback label; ids from older seasons don't resolve.
+assert.equal(Object.keys(fallbackCatalog().names).length, SPRITE_FAMILIES.length);
 assert.equal(mapApiSpriteFamilyId('TreasureChestSprite'), null);
+
+// src/lib/data/elementais.json wins over the downloaded catalog and the fallback.
+const edited = resolveSpriteLabel('water', { name: 'fallback', ability: 'fallback' }, {
+  names: { water: 'Elemental de Água (API)' },
+  abilities: { water: 'api' },
+  sources: { water: 'locale-file' }
+});
+assert.equal(edited.name, elementais.water.nome);
+assert.equal(edited.ability, elementais.water.descricao);
+assert.equal(Object.keys(elementais).length, SPRITE_FAMILIES.length);
 
 const base = fallbackCatalog();
 const merged = applySpriteLocaleFile(base, {

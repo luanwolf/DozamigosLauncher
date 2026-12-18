@@ -1300,3 +1300,35 @@
     opacity: 0;
   }
 }
+
+/* Christmas cursors. Unlayered so they win over Tailwind's cursor utilities; disabled controls keep theirs. */
+html {
+  cursor:
+    url('/cursors/snowflake.png') 10 8,
+    auto;
+}
+
+a[href],
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+[role='option'],
+[role='menuitem'],
+[role='tab'],
+[role='switch'],
+label[for],
+select:not(:disabled),
+summary,
+input[type='checkbox']:not(:disabled),
+input[type='radio']:not(:disabled),
+.cursor-pointer {
+  cursor:
+    url('/cursors/snowflake-pointer.png') 12 8,
+    pointer;
+}
+
+/* The html cursor is inherited, so text fields need their I-beam back. */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='button'], [type='submit']),
+textarea,
+[contenteditable='true'] {
+  cursor: text;
+}

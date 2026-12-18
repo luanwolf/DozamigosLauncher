@@ -38,6 +38,7 @@
   } from '$lib/tauri';
   import { handleError } from '$lib/utils';
   import AchievementToasts from '$components/layout/AchievementToasts.svelte';
+  import Snowfall from '$components/layout/Snowfall.svelte';
   import Header from '$components/layout/header/Header.svelte';
   import ScrollToTopButton from '$components/layout/ScrollToTopButton.svelte';
   import Sidebar from '$components/layout/sidebar/Sidebar.svelte';
@@ -293,3 +294,5 @@
     </div>
   </Tooltip.Provider>
 </SidebarProvider>
+
+<Snowfall />

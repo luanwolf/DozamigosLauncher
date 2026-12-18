@@ -4,8 +4,289 @@
   "begin": "2026-12-05T07:00:00.000Z",
   "end": "2027-03-03T23:59:59.000Z",
   "sprites": {
-    "families": [],
-    "exportOrder": [],
-    "relicAliases": {}
+    "families": [
+      {
+        "slug": "water",
+        "name": "Elemental de Água",
+        "rarity": "rare",
+        "ability": "Recupera escudo dentro da água para você e o esquadrão por perto. Cura mais a cada nível.",
+        "variants": [
+          "gold",
+          "quack",
+          "gummy",
+          "galaxy",
+          "gem",
+          "holofoil"
+        ]
+      },
+      {
+        "slug": "ghost",
+        "name": "Elemental Fantasma",
+        "rarity": "epic",
+        "ability": "Ao recarregar, você fica camuflado por um tempo. Dura mais a cada nível.",
+        "variants": [
+          "gold",
+          "gummy",
+          "galaxy",
+          "holofoil"
+        ]
+      },
+      {
+        "slug": "zeropoint",
+        "name": "Elemental do Ponto Zero",
+        "rarity": "mythic",
+        "ability": "Cria uma Bolha de Escudo Jr. quando você usa um item de cura em si mesmo. Dura mais a cada nível.",
+        "variants": [
+          "gold",
+          "quack",
+          "gummy",
+          "galaxy",
+          "cube",
+          "gem",
+          "holofoil"
+        ]
+      },
+      {
+        "slug": "drifter",
+        "name": "Elemental de Aura",
+        "rarity": "epic",
+        "ability": "Ganha uma carga de Pedra de Choque ao causar dano suficiente. Precisa de menos dano a cada nível.",
+        "variants": [
+          "gold",
+          "gummy",
+          "galaxy",
+          "gem"
+        ]
+      },
+      {
+        "slug": "air",
+        "name": "Elemental de Ar",
+        "rarity": "rare",
+        "ability": "Corre mais rápido, pula mais alto correndo e não toma dano de queda. Pulo maior a cada nível.",
+        "variants": [
+          "gold",
+          "gummy",
+          "galaxy",
+          "holofoil"
+        ]
+      },
+      {
+        "slug": "seven",
+        "name": "Elemental dos Sete",
+        "rarity": "legendary",
+        "ability": "Rastros de pegadas dos inimigos aparecem para o esquadrão. Dura mais a cada nível.",
+        "variants": [
+          "gold",
+          "gummy",
+          "galaxy",
+          "holofoil"
+        ]
+      },
+      {
+        "slug": "peely",
+        "name": "Elemental Peely Espião",
+        "rarity": "legendary",
+        "ability": "Emite um sinal de jogadores com Elementais raros por perto, mas marca você no mapa. Alcance maior a cada nível.",
+        "variants": [
+          "gold",
+          "gummy",
+          "galaxy",
+          "holofoil"
+        ]
+      },
+      {
+        "slug": "nox",
+        "name": "Nox",
+        "rarity": "legendary",
+        "ability": "Todos os tempos de recarga diminuem. Redução maior a cada nível.",
+        "variants": [
+          "frozen",
+          "out-of-time",
+          "infinite"
+        ]
+      },
+      {
+        "slug": "bookwyrm",
+        "name": "Specks",
+        "rarity": "rare",
+        "ability": "Os Elementais no inventário ganham parte do XP de Elemental que você ganha. Porcentagem maior a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "triage",
+        "name": "Stitchup",
+        "rarity": "rare",
+        "ability": "Todos os efeitos de cura curam mais. Bônus maior a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "motorhead",
+        "name": "Fixem",
+        "rarity": "rare",
+        "ability": "Veículos que você usa ganham vida extra e gastam menos combustível. Vida extra maior a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "burdee",
+        "name": "Burdie",
+        "rarity": "epic",
+        "ability": "Aliados por perto recebem parte de qualquer item de cura que você usa. Parte maior a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "knight",
+        "name": "Maddival",
+        "rarity": "epic",
+        "ability": "Quando seu escudo quebra, aparece uma Bolha de Escudo Jr. em cima de você. Dura mais a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "forageable",
+        "name": "Durrry",
+        "rarity": "epic",
+        "ability": "Chance de achar comida em contêineres, e comida cura mais. Chance maior a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "commando",
+        "name": "Cammo",
+        "rarity": "legendary",
+        "ability": "Ganha munição a cada nível. No nível máximo, cada eliminação dá munição.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "assassin",
+        "name": "Dirk",
+        "rarity": "legendary",
+        "ability": "Ficar agachado por alguns segundos deixa você camuflado. Dura mais a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "infinity",
+        "name": "Fin",
+        "rarity": "mythic",
+        "ability": "Sendo Infinito e no nível máximo, você equipa 2 itens de raridade Infinita. Eliminar outros Infinitos sobe este Elemental ao máximo.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "habanero",
+        "name": "Pepp",
+        "rarity": "rare",
+        "ability": "Ao correr, você fica Apimentado por alguns segundos. Recarga menor a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "cheer",
+        "name": "Chiri",
+        "rarity": "epic",
+        "ability": "Você é reanimado e reanima aliados mais rápido. Velocidade maior a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "snowman",
+        "name": "Snowbud",
+        "rarity": "legendary",
+        "ability": "Deslize mais rápido com gelo. Velocidade maior a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      },
+      {
+        "slug": "glitch",
+        "name": "Glitch",
+        "rarity": "mythic",
+        "ability": "Melhora um item aleatório do inventário a cada nível.",
+        "variants": [
+          "infinite"
+        ]
+      }
+    ],
+    "exportOrder": [
+      "water",
+      "air",
+      "bookwyrm",
+      "triage",
+      "motorhead",
+      "habanero",
+      "ghost",
+      "drifter",
+      "burdee",
+      "knight",
+      "forageable",
+      "cheer",
+      "seven",
+      "peely",
+      "nox",
+      "commando",
+      "assassin",
+      "snowman",
+      "zeropoint",
+      "infinity",
+      "glitch"
+    ],
+    "exportVariants": [
+      "base",
+      "frozen",
+      "out-of-time",
+      "infinite",
+      "gold",
+      "quack",
+      "gummy",
+      "galaxy",
+      "cube",
+      "gem",
+      "holofoil"
+    ],
+    "masterySuffixes": {
+      "1": "frozen",
+      "2": "infinite",
+      "3": "out-of-time"
+    },
+    "relicAliases": {
+      "water": "water",
+      "ghost": "ghost",
+      "zeropoint": "zeropoint",
+      "aura": "drifter",
+      "air": "air",
+      "seven": "seven",
+      "peekypeely": "peely",
+      "owl": "bookwyrm",
+      "specks": "bookwyrm",
+      "dr": "triage",
+      "stitchup": "triage",
+      "fixem": "motorhead",
+      "burdie": "burdee",
+      "maddival": "knight",
+      "durr": "forageable",
+      "durrry": "forageable",
+      "cammo": "commando",
+      "dirk": "assassin",
+      "fin": "infinity",
+      "pepp": "habanero",
+      "chiri": "cheer",
+      "snowbud": "snowman"
+    }
   }
 }

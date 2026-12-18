@@ -39,6 +39,7 @@
   import { Button } from '$components/ui/button';
   import HudPanel from '$components/ui/hud/HudPanel.svelte';
   import { Label } from '$components/ui/label';
+  import * as Select from '$components/ui/select';
 
   const activeAccount = accountStore.getActiveStore(true);
 
@@ -126,18 +127,21 @@
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div class="min-w-0 flex-1 space-y-1.5">
           <Label for="mtx-platform">{$t('vbucksInformation.platformLabel')}</Label>
-          <select
-            id="mtx-platform"
-            class="border-input bg-background ring-offset-background focus-visible:ring-ring flex h-9 w-full rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
+          <Select.Root
+            type="single"
             disabled={isLoadingPlatform || isSavingPlatform}
-            bind:value={selectedPlatform}
+            value={selectedPlatform}
+            onValueChange={(value) => (selectedPlatform = value)}
           >
-            {#each MTX_PLATFORMS as platform (platform)}
-              <option value={platform}>
-                {$t(`vbucksInformation.platforms.${platform}`)}
-              </option>
-            {/each}
-          </select>
+            <Select.Trigger id="mtx-platform" class="w-full">
+              {$t(`vbucksInformation.platforms.${selectedPlatform as (typeof MTX_PLATFORMS)[number]}`)}
+            </Select.Trigger>
+            <Select.Content>
+              {#each MTX_PLATFORMS as platform (platform)}
+                <Select.Item value={platform}>{$t(`vbucksInformation.platforms.${platform}`)}</Select.Item>
+              {/each}
+            </Select.Content>
+          </Select.Root>
           {#if currentPlatform}
             <p class="text-xs text-muted-foreground">
               {$t('vbucksInformation.platformCurrent', { platform: currentPlatform })}
@@ -156,19 +160,21 @@
     {/if}
   </HudPanel>
 
-  <AccountCombobox disabled={isFetching} type="multiple" bind:value={selectedAccounts} />
+  <HudPanel bodyClass="flex flex-col gap-3">
+    <AccountCombobox disabled={isFetching} type="multiple" bind:value={selectedAccounts} />
 
-  <Button
-    class="w-full sm:w-auto sm:self-start"
-    disabled={!selectedAccounts.length || isFetching}
-    loading={isFetching}
-    loadingText={$t('vbucksInformation.loading')}
-    onclick={loadVbucks}
-    type="button"
-  >
-    <CoinsIcon class="size-4" />
-    {$t('vbucksInformation.getInformation')}
-  </Button>
+    <Button
+      class="w-full sm:w-auto sm:self-start"
+      disabled={!selectedAccounts.length || isFetching}
+      loading={isFetching}
+      loadingText={$t('vbucksInformation.loading')}
+      onclick={loadVbucks}
+      type="button"
+    >
+      <CoinsIcon class="size-4" />
+      {$t('vbucksInformation.getInformation')}
+    </Button>
+  </HudPanel>
 
   {#if !isFetching && results.length}
     <div class="flex items-center justify-between rounded-md border border-border/70 bg-card px-3 py-2">

@@ -178,7 +178,7 @@ export function parseCreatureSpriteId(id: string): { family: string; variant: Sp
   let name = match[1];
   let variant: SpriteVariant = 'base';
   const suffix = name.match(
-    /[_-]?(tricktreat|trickortreat|bountyhunter|bounty|reaper|loothacker|galaxy|cheatmaster|gold|fortune|jeweled|cursed)$/i
+    /[_-]?(tricktreat|trickortreat|bountyhunter|bounty|reaper|loothacker|galaxy|frozen|infinite|cheatmaster|gold|fortune|jeweled|cursed)$/i
   );
   if (suffix && !(suffix[1].toLowerCase() === 'gold' && /cheatmaster/i.test(name))) {
     variant = spriteVariantFromToken(suffix[1]);
@@ -203,7 +203,11 @@ function familyFromTemplate(templateId: string): { family: string; variant: Spri
   else if (/\bcursed\b|assombr/.test(lower)) variant = 'cursed';
   else if (/trick\s?or\s?treat|tricktreat|trickortreat/.test(lower)) variant = 'trick-or-treat';
   else if (/bounty\s?hunter|bountyhunter|reaper/.test(lower)) variant = 'bounty-hunter';
-  else if (/loot\s?hacker|loothacker|\bgalaxy\b/.test(lower)) variant = 'loot-hacker';
+  else if (/loot\s?hacker|loothacker/.test(lower)) variant = 'loot-hacker';
+  else if (/\bgalaxy\b/.test(lower)) variant = 'galaxy';
+  else if (/frozen|congelad/.test(lower)) variant = 'frozen';
+  else if (/infinite|infinit/.test(lower)) variant = 'infinite';
+  else if (/out\s?of\s?time|specialevent/.test(lower)) variant = 'out-of-time';
   else if (/cheat\s?master|cheatmaster/.test(lower)) variant = 'cheat-master';
   else if (/\bgold\b|dourad/.test(lower)) variant = 'gold';
 

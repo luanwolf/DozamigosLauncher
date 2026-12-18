@@ -32,9 +32,10 @@
   import { activityLog } from '$lib/stores/activity-log';
   import { getAccountLabel, getErrorDetail, handleError } from '$lib/utils';
   import { resolveStwTemplateDisplay } from '$lib/utils/stw-template-display';
+  import GiftIcon from '@lucide/svelte/icons/gift';
+  import PageActionButton from '$components/layout/PageActionButton.svelte';
   import PageContent from '$components/layout/PageContent.svelte';
   import AccountResultCard from '$components/ui/AccountResultCard.svelte';
-  import { Button } from '$components/ui/button';
   import HudPanel from '$components/ui/hud/HudPanel.svelte';
   import { Label } from '$components/ui/label';
   import { Switch } from '$components/ui/switch';
@@ -132,16 +133,11 @@
     </div>
   </HudPanel>
 
-  <Button
-    class="w-full sm:w-auto sm:self-start"
-    disabled={isClaiming}
-    loading={isClaiming}
-    loadingText={$t('freeLlamas.claiming')}
-    onclick={claimLlamas}
-    type="submit"
-  >
-    {$t('freeLlamas.claim')}
-  </Button>
+  {#snippet actions()}
+    <PageActionButton disabled={isClaiming} label={$t('freeLlamas.claim')} loading={isClaiming} onclick={claimLlamas}>
+      <GiftIcon class="size-4" />
+    </PageActionButton>
+  {/snippet}
 
   {#if !isClaiming && llamaState}
     {@const state = llamaState}

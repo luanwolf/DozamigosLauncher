@@ -1,6 +1,6 @@
 <script lang="ts">
 import { rarityBackgroundStyle } from '$lib/modules/locker-export-rarity';
-  import { SPRITE_ENTRIES, type SpriteEntry, type SpriteVariant } from '$lib/modules/sprites';
+  import { SPRITE_ENTRIES, spriteShortName, type SpriteEntry, type SpriteVariant } from '$lib/modules/sprites';
   import { resolveSpriteLabel, type SpriteCatalogLabels } from '$lib/modules/sprites-catalog';
   import CosmeticStyles, { type StyleOption } from '$components/modules/shop/CosmeticStyles.svelte';
   import { Badge } from '$components/ui/badge';
@@ -46,6 +46,7 @@ import { rarityBackgroundStyle } from '$lib/modules/locker-export-rarity';
   const labels = $derived(
     entry ? resolveSpriteLabel(entry.slug, { name: entry.name, ability: entry.ability }, catalog) : null
   );
+  const shortName = $derived(spriteShortName(labels?.name ?? entry?.name ?? ''));
 
   $effect(() => {
     isOpen = !!entry;
@@ -86,18 +87,18 @@ import { rarityBackgroundStyle } from '$lib/modules/locker-export-rarity';
           {#if previewImage}
             <img
               class="max-h-[min(70vh,36rem)] w-full object-contain drop-shadow-lg"
-              alt="{labels?.name ?? entry.name} · {previewVariantLabel}"
+              alt="{shortName} · {previewVariantLabel}"
               src={previewImage}
             />
           {:else}
-            <p class="text-sm text-muted-foreground">{labels?.name ?? entry.name}</p>
+            <p class="text-sm text-muted-foreground">{shortName}</p>
           {/if}
         </div>
 
         <div class="flex flex-col gap-y-5 overflow-y-auto p-5 sm:p-6">
           <div class="space-y-3">
             <div>
-              <h2 class="text-xl leading-tight font-semibold tracking-tight">{labels?.name ?? entry.name}</h2>
+              <h2 class="text-xl leading-tight font-semibold tracking-tight">{shortName}</h2>
               <p class="mt-1 text-sm text-muted-foreground">
                 {previewVariantLabel} · {rarityLabels[entry.rarity]}
               </p>
