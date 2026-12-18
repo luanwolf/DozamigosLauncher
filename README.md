@@ -12,7 +12,7 @@ Launcher em português pra Fortnite: Battle Royale, Salve o Mundo (STW) e a bibl
 
 Feito por **Heyash**.
 
-![Prévia do launcher](assets/preview.png)
+![Prévia do launcher](assets/preview.jpg)
 
 ## Começando
 
@@ -32,9 +32,33 @@ Feito por **Heyash**.
 | Loja de itens | Fundos de raridade, prévia em vídeo, áudio das músicas e emotes, estilos com rolagem, tag “Só até hoje” e exportação da loja em imagem |
 | Ofertas especiais | Promoções em dinheiro real da Epic e da PSN |
 | Vestiário | Categorias em dropdown, aba Mascote, prévia em vídeo e exportação em imagem (popup com Abrir imagem) |
-| Elementais | Catálogo da temporada Override, com Aniversário, Morgana, Dumpster Dive, Vampiro, Cervo e Spooky Dash. Variantes Base, Dourado, Trapaceiro, Hacker de Saque, Caçador de Recompensas e Doces ou Travessuras. Extraído e dominado pela conta, coroa nos dominados, ordem do raro ao mítico e exportação do álbum (150 espaços) |
+| Festival Invernal | O que tem em cada presente do chalé e abertura automática, sem entrar no jogo. Detalhes [abaixo](#festival-invernal) |
+| Elementais | Tracker das 70 variantes da temporada, com coroa nos dominados e álbum exportado em imagem. Detalhes [abaixo](#elementais) |
 | Estatísticas e XP | Suas stats de BR e o XP ganho na temporada |
 | Extras | Mapa atual, status dos servidores, vazamentos (por dia, com prévia e exportação), compra de V-Bucks e apoiar um criador |
+
+### Festival Invernal
+
+![Festival Invernal](assets/festival-invernal.jpg)
+
+Em _Battle Royale → Festival Invernal_ aparecem todos os presentes do chalé com o item que vem em cada um. O que você já abriu ganha a marca **Obtido**, e o topo mostra quantos presentes faltam, quantas chaves você tem e quando o evento acaba.
+
+- **Abrir presentes:** gasta as chaves que você tem, direto pelo launcher.
+- **Abrir presentes automaticamente?** Com a opção ligada, o launcher confere as contas de hora em hora e usa as chaves que tiverem, começando pelas skins.
+- **Abriu um presente no jogo?** Marque o item manualmente no launcher para ele contar como obtido.
+
+### Elementais
+
+![Elementais](assets/elementais.jpg)
+
+A página _Battle Royale → Elementais_ é um tracker manual: o launcher não consulta a sua conta, quem marca é você.
+
+- São as **70 variantes** da temporada (Normal, Dourado, Quack, Gelatina, Galáxia, Gema, Holográfica e as outras), cada uma com o fundo da sua variante.
+- Embaixo de cada card tem **Tenho** e **Dominado**. Dominados ganham uma coroa no canto.
+- Os filtros mostram só os extraídos, só os dominados ou só os que faltam, e separam por raridade e variante. A busca acha pelo nome.
+- As marcações ficam salvas neste PC, separadas por conta. Sem conta logada, vão para uma coleção local.
+- **Exportar Elementais** gera o álbum em `.webp`. Com o filtro em _Só os que faltam_, a imagem mostra só os que faltam, com borda vermelha, para mandar pros amigos.
+- Os nomes e descrições em português ficam em `src/lib/data/elementais.json` e podem ser corrigidos por lá.
 
 ### Salve o Mundo (STW)
 
@@ -68,13 +92,14 @@ Com a opção ligada em _Ajustes_, o launcher avisa no Windows (mesmo visual dos
 - **Trocar de conta:** pelo topo da janela. Para cadastrar outra, vá em _Conta → Conta_ e siga o login da Epic.
 - **Jogar:** botão _Iniciar jogo_ no topo. O caminho da instalação você muda em _Ajustes_.
 - **Exportar loja, vestiário, Elementais ou Recursos:** abra a página, clique em _Exportar_ e espere a barra de progresso. O `.webp` fica em `%APPDATA%\dozamigos-launcher\exports`, e o botão _Abrir imagem_ aparece ao lado assim que termina.
-- **Elementais:** marque em cada variante se você a tem e se já a dominou. As marcações ficam neste dispositivo, separadas por conta; sem conta, ficam em uma coleção local própria. O álbum exportado usa essas marcações.
 - **Versão instalada:** aparece abaixo do ícone do GitHub na barra lateral (`v0.2.9` nesta release).
+- **Abrir com o Windows:** ligue em _Ajustes_. Com _Iniciar minimizado_ junto, o launcher abre direto no ícone da bandeja.
 - **Resgate automático de lhamas:** ligue em _STW → Lhamas grátis_. A varredura roda mesmo com o app minimizado.
 
 > [!IMPORTANT]
-> Achou um bug? Ligue **Logs de depuração** em _Ajustes_, repita o que deu errado e abra uma
-> [issue](https://github.com/luanwolf/DozamigosLauncher/issues) com os logs (F12 → Console), os passos e um print.
+> Achou um bug? Clique no ícone de inseto na barra lateral, acima do GitHub: ele abre uma
+> [issue](https://github.com/luanwolf/DozamigosLauncher/issues) já com a sua versão. Conte os passos e mande um print.
+> Se puder, ligue **Logs de depuração** em _Ajustes_ e cole os logs (F12 → Console).
 > Quanto mais detalhe, mais rápido sai o conserto.
 
 ## Desenvolvimento
