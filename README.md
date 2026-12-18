@@ -69,7 +69,7 @@ Com a opção ligada em _Ajustes_, o launcher avisa no Windows (mesmo visual dos
 - **Jogar:** botão _Iniciar jogo_ no topo. O caminho da instalação você muda em _Ajustes_.
 - **Exportar loja, vestiário, Elementais ou Recursos:** abra a página, clique em _Exportar_ e espere a barra de progresso. O `.webp` fica em `%APPDATA%\dozamigos-launcher\exports`, e o botão _Abrir imagem_ aparece ao lado assim que termina.
 - **Elementais:** marque em cada variante se você a tem e se já a dominou. As marcações ficam neste dispositivo, separadas por conta; sem conta, ficam em uma coleção local própria. O álbum exportado usa essas marcações.
-- **Versão instalada:** aparece abaixo do ícone do GitHub na barra lateral (`v0.2.7` nesta release).
+- **Versão instalada:** aparece abaixo do ícone do GitHub na barra lateral (`v0.2.8` nesta release).
 - **Resgate automático de lhamas:** ligue em _STW → Lhamas grátis_. A varredura roda mesmo com o app minimizado.
 
 > [!IMPORTANT]
