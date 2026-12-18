@@ -164,6 +164,20 @@
       <Switch id="openAtStartup" checked={$settingsStore.app?.openAtStartup} onCheckedChange={handleOpenAtStartup} />
     </SettingItem>
 
+    <SettingItem
+      description={$t('settings.general.startMinimized.description')}
+      labelFor="startMinimized"
+      orientation="horizontal"
+      title={$t('settings.general.startMinimized.title')}
+    >
+      <Switch
+        id="startMinimized"
+        checked={$settingsStore.app?.startMinimized}
+        disabled={!$settingsStore.app?.openAtStartup}
+        onCheckedChange={(checked) => handleSettingChange(checked, 'startMinimized')}
+      />
+    </SettingItem>
+
     <h3 class="label-kicker pt-2 text-xs text-primary first:pt-0">{$t('settings.groups.notifications')}</h3>
     <SettingItem
       description={$t('settings.general.windowsNotifications.description')}

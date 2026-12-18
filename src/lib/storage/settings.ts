@@ -16,6 +16,7 @@ export class SettingsStore extends FileStore<AllSettings> {
           discordStatus: !dev,
           hideToTray: false,
           openAtStartup: false,
+          startMinimized: false,
           debugLogs: dev,
           windowsNotifications: true,
           showXrayTickets: true,

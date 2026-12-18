@@ -306,6 +306,13 @@ pub fn get_disk_space(dir: String) -> Result<DiskSpace, String> {
     }
 }
 
+/// True when Windows autostart launched the app (the autostart entry passes `--minimized`).
+#[cfg(desktop)]
+#[command]
+pub fn launched_by_autostart() -> bool {
+    std::env::args().any(|arg| arg == "--minimized")
+}
+
 #[cfg(desktop)]
 #[command]
 pub fn set_tray_visibility(app: AppHandle, visible: bool) -> bool {
@@ -345,7 +352,7 @@ pub async fn stop_app(_app: AppHandle, app_id: String) -> Result<bool, String> {
 #[cfg(desktop)]
 #[command]
 pub async fn connect_discord_rpc() {
-    discord_rpc::connect("1428475599290241046");
+    discord_rpc::connect("1579283591983145062");
 }
 
 #[cfg(desktop)]

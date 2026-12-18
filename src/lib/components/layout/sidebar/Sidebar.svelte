@@ -96,7 +96,7 @@
         {/each}
       </nav>
 
-      <div class="flex flex-col gap-1.5 border-t border-sidebar-border p-1.5">
+      <div class="flex flex-col items-center gap-1.5 border-t border-sidebar-border p-1.5">
         {#if $pendingLauncherUpdate}
           {@const pending = $pendingLauncherUpdate}
           <Tooltip.Root>

@@ -13,6 +13,8 @@ export const appSettingsSchema = z
     discordStatus: z.boolean(),
     hideToTray: z.boolean(),
     openAtStartup: z.boolean(),
+    /** When opened by Windows autostart, stay in the tray instead of showing the window. */
+    startMinimized: z.boolean(),
     debugLogs: z.boolean(),
     /** Native OS toast notifications (Windows, macOS, Linux). */
     windowsNotifications: z.boolean(),

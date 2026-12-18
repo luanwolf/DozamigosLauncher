@@ -84,6 +84,13 @@ export function getDiskSpace(options: GetDiskSpaceOptions) {
   return invoke<GetDiskSpaceResult>('get_disk_space', options);
 }
 
+export function launchedByAutostart() {
+  const isMobile = type() === 'android' || type() === 'ios';
+  if (isMobile) return Promise.resolve(false);
+
+  return invoke<boolean>('launched_by_autostart');
+}
+
 export function setTrayVisibility(options: SetTrayVisibilityOptions) {
   const isMobile = type() === 'android' || type() === 'ios';
   if (isMobile) return;

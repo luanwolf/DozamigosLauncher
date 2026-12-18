@@ -1429,6 +1429,10 @@
       "openSettingsFolder": {
         "title": "Abrir pasta de configurações",
         "button": "Abrir pasta"
+      },
+      "startMinimized": {
+        "title": "Iniciar minimizado",
+        "description": "Quando abrir com o Windows, fica só no ícone da bandeja."
       }
     },
     "accounts": {

@@ -77,7 +77,7 @@ pub fn run() {
             .plugin(tauri_plugin_dialog::init())
             .plugin(tauri_plugin_autostart::init(
                 tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-                None,
+                Some(vec!["--minimized"]),
             ))
             .plugin(tauri_plugin_updater::Builder::new().build())
             .plugin(tauri_plugin_process::init())
@@ -125,7 +125,8 @@ pub fn run() {
             #[cfg(desktop)] connect_discord_rpc,
             #[cfg(desktop)] update_discord_rpc,
             #[cfg(desktop)] disconnect_discord_rpc,
-            #[cfg(desktop)] set_tray_visibility
+            #[cfg(desktop)] set_tray_visibility,
+            #[cfg(desktop)] launched_by_autostart
         ])
         .plugin(prevent)
         .plugin(tauri_plugin_http::init())

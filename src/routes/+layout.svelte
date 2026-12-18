@@ -7,6 +7,7 @@
   import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
   import { listen } from '@tauri-apps/api/event';
   import { getCurrentWindow } from '@tauri-apps/api/window';
+  import { enable as autostartEnable } from '@tauri-apps/plugin-autostart';
   import { platform } from '@tauri-apps/plugin-os';
   import { SidebarItems } from '$lib/constants/sidebar';
   import { language, t } from '$lib/i18n';
@@ -33,6 +34,7 @@
     connectDiscordRPC,
     disconnectDiscordRPC,
     getTrackedApps,
+    launchedByAutostart,
     setTrayVisibility,
     updateDiscordRPC
   } from '$lib/tauri';
@@ -103,6 +105,9 @@
     return appInfo.stdout.game.title;
   }
 
+  // Set when Windows autostart opened the app hidden in the tray.
+  let startedHidden = false;
+
   async function setupDiscordRPC() {
     const brand = 'Dozamigos Launcher';
     const idleDetails = 'No launcher';
@@ -110,7 +115,8 @@
     let previousDcStatus = false;
     settingsStore.subscribe(async (data) => {
       setLogLevel(data.app?.debugLogs ? 'debug' : 'info');
-      setTrayVisibility({ visible: !!data.app?.hideToTray });
+      // Keep the tray icon while the window started hidden, or there is no way back in.
+      setTrayVisibility({ visible: !!data.app?.hideToTray || startedHidden });
 
       const dcStatusEnabled = data.app!.discordStatus!;
       if (dcStatusEnabled !== previousDcStatus) {
@@ -243,10 +249,22 @@
 
     void promptLauncherUpdate();
 
-    // Window is hidden by default to prevent white flash on startup
-    getCurrentWindow()
-      .show()
-      .catch((error) => logger.error('Failed to show main window', { error }));
+    const app = settingsStore.get().app;
+    // Re-register autostart so entries made before 0.2.9 get the --minimized flag.
+    if (!import.meta.env.DEV && app?.openAtStartup) void autostartEnable().catch(() => {});
+
+    void (async () => {
+      if (app?.openAtStartup && app.startMinimized && (await launchedByAutostart().catch(() => false))) {
+        startedHidden = true;
+        setTrayVisibility({ visible: true });
+        return;
+      }
+
+      // Window is hidden by default to prevent white flash on startup
+      getCurrentWindow()
+        .show()
+        .catch((error) => logger.error('Failed to show main window', { error }));
+    })();
   });
 </script>
 
